@@ -4,18 +4,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Rubik+Moonrocks&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Terminal Grotesque';font-style:normal;font-weight:100 900;font-display:swap;
+  src:local('Terminal Grotesque'),local('TerminalGrotesque'),local('Terminal Grotesque Open'),
+      url(fonts/terminal-grotesque.woff2) format('woff2'),url(fonts/terminal-grotesque.woff) format('woff'),
+      url(fonts/terminal-grotesque.otf) format('opentype'),url(fonts/terminal-grotesque.ttf) format('truetype')}
+/* Terminal Grotesque by Raphaël Bastide and Jérémy Landes (Velvetyne), SIL Open Font License 1.1 */
+
 /* Same studio as the app: basalt ground, patina and lava accents, Futura text, Rubik Moonrocks name */
 :root{color-scheme:dark;--bg:#000000;--ink:#12BFBF;--dim:#099F9F;--line:rgba(18,191,191,.2);--panel:rgba(0,127,127,.07)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#3D0000,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.65 Futura,'Futura PT',Jost,'Century Gothic',sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#3D0000,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.65 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:28px max(5vw,18px) 64px}
 nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
 nav a{color:var(--dim);text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid transparent}
 nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--line);outline:none}
 nav a[aria-current]{color:#000000;background:#12BFBF}
-.name{font:400 clamp(34px,6vw,52px)/1.05 'Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#CD0B08);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name{font:400 clamp(34px,6vw,52px)/1.05 'Terminal Grotesque','Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#CD0B08);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{text-align:center;color:var(--dim);margin:8px auto 40px;max-width:34em}
-h2{font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#12BFBF;margin:40px 0 12px}
+h2{font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#12BFBF;margin:40px 0 12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:6px 26px 18px}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
 ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid rgba(18,191,191,.12)}
@@ -28,7 +34,7 @@ dl{margin:0}dt{font-weight:600;margin-top:16px}dd{margin:2px 0 0;color:var(--dim
 ul{padding-left:20px}li{margin:6px 0}
 a{color:#12BFBF}
 code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
-.go{display:block;width:max-content;margin:44px auto 0;font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;color:#000;text-decoration:none;padding:13px 26px;border-radius:999px;background:#12BFBF}
+.go{display:block;width:max-content;margin:44px auto 0;font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;color:#000;text-decoration:none;padding:13px 26px;border-radius:999px;background:#12BFBF}
 .foot{text-align:center;color:var(--dim);font-size:13px;margin-top:40px}
 :root{--aqua:#12BFBF;--mint:#2EA4A4;--slate:#4A8988;--ash:#706564;--rose:#95413F;--rust:#B12623;--red:#CD0B08;--teal:#007F7F;--deep:#004C4C;--abyss:#003333;--maroon:#7A0000;--ember:#3D0000}
 .card:nth-of-type(6n+1){background:linear-gradient(135deg,rgba(0,76,76,.22),rgba(0,51,51,.10));border-color:rgba(46,164,164,.35)}
@@ -38,7 +44,8 @@ code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflo
 .card:nth-of-type(6n+5){background:linear-gradient(135deg,rgba(0,51,51,.28),rgba(0,127,127,.06));border-color:rgba(0,127,127,.45)}
 .card:nth-of-type(6n){background:linear-gradient(135deg,rgba(177,38,35,.10),rgba(61,0,0,.2));border-color:rgba(177,38,35,.4)}
 h2:nth-of-type(6n+2){color:#D0544F}h2:nth-of-type(6n+3){color:#4A8988}h2:nth-of-type(6n+4){color:#8E8584}h2:nth-of-type(6n){color:#B4605D}
-</style></head><body><main><nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html">Looper</a><a href="instructions.html">Instructions</a><a href="about.html" aria-current="page">About</a></nav>
+</style><link rel="stylesheet" href="sketch.css">
+</head><body><main><nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html">Looper</a><a href="instructions.html">Instructions</a><a href="about.html" aria-current="page">About</a></nav>
 <p class="name">Strumprint Studio</p>
 <p class="lead">Strum a song, get its print: notes, tab and the shape of its key, written out as you play.</p>
 
@@ -74,4 +81,5 @@ h2:nth-of-type(6n+2){color:#D0544F}h2:nth-of-type(6n+3){color:#4A8988}h2:nth-of-
 <div class="card"><p>Fonts: Rubik Moonrocks and Jost (SIL Open Font License), with Futura used when it's already on your computer. Built with plain HTML and JavaScript, with no outside code libraries.</p></div>
 
 <a class="go" href="index.html">Open the studio</a>
-<p class="foot">Strumprint Studio · free and open source · public domain (Unlicense)</p></main></body></html>
+<p class="foot">Strumprint Studio · free and open source · public domain (Unlicense)</p></main><script src="sketch.js"></script>
+</body></html>

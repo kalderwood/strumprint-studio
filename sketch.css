@@ -1,0 +1,49 @@
+/* Strumprint sketchbook layer: shared by every page.
+   Hand-drawn outlines use uneven border radii plus an SVG "rough" filter (defined in sketch.js),
+   so lines wobble like pen on paper. Colours stay inside the mood board. */
+:root{--chalk:#12BFBF;--chalk2:#CD0B08}
+#sketchbg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,#ttl{position:relative;z-index:1}
+
+/* hand-drawn outlines on panels */
+.card,.bar,details.calib,.whoPanel,.dock,.export{border-color:transparent!important;position:relative}
+.card::after,.bar::after,details.calib::after,.whoPanel::after,.export::after{content:'';position:absolute;inset:-2px;pointer-events:none;
+  border:1.6px solid var(--sk,rgba(18,191,191,.55));border-radius:255px 18px 225px 16px/16px 225px 18px 255px;filter:url(#rough)}
+.card:nth-of-type(3n+1)::after{border-radius:18px 240px 16px 230px/230px 16px 240px 18px}
+.card:nth-of-type(3n+2)::after{border-radius:240px 14px 250px 20px/20px 250px 14px 240px;--sk:rgba(205,11,8,.5)}
+.card::before,.bar::before,details.calib::before{content:'';position:absolute;inset:4px -4px -3px 5px;pointer-events:none;
+  border:1px solid rgba(18,191,191,.16);border-radius:20px 255px 18px 230px/230px 20px 255px 18px;filter:url(#rough2)}
+.dock{border:none!important}
+.dock::after{content:'';position:absolute;inset:0;pointer-events:none;border:2px dashed rgba(205,11,8,.5);border-radius:30px 200px 24px 220px/220px 24px 200px 30px;filter:url(#rough)}
+
+/* figure labels, like an old book of plates */
+body{counter-reset:fig}
+.card h2::before{counter-increment:fig;content:'fig. ' counter(fig) ' —'!important;display:inline-block!important;width:auto!important;height:auto!important;
+  background:none!important;border-radius:0!important;margin-right:10px!important;vertical-align:0!important;
+  color:#CD0B08;font-style:italic;letter-spacing:.06em;text-transform:lowercase;font-size:.9em}
+/* scribbled underline under headings */
+.card h2,details.calib summary{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='10' viewBox='0 0 240 10'%3E%3Cpath d='M2 6 C 30 2, 60 9, 90 5 S 150 2, 180 6 S 220 8, 238 4' fill='none' stroke='%23CD0B08' stroke-width='1.6' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M8 8 C 40 5, 80 10, 120 7 S 200 5, 232 7' fill='none' stroke='%2312BFBF' stroke-width='1' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:0 100%;background-size:min(240px,70%) 10px;padding-bottom:10px}
+
+/* buttons and inputs: wobbly pen outlines, a slight tilt, pencil hatching on hover */
+button,.filebtn,select,input[type=number],input[type=text]{border-radius:255px 15px 225px 15px/15px 225px 15px 255px!important}
+button:not(.fr):not(.tb),.filebtn{transform:rotate(-.6deg)}
+button:not(.fr):not(.tb):nth-of-type(2n),.filebtn:nth-of-type(2n){transform:rotate(.7deg)}
+button:not(.fr):hover,.filebtn:hover{background-image:repeating-linear-gradient(-45deg,rgba(18,191,191,.18) 0 1.5px,transparent 1.5px 6px)!important;filter:none}
+button.hot:hover,button.rec:hover{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 1.5px,transparent 1.5px 6px)!important}
+.meter{border-radius:200px 12px 220px 10px/12px 200px 10px 220px!important}
+.meter i{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 7px),linear-gradient(90deg,#003333,#007F7F 25%,#2EA4A4 45%,#4A8988 58%,#95413F 74%,#B12623 87%,#CD0B08)!important}
+nav a{border-radius:200px 14px 220px 12px/14px 200px 12px 220px!important}
+nav a[aria-current]{transform:rotate(-1.5deg);box-shadow:3px 3px 0 #CD0B08}
+
+/* drawings get a pencil wobble */
+#circle .plate,#circle .frame,#circle .nd circle{filter:url(#rough)}
+.fb button.fr{border-radius:12px 4px 10px 5px/5px 10px 4px 12px!important}
+.fb .nut{filter:url(#rough)}
+.tcol.lab{filter:url(#rough2)}
+.loop .tile{border-radius:50%!important;border:none!important;box-shadow:0 0 0 1.5px rgba(18,191,191,.45);filter:url(#rough2)}
+.pill,.chip{border-radius:60% 40% 55% 45%/50% 60% 40% 50%!important}
+kbd{border-radius:8px 3px 7px 4px/4px 7px 3px 8px!important}
+
+@media(prefers-reduced-motion:reduce){button,.filebtn,nav a[aria-current]{transform:none!important}}
+@media print{#sketchbg{display:none}}

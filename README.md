@@ -7,6 +7,8 @@ Strumprint Studio is a free, open-source web app. Plug your guitar into an audio
 - **The note you're playing**, with a tuner
 - **Live tab** on the easiest string and fret, with tuning and capo settings
 - **The circle of fifths**: your likely key, the chords that fit, and the path your notes take
+- **Players and instruments**: profiles saved in your browser (no login) for 6/7-string guitar, 4/5-string bass and ukulele, each with its own tuning, calibration and learned notes; export a player to move them to another computer
+- **Smart fingering**: phrases are placed the way a player would (one hand position, open strings near the nut), steerable by hand position or string, and it learns where you play notes
 - **Train & edit**: enter notes on a fretboard, fix wrong ones (the studio learns from your fixes), calibrate to your room and strings, and practice hitting target notes
 - **A looper** (`looper.html`): four 4-bar, two 8-bar and one 16-bar loop at your tempo, played in a line or all together, with a 3-2-1 count-in; audio runs on the browser's real-time audio thread for glitch-free recording
 - **A cymatic title**: sand particles that form the name, shake into fingerprint patterns and follow your notes
@@ -35,7 +37,7 @@ No interface handy? Click **Try a demo**, or drop in a WAV recorded in Audacity.
 
 ## Status
 
-v0.14: glitch-free looper, precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
+v0.15: players and instruments, smart fingering, glitch-free looper, precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
 
 ## Note detection
 

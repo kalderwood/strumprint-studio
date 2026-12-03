@@ -1,7 +1,8 @@
 Strumprint Studio
 Released into the public domain under the Unlicense (see LICENSE).
 
-The app bundles no third-party code. It loads these fonts from Google Fonts at runtime:
+The app bundles no third-party code. It uses Terminal Grotesque by Raphaël Bastide and Jérémy Landes (Velvetyne), SIL Open Font License 1.1, from the fonts/ folder.
+As fallbacks it loads these fonts from Google Fonts at runtime:
 - Rubik Moonrocks, SIL Open Font License 1.1
 - Jost, SIL Open Font License 1.1
 
