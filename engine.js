@@ -83,7 +83,7 @@ const PitchEngine=(()=>{
   }
   // turns frame-by-frame pitches into note events: median smoothing, hysteresis, and attack detection
   function Tracker(o={}){
-    const st={hist:[],cand:-1,stable:0,cur:-1,quiet:0,lastDb:[-120,-120,-120,-120],lastHf:[1,1,1,1],onset:0,since:99,evAgo:99};
+    const st={hist:[],cand:-1,stable:0,cur:-1,quiet:0,lastDb:[-120,-120,-120,-120],lastHf:[1,1,1,1],onset:0,since:99,evAgo:99,peakDb:-120};
     return{
       reset(){st.hist=[];st.cand=-1;st.stable=0;st.cur=-1;st.quiet=0},
       // returns {note, midi (float), event:true when a new note starts}
@@ -92,10 +92,10 @@ const PitchEngine=(()=>{
         st.lastDb.push(db);st.lastDb.shift();st.lastHf.push(hf);st.lastHf.shift();
         const click=hf>(o.clickRatio||3)*hfFloor&&hf>1e-14;
         st.since++;st.evAgo++;
-        if((db-floor>(o.attackDb||3.5)||click)&&r.rms>gate&&st.since>8&&st.evAgo>7){st.onset=6;st.since=0;st.hist=[];st.cand=-1;st.stable=0;st.skip=o.skip||3} // a sudden jump in loudness = a new pluck (once per pluck)
+        if((db-floor>(o.attackDb||3.5)||click)&&r.rms>gate&&st.since>8){st.dup=st.evAgo<=7;st.onset=6;st.since=0;st.hist=[];st.cand=-1;st.stable=0;st.skip=o.skip||3;st.peakDb=db} // a sudden jump in loudness = a new pluck (once per pluck)
         if(r.rms<gate||!r.f||r.conf<(o.minConf||.62)){if(++st.quiet>5){st.cur=-1;st.cand=-1;st.hist=[]}if(st.onset)st.onset--;return null}
         st.quiet=0;
-        if(st.skip>0){st.skip--;if(st.onset)st.onset--;return st.cur>=0?{note:st.cur,midi:st.cur,event:false}:null} // the window still holds the old note
+        if(st.skip>0){st.skip--;if(st.onset)st.onset--;return st.cur>=0?{note:st.cur,midi:st.cur,event:false,held:true}:null} // the window still holds the old note
         const m=69+12*Math.log2(r.f/a4);
         st.hist.push(m);if(st.hist.length>5)st.hist.shift();
         const med=[...st.hist].sort((a,b)=>a-b)[st.hist.length>>1],n=Math.round(med);
@@ -103,8 +103,14 @@ const PitchEngine=(()=>{
         if(st.cur>=0&&Math.abs(med-st.cur)<.62&&!st.onset){if(st.onset)st.onset--;return{note:st.cur,midi:med,event:false}}
         if(n===st.cand)st.stable++;else{st.cand=n;st.stable=1}
         let ev=false;
-        const need=r.agree?2:3;               // both detectors agree: confirm a frame sooner
-        if(st.stable>=need&&(n!==st.cur||st.onset)){st.cur=n;st.onset=0;ev=true;st.evAgo=0}
+        st.peakDb=Math.max(st.peakDb,db);
+        // a plucked note (attack just heard) is confirmed fast; a note change with no attack (lifting a finger,
+        // string noise) must ring clearly for ~100 ms and stay near the level of the last real pluck
+        const legato=!st.onset&&st.cur>=0;
+        const need=legato?(o.legatoFrames||6):(r.agree?2:3);
+        if(legato&&(db<st.peakDb-(o.legatoDb||14)||r.conf<.8)){st.stable=0;return{note:st.cur,midi:med,event:false}}
+        // an attack right after a note fired is the same pluck: it may change the note, but never repeat it
+        if(st.stable>=need&&(n!==st.cur||(st.onset&&!st.dup))){st.cur=n;st.onset=0;ev=true;st.evAgo=0}
         if(st.onset)st.onset--;
         return{note:n,midi:med,event:ev};
       }

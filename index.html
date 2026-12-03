@@ -137,6 +137,37 @@ details.calib .steps2{margin:14px 0 4px}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;background:#fff;font:12pt Futura,Jost,sans-serif;padding:0}
   #printArea h1{font-size:20pt;margin:0 0 6pt;background:none!important;color:#000!important;-webkit-text-fill-color:#000;text-align:left}#printArea p{margin:0 0 12pt;font-size:10pt}#printArea pre{font:11pt/1.35 Menlo,Consolas,monospace;white-space:pre-wrap}
   body{background:#fff!important}}
+#toast{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(460px,calc(100vw - 32px));padding:10px 12px 10px 16px;border-radius:16px;background:#1A0000;border:1px solid #CD0B08;box-shadow:0 8px 30px rgba(0,0,0,.6);font-size:15px}
+#toast::before{content:'⚠';color:#CD0B08;font-size:18px}
+#toast button{height:38px;padding:0 12px;font-size:13px}
+:root{--aqua:#12BFBF;--mint:#2EA4A4;--slate:#4A8988;--ash:#706564;--rose:#95413F;--rust:#B12623;--red:#CD0B08;--teal:#007F7F;--deep:#004C4C;--abyss:#003333;--maroon:#7A0000;--ember:#3D0000}
+.bar{background:linear-gradient(135deg,rgba(0,76,76,.28),rgba(61,0,0,.22));border-color:rgba(74,137,136,.35)}
+details.calib{background:linear-gradient(135deg,rgba(61,0,0,.34),rgba(149,65,63,.12));border-color:rgba(177,38,35,.45)}
+.card.orb{background:radial-gradient(circle at 50% 42%,rgba(0,127,127,.16),rgba(0,51,51,.10) 70%);border-color:rgba(46,164,164,.3)}
+.card.circ{background:linear-gradient(160deg,rgba(0,51,51,.30),rgba(61,0,0,.20));border-color:rgba(112,101,100,.4)}
+#tabcard{background:linear-gradient(180deg,rgba(61,0,0,.20),rgba(0,51,51,.16));border-color:rgba(149,65,63,.4)}
+#train{background:linear-gradient(200deg,rgba(0,76,76,.22),rgba(112,101,100,.10));border-color:rgba(74,137,136,.4)}
+.card h2::before,details.calib summary::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;background:var(--dotc,var(--aqua));vertical-align:2px}
+#tabcard{--dotc:var(--rose)}#train{--dotc:var(--slate)}details.calib{--dotc:var(--rust)}
+/* each string of the tab gets its own soft line colour, high e to low E */
+#tab .tcol .cell:nth-child(1){--ln:rgba(18,191,191,.45)}#tab .tcol .cell:nth-child(2){--ln:rgba(46,164,164,.45)}#tab .tcol .cell:nth-child(3){--ln:rgba(74,137,136,.5)}
+#tab .tcol .cell:nth-child(4){--ln:rgba(112,101,100,.55)}#tab .tcol .cell:nth-child(5){--ln:rgba(149,65,63,.55)}#tab .tcol .cell:nth-child(6){--ln:rgba(177,38,35,.55)}
+#tab .cell{background:linear-gradient(transparent 15px,var(--ln) 15px,var(--ln) 16px,transparent 16px)}
+#tab .tcol.lab .cell{background:none}
+#tab .tcol.lab .cell:nth-child(1){color:var(--aqua)}#tab .tcol.lab .cell:nth-child(2){color:var(--mint)}#tab .tcol.lab .cell:nth-child(3){color:var(--slate)}
+#tab .tcol.lab .cell:nth-child(4){color:#8E8584}#tab .tcol.lab .cell:nth-child(5){color:#B4605D}#tab .tcol.lab .cell:nth-child(6){color:#D0544F}
+/* fretboard strings shaded the same way */
+.fb button.fr[data-s="5"]{background:rgba(18,191,191,.07)}.fb button.fr[data-s="4"]{background:rgba(46,164,164,.07)}.fb button.fr[data-s="3"]{background:rgba(74,137,136,.09)}
+.fb button.fr[data-s="2"]{background:rgba(112,101,100,.10)}.fb button.fr[data-s="1"]{background:rgba(149,65,63,.11)}.fb button.fr[data-s="0"]{background:rgba(177,38,35,.11)}
+/* buttons in families */
+#play{background:var(--abyss);border-color:rgba(46,164,164,.5)}
+#print,#saveTxt,#saveMid{background:#1F0A09;border-color:rgba(149,65,63,.55)}
+#copy,#clear{background:#141110;border-color:rgba(112,101,100,.5)}
+.tabs .tb{background:#0D1A1A}
+#toast{background:linear-gradient(135deg,#2A0605,#1A0A0A)}
+.meter i{background:linear-gradient(90deg,#003333,#007F7F 25%,#2EA4A4 45%,#4A8988 58%,#95413F 74%,#B12623 87%,#CD0B08)}
+.card h2{justify-content:flex-start}
+.card h2>span:last-child{margin-left:auto!important}
 </style></head><body>
 <canvas id="sky"></canvas>
 <canvas id="ttl" aria-hidden="true" title="Click to move to the next stage"></canvas>
@@ -185,7 +216,7 @@ details.calib .steps2{margin:14px 0 4px}
   </section>
 </div>
 
-<section class="card" style="margin-top:18px">
+<section class="card" id="tabcard" style="margin-top:18px">
   <h2>Live tab <span class="row" style="margin:0"><button id="play" class="alt">▶ Play</button><button id="print" class="alt">Print</button><button id="saveTxt" class="alt">Download tab</button><button id="saveMid" class="alt">Download MIDI</button><button id="copy" class="alt">Copy tab</button><button id="clear" class="alt">Clear</button></span></h2>
   <p class="hint l" id="tabMsg" hidden></p>
   <div class="tabwrap" id="tabwrap"><div id="tab"></div></div>
@@ -214,6 +245,7 @@ details.calib .steps2{margin:14px 0 4px}
 <p class="foot">Strumprint Studio v0.7 · open source, public domain (Unlicense) · single notes for now, chords come next · works best with a clean direct-input signal</p>
 </main>
 <div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status" hidden><span id="toastMsg"></span><button class="alt" id="toastGo">Check tuning</button><button class="alt" id="toastX" aria-label="Dismiss">×</button></div>
 <script src="engine.js"></script>
 <script>
 {
@@ -573,6 +605,22 @@ $('#exportT').addEventListener('click',async()=>{
   $('#learnInfo').textContent=(msg||'Export blocked here: use the downloaded studio')+' · '+LEARN.fixes.length+' fixes';
 });
 $('#resetT').addEventListener('click',()=>{LEARN={fixes:[],map:{},seen:{},centers:{}};saveLearn();updateLearnInfo();renderFb()});
+// out-of-tune notices: each sustained note is compared with where it should sit (or where you taught it);
+// if a string keeps sounding sharp or flat, a small notice appears. It never stops anything.
+let tuneAcc=null;const tuneS=[0,1,2,3,4,5].map(()=>({ema:0,n:0,warned:-1e9}));
+function tuneStart(){const c=cols[cols.length-1];if(c&&!c.man)tuneAcc={note:c.m,raw:c.det,s:c.s,vals:[]};else tuneAcc=null}
+function tuneFinish(){
+  const a=tuneAcc;tuneAcc=null;if(!a||a.vals.length<10)return;
+  const v=a.vals.sort((x,y)=>x-y),med=v[v.length>>1]+(a.note-a.raw),ref=LEARN.centers[a.note]!==undefined?LEARN.centers[a.note]:a.note,dev=(med-ref)*100,t=tuneS[a.s];
+  if(Math.abs(dev)>45)return;                         // a bend or a slide, not tuning
+  t.ema=t.n?t.ema*.6+dev*.4:dev;t.n++;
+  if(t.n>=3&&Math.abs(t.ema)>=18&&performance.now()-t.warned>45000){t.warned=performance.now();
+    showToast(`${strName(a.s)} sounds ${Math.abs(Math.round(t.ema))}¢ ${t.ema>0?'sharp':'flat'}.`)}
+}
+let toastT=0;
+function showToast(msg){const el=$('#toast');$('#toastMsg').textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,10000)}
+$('#toastX').addEventListener('click',()=>$('#toast').hidden=true);
+$('#toastGo').addEventListener('click',()=>{$('#toast').hidden=true;const c=$('#calib');c.open=true;c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 // teach mode: click a fret, play it, and the studio stores how your guitar really sounds on that note
 const teach={on:false,target:null,samples:[],events:[],at:0};
 $('#teach').addEventListener('click',async()=>{teach.on=!teach.on;$('#teach').setAttribute('aria-pressed',teach.on);$('#teach').textContent=teach.on?'● Teach: on':'● Teach: off';
@@ -667,7 +715,8 @@ function frame(t){
       $('#needle').style.left=(50+ct)+'%';$('#cents').textContent=`tuner · ${ct>0?'+':''}${ct}¢`;
       if(cal.str)calFeed(res);
       else if(teach.target){if(performance.now()>quietUntil)teachFeed(res)}
-      else if(res.event&&performance.now()>quietUntil)onDetected(n,res.midi);
+      else if(res.event&&performance.now()>quietUntil){tuneFinish();onDetected(n,res.midi);tuneStart()}
+      else if(tuneAcc&&!res.held&&res.note===tuneAcc.raw)tuneAcc.vals.push(res.midi);
     }
   }else{level*=.93;$('#lvl').style.width=(level*100).toFixed(0)+'%'}
   drawSky();drawOrb(t);drawTitle(t);
@@ -761,7 +810,7 @@ $('#chan').addEventListener('change',()=>{route();save()});
 $('#dev').addEventListener('change',()=>{if(stream)startLive()});
 ['#tun','#capo'].forEach(s=>$(s).addEventListener('change',()=>{renderTab(false);renderFb();save()}));
 $('#gate').addEventListener('input',()=>{$('#gAuto').checked=false});$('#gate').addEventListener('change',save);['#gAuto','#boost'].forEach(q=>$(q).addEventListener('change',save));
-$('#clear').addEventListener('click',()=>{cols=[];sel=-1;tracker.reset();hist.fill(0);recent=[];count=0;curPc=-1;hand=3;$('#trail').innerHTML='';
+$('#clear').addEventListener('click',()=>{tuneAcc=null;cols=[];sel=-1;tracker.reset();hist.fill(0);recent=[];count=0;curPc=-1;hand=3;$('#trail').innerHTML='';
   $('#chips').innerHTML='<span class="hint">Play 6+ notes and I\'ll guess your key and the chords that fit</span>';$('#hubKey').textContent='Play 6+ notes';$('#hubSub').textContent='to find your key';
   $('#note').textContent='?';$('#note').style.color='';$('#oct').textContent='Play a single note';renderTab(false);updateCircle()});
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(tabText());b.textContent='Copied!'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy tab',1500)});

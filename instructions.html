@@ -31,6 +31,14 @@ kbd{font:inherit;font-size:14px;border:1px solid rgba(18,191,191,.35);border-rad
 code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
 .go{display:block;width:max-content;margin:44px auto 0;font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;color:#000;text-decoration:none;padding:13px 26px;border-radius:999px;background:#12BFBF}
 .foot{text-align:center;color:var(--dim);font-size:13px;margin-top:40px}
+:root{--aqua:#12BFBF;--mint:#2EA4A4;--slate:#4A8988;--ash:#706564;--rose:#95413F;--rust:#B12623;--red:#CD0B08;--teal:#007F7F;--deep:#004C4C;--abyss:#003333;--maroon:#7A0000;--ember:#3D0000}
+.card:nth-of-type(6n+1){background:linear-gradient(135deg,rgba(0,76,76,.22),rgba(0,51,51,.10));border-color:rgba(46,164,164,.35)}
+.card:nth-of-type(6n+2){background:linear-gradient(135deg,rgba(61,0,0,.26),rgba(149,65,63,.08));border-color:rgba(149,65,63,.4)}
+.card:nth-of-type(6n+3){background:linear-gradient(135deg,rgba(74,137,136,.12),rgba(0,51,51,.12));border-color:rgba(74,137,136,.4)}
+.card:nth-of-type(6n+4){background:linear-gradient(135deg,rgba(112,101,100,.12),rgba(61,0,0,.12));border-color:rgba(112,101,100,.45)}
+.card:nth-of-type(6n+5){background:linear-gradient(135deg,rgba(0,51,51,.28),rgba(0,127,127,.06));border-color:rgba(0,127,127,.45)}
+.card:nth-of-type(6n){background:linear-gradient(135deg,rgba(177,38,35,.10),rgba(61,0,0,.2));border-color:rgba(177,38,35,.4)}
+h2:nth-of-type(6n+2){color:#D0544F}h2:nth-of-type(6n+3){color:#4A8988}h2:nth-of-type(6n+4){color:#8E8584}h2:nth-of-type(6n){color:#B4605D}
 </style></head><body><main><nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html">Looper</a><a href="instructions.html" aria-current="page">Instructions</a><a href="about.html">About</a></nav>
 <p class="name">Instructions</p>
 <p class="lead">Five minutes from plugging in to seeing your playing as notes and tab.</p>
@@ -77,12 +85,14 @@ code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflo
 
 <h2>Looper</h2>
 <div class="card"><dl>
-<dt>Three loops that build a song</dt><dd>4, 8 and 16 bars. The 4-bar loop plays four times and the 8-bar loop twice for every pass of the 16-bar loop, so a groove, a chord progression and a melody stack into one song section.</dd>
+<dt>Seven loops, three time scales</dt><dd>Four 4-bar loops (A–D), two 8-bar loops (A–B) and one 16-bar loop, all locked to one tempo and one 16-bar section.</dd>
+<dt>In a line or all together</dt><dd><b>In a line</b> plays the 4-bar loops one after another (A in bars 1–4, B in 5–8, C in 9–12, D in 13–16) and the 8-bar loops A then B, while the 16-bar loop spans the section, which then repeats. <b>All together</b> repeats every loop on top of the others. The timeline above the rings shows which loop plays where, with a moving playhead.</dd>
 <dt>Set the tempo first</dt><dd>Type a <b>Tempo</b> or tap the <b>Tap</b> button in time, and pick <b>Beats per bar</b>. Tempo locks once a loop has sound in it; clear all loops to change it.</dd>
-<dt>Record</dt><dd>Click <b>Record</b> on a loop (or press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>). The very first take gets a one-bar count-in; after that, recording starts on the next bar line and runs for the loop's full length.</dd>
-<dt>Overdub</dt><dd>Adds a new layer on top while the loop keeps playing (<kbd>Q</kbd>, <kbd>W</kbd>, <kbd>E</kbd>). Click again to stop.</dd>
-<dt>Arrange</dt><dd><b>Mute</b> waits for the next bar line, so you can drop parts out and bring them back in time, like moving from verse to chorus.</dd>
-<dt>Timing sounds late?</dt><dd>Raise <b>Latency fix</b> a little until overdubs land on the beat. Use headphones if you switch on <b>Hear input</b>.</dd>
+<dt>Record</dt><dd>Click <b>Record</b> or press <kbd>1</kbd>–<kbd>7</kbd>. A big <b>3 · 2 · 1 · Start</b> counts you in. In a line, each loop records when its own bars come round; all together, it starts at the next bar.</dd>
+<dt>Overdub</dt><dd>Adds a layer while the loop keeps playing (<kbd>Q</kbd>–<kbd>U</kbd>). Click again to stop.</dd>
+<dt>Arrange</dt><dd><b>Mute</b> waits for the next bar line, so you can drop parts in and out in time.</dd>
+<dt>Clean, steady audio</dt><dd>Recording and playback run on the browser's real-time audio thread, so a busy computer can't cause clicks, gaps or skips. Loops repeat seamlessly, and loud overdubs are softly limited instead of crackling. Use headphones if you switch on <b>Hear input</b>, so the speakers don't feed back into your mic.</dd>
+<dt>Timing sounds late?</dt><dd>Raise <b>Latency fix</b> a little until overdubs land on the beat.</dd>
 <dt>Load and Save</dt><dd>Load any audio file into a loop, or save a loop as a WAV to open in Audacity.</dd>
 </dl></div>
 
