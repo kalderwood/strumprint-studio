@@ -47,8 +47,8 @@ code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflo
 <li><b>Open the studio.</b> Open <code>index.html</code> in Chrome.</li>
 <li><b>Start listening.</b> Click <b>Start listening</b> and choose <b>Allow</b> when Chrome asks for the microphone.</li>
 <li><b>Pick your input.</b> Choose your interface from <b>Input</b>. Leave <b>Channel</b> on <b>Both inputs</b> unless you know your guitar is on Input 1 or 2.</li>
-<li><b>Check your level.</b> Strum and watch the meter. It shows your level in dB. If it says <b>too quiet</b>, turn up your interface's gain or slide <b>Sensitivity</b> left.</li>
-<li><b>Tune up.</b> Play one open string. The big letter shows the note; the dot on the tuner sits in the teal middle when you're in tune.</li>
+<li><b>Check your level.</b> Strum and watch the meter. Leave <b>Input boost</b> and <b>Sensitivity</b> on <b>Auto</b>: quiet interfaces like a Focusrite are lifted automatically. If it says <b>turn up your interface gain</b>, turn the Gain knob on your interface until its ring flashes green when you play hard.</li>
+<li><b>Calibrate first.</b> Open <b>Step 1</b> at the top: measure your room noise, then play each open string when asked. The studio learns how your guitar is tuned and folds this step away when it's done.</li>
 <li><b>Play single notes.</b> Each note appears as tab on the easiest string and fret, and as a colored dot in the trail. Chords come in a later version.</li>
 <li><b>Read the circle.</b> After six or more notes, the circle of fifths lights up your likely key, and the chips below show the chords that fit it.</li>
 </ol></div>
@@ -59,13 +59,20 @@ code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflo
 <dt>Play a recording</dt><dd>Drop a WAV from Audacity on the box at the bottom, or click <b>Choose an audio file</b>. It plays out loud and transcribes as if you were playing live.</dd>
 </dl></div>
 
+<h2>Your tab</h2>
+<div class="card"><dl>
+<dt>Play it back</dt><dd><b>▶ Play</b> plays the tab with the timing you played it in, highlighting each note as it goes.</dd>
+<dt>Print or download</dt><dd><b>Print</b> gives a clean black-and-white tab sheet. <b>Download tab</b> saves it as text; <b>Download MIDI</b> saves a file that opens in MuseScore Studio, Audacity or any music app.</dd>
+<dt>Following along</dt><dd>When the tab fills up, it slides so the newest note sits a quarter of the way in, with plenty of room ahead.</dd>
+</dl></div>
+
 <h2>Train &amp; edit</h2>
 <div class="card"><dl>
 <dt>Enter notes by hand</dt><dd>In <b>Notes</b>, click any fret on the fretboard. You hear it and it's added to the tab with an aqua outline.</dd>
-<dt>Fix a wrong note</dt><dd>Click the note in the tab (it turns red), then click the fret you really played. The studio remembers the fix. Once the same mistake has been fixed at least twice, it corrects it by itself; those notes get a red outline.</dd>
-<dt>Calibrate</dt><dd><b>Measure noise</b> listens to your room for 2 seconds and sets the sensitivity. <b>Start string check</b> asks for each open string and shows which ones are sharp or flat. If your whole guitar is tuned to a different reference (say A = 432 Hz), it offers to switch to it.</dd>
+<dt>Fix a wrong note</dt><dd>Click the note in the tab (it turns red), then click the fret you really played. Once the same mistake has been fixed at least twice, the studio corrects it by itself; those notes get a red outline.</dd>
+<dt>Teach a note</dt><dd>Switch on <b>Teach</b>, click a fret and play it. The studio records exactly how your guitar sounds there (a small dot marks taught frets) and recognises it more reliably from then on. If it hears a completely different note, it asks you to try again instead of learning it.</dd>
 <dt>Practice</dt><dd>Click <b>New note</b> and play the red fret. You score a point for each correct note.</dd>
-<dt>Share your fixes</dt><dd><b>Export training data</b> saves your corrections as a file (CC0) you can add to the project, so future versions get better for everyone.</dd>
+<dt>Share your training</dt><dd><b>Export training data</b> saves your fixes as a file (CC0) you can add to the project, so future versions get better for everyone.</dd>
 </dl></div>
 
 <h2>Looper</h2>
@@ -83,7 +90,7 @@ code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflo
 <div class="card"><dl>
 <dt>Tuning</dt><dd>Standard, Drop D, half step down, Open G or DADGAD. The tab's string names follow it.</dd>
 <dt>Capo</dt><dd>The fret your capo is on. Tab numbers count from the capo.</dd>
-<dt>Sensitivity</dt><dd>Left picks up quieter playing; right ignores more background noise.</dd>
+<dt>Input boost and Sensitivity</dt><dd>Auto works for most setups. Input boost lifts quiet inputs by up to 36 dB. Moving the Sensitivity slider switches it to manual: right picks up quieter playing, left ignores more noise.</dd>
 <dt>Copy tab / Clear</dt><dd>Copy the tab as text to paste anywhere, or start fresh.</dd>
 <dt>The title</dt><dd>Click it to move the sand to its next stage. While you play, it follows your notes.</dd>
 </dl></div>

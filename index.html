@@ -65,7 +65,7 @@ h2{font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spac
 .tabwrap{overflow-x:auto;padding-bottom:6px}
 #tab{display:flex;font:600 16px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;min-height:186px}
 .tcol{display:grid;grid-template-rows:repeat(6,31px);flex:none;width:40px}
-.tcol.lab{width:34px;color:var(--dim);font-size:14px;position:sticky;left:0;z-index:1;background:#000D0D}
+.tcol.lab{width:40px;color:var(--dim);font-size:14px;position:sticky;left:0;z-index:1;background:#000D0D;border-right:6px solid #12BFBF;margin-right:4px;border-radius:0 3px 3px 0}
 .cell{display:grid;place-items:center;background:linear-gradient(transparent 15px,rgba(18,191,191,.3) 15px,rgba(18,191,191,.3) 16px,transparent 16px)}
 .lab .cell{background:none}
 .cell em{font-style:normal;padding:0 5px;border-radius:7px;color:#000;animation:pop .45s ease-out}
@@ -105,18 +105,38 @@ table.stab{border-collapse:collapse;font-size:14px;width:100%}
 table.stab td{padding:4px 6px;border-top:1px solid var(--line)}
 table.stab td:last-child{text-align:right;white-space:nowrap}
 .fbwrap{overflow-x:auto;padding-bottom:4px}
-.fb{display:grid;grid-template-columns:30px repeat(16,minmax(42px,1fr));gap:3px;min-width:740px}
+.fb{display:grid;grid-template-columns:30px minmax(42px,1fr) 8px repeat(15,minmax(42px,1fr));gap:3px;min-width:760px}
+.fb .nut{background:linear-gradient(90deg,#007F7F,#12BFBF 50%,#007F7F);border-radius:3px;margin:-2px 0}
+.fb .nut.h{background:none}
 .fb .sl,.fb .fn{color:var(--dim);font-size:12px;display:grid;place-items:center}
 .fb .fn.dot{color:#CD0B08;font-weight:600}
-.fb button.fr{height:36px;padding:0;border-radius:8px;border:1px solid rgba(18,191,191,.18);border-bottom:3px solid var(--n);background:#000D0D;color:var(--dim);font-size:12px;letter-spacing:0;justify-content:center}
+.fb button.fr{position:relative;height:36px;padding:0;border-radius:8px;border:1px solid rgba(18,191,191,.18);border-bottom:3px solid var(--n);background:#000D0D;color:var(--dim);font-size:12px;letter-spacing:0;justify-content:center}
 .fb button.fr:hover{border-color:#12BFBF;color:#12BFBF}
 .fb button.fr.tgt{background:#CD0B08;color:#000;border-color:#CD0B08}
 .fb button.fr.hit{background:#12BFBF;color:#000}
 #tab .tcol:not(.lab){cursor:pointer;border-radius:8px}
+#tab .tspace{flex:none}
+.fb button.fr.kn::after{content:'';position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#12BFBF}
+#teach[aria-pressed=true]{background:#CD0B08;color:#000;border-color:#CD0B08}
+details.calib{margin-top:14px;padding:14px 18px}
+details.calib summary{cursor:pointer;font-weight:500;letter-spacing:.02em;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:32px}
+details.calib summary::-webkit-details-marker{display:none}
+details.calib summary::after{content:'▾';margin-left:auto;color:var(--dim)}
+details.calib:not([open]) summary::after{content:'▸'}
+details.calib .steps2{margin:14px 0 4px}
+.badge{background:#CD0B08;color:#000;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
 #tab .tcol.sel{background:rgba(205,11,8,.22)}
 .cell em.man{box-shadow:0 0 0 2px #12BFBF}
 .cell em.lrn{box-shadow:0 0 0 2px #CD0B08}
 [hidden]{display:none!important}
+.chk2{display:flex!important;align-items:center;gap:6px;height:44px;align-self:end;font-size:14px!important;color:var(--ink)!important}
+.chk2 input{width:20px;height:20px;accent-color:#12BFBF}
+#gateVal{color:var(--ink)}
+#printArea{display:none}
+#tab .tcol.now{background:rgba(18,191,191,.28)}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;background:#fff;font:12pt Futura,Jost,sans-serif;padding:0}
+  #printArea h1{font-size:20pt;margin:0 0 6pt;background:none!important;color:#000!important;-webkit-text-fill-color:#000;text-align:left}#printArea p{margin:0 0 12pt;font-size:10pt}#printArea pre{font:11pt/1.35 Menlo,Consolas,monospace;white-space:pre-wrap}
+  body{background:#fff!important}}
 </style></head><body>
 <canvas id="sky"></canvas>
 <canvas id="ttl" aria-hidden="true" title="Click to move to the next stage"></canvas>
@@ -133,10 +153,21 @@ table.stab td:last-child{text-align:right;white-space:nowrap}
   <label>Channel<select id="chan"><option value="mix">Both inputs</option><option value="0">Input 1 only</option><option value="1">Input 2 only</option></select></label>
   <label>Tuning<select id="tun"></select></label>
   <label>Capo<input id="capo" type="number" min="0" max="9" value="0"></label>
-  <label>Sensitivity<input id="gate" type="range" min="1" max="30" value="4"></label>
+  <label>Input boost<select id="boost"><option value="auto">Auto</option><option value="0">0 dB</option><option value="12">+12 dB</option><option value="24">+24 dB</option><option value="36">+36 dB</option></select></label>
+  <label>Sensitivity · <span id="gateVal">auto</span><input id="gate" type="range" min="0" max="100" value="60" aria-describedby="gateVal"></label>
+  <label class="chk2"><input type="checkbox" id="gAuto" checked> Auto</label>
   <div class="meter" aria-label="Input level"><i id="lvl"></i><span id="status">Not listening</span></div>
 </div>
 <div id="banner" role="status"></div>
+<details class="card calib" id="calib" open>
+  <summary><span class="badge">Step 1</span> Calibrate to your guitar and room <span class="hint" id="calState">· takes about 30 seconds</span></summary>
+  <div class="steps2">
+      <div><b>1 · Room noise</b><p class="hint l">Stay quiet for 2 seconds so the studio ignores background hum.</p><button class="alt" id="calNoise">Measure noise</button><p class="hint l" id="noiseOut"></p></div>
+      <div><b>2 · Your strings</b><p class="hint l">Play each open string when asked, low to high, and let it ring.</p><button class="alt" id="calStr">Start string check</button><p class="hint l" id="strOut"></p><div id="strTable"></div></div>
+      <div><b>3 · Reference pitch</b><p class="hint l">440 Hz is standard. Change it if you tune to a recording or another instrument.</p><label class="inl">A4 <input id="a4" type="number" min="415" max="466" step=".1" value="440"> Hz</label><p><button class="alt" id="a4use" hidden></button></p></div>
+    </div>
+  
+</details>
 
 <div class="stage">
   <section class="card orb" aria-label="Current note">
@@ -155,23 +186,18 @@ table.stab td:last-child{text-align:right;white-space:nowrap}
 </div>
 
 <section class="card" style="margin-top:18px">
-  <h2>Live tab <span style="display:flex;gap:8px"><button id="copy" class="alt">Copy tab</button><button id="clear" class="alt">Clear</button></span></h2>
+  <h2>Live tab <span class="row" style="margin:0"><button id="play" class="alt">▶ Play</button><button id="print" class="alt">Print</button><button id="saveTxt" class="alt">Download tab</button><button id="saveMid" class="alt">Download MIDI</button><button id="copy" class="alt">Copy tab</button><button id="clear" class="alt">Clear</button></span></h2>
+  <p class="hint l" id="tabMsg" hidden></p>
   <div class="tabwrap" id="tabwrap"><div id="tab"></div></div>
   <div class="trail" id="trail" aria-label="Recent notes"></div>
 </section>
 
 <section class="card" id="train" style="margin-top:18px" aria-label="Train and edit notes">
-  <h2>Train &amp; edit <span class="tabs" role="tablist"><button class="tb on" data-p="edit" role="tab">Notes</button><button class="tb" data-p="cal" role="tab">Calibrate</button><button class="tb" data-p="prac" role="tab">Practice</button></span></h2>
+  <h2>Train &amp; edit <span class="tabs" role="tablist"><button class="tb on" data-p="edit" role="tab">Notes</button><button class="tb" data-p="prac" role="tab">Practice</button></span></h2>
   <div class="pane" id="p-edit">
-    <p class="hint l">Click a fret to add a note by hand. To fix a wrong note, click it in the tab above, then click the right fret. Every fix teaches the studio what your guitar really played.</p>
-    <div class="row"><button class="alt" id="undo">Undo</button><button class="alt" id="del" disabled>Delete note</button><button class="alt" id="playTab">▶ Play tab</button><button class="alt" id="exportT">Export training data</button><button class="alt" id="resetT">Reset learning</button><span class="hint" id="learnInfo"></span></div>
-  </div>
-  <div class="pane" id="p-cal" hidden>
-    <div class="steps2">
-      <div><b>1 · Room noise</b><p class="hint l">Stay quiet for 2 seconds so the studio ignores background hum.</p><button class="alt" id="calNoise">Measure noise</button><p class="hint l" id="noiseOut"></p></div>
-      <div><b>2 · Your strings</b><p class="hint l">Play each open string when asked, low to high, and let it ring.</p><button class="alt" id="calStr">Start string check</button><p class="hint l" id="strOut"></p><div id="strTable"></div></div>
-      <div><b>3 · Reference pitch</b><p class="hint l">440 Hz is standard. Change it if you tune to a recording or another instrument.</p><label class="inl">A4 <input id="a4" type="number" min="415" max="466" step=".1" value="440"> Hz</label><p><button class="alt" id="a4use" hidden></button></p></div>
-    </div>
+    <p class="hint l">Click a fret to add a note by hand. To fix a wrong note, click it in the tab above, then click the right fret. To make a note solid, switch on <b>Teach</b>, click its fret, and play it: the studio learns exactly how your guitar sounds there.</p>
+    <div class="row"><button class="alt" id="teach" aria-pressed="false">● Teach: off</button><button class="alt" id="undo">Undo</button><button class="alt" id="del" disabled>Delete note</button><button class="alt" id="exportT">Export training data</button><button class="alt" id="resetT">Reset learning</button><span class="hint" id="learnInfo"></span></div>
+    <p class="target" id="teachOut" hidden></p>
   </div>
   <div class="pane" id="p-prac" hidden>
     <div class="row"><label class="inl">Frets <select id="pRange"><option value="5">0–5</option><option value="12">0–12</option><option value="15">0–15</option></select></label><label class="inl"><input type="checkbox" id="pOct"> Any octave counts</label><button id="pNext">New note</button><span class="hint">Score <b id="pScore">0</b> · streak <b id="pStreak">0</b></span></div>
@@ -187,6 +213,7 @@ table.stab td:last-child{text-align:right;white-space:nowrap}
 </div>
 <p class="foot">Strumprint Studio v0.7 · open source, public domain (Unlicense) · single notes for now, chords come next · works best with a clean direct-input signal</p>
 </main>
+<div id="printArea" aria-hidden="true"></div>
 <script src="engine.js"></script>
 <script>
 {
@@ -213,19 +240,19 @@ const PMAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
 const PMIN=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let hp=null,ctx=null,an=null,buf=null,live=null,split=null,stream=null,fileSrc=null,demoNodes=[],active=false;
+let boostG=null,boostDb=0,inPeak=0,nfHist=[],hp=null,ctx=null,an=null,buf=null,live=null,split=null,stream=null,fileSrc=null,demoNodes=[],active=false;
 let cand=-1,stable=0,cur=-1,quiet=0,avg=0,onsetAt=-99,fno=0,curPc=-1,hand=3,level=0;
 let cols=[],hist=new Array(12).fill(0),recent=[],count=0,bursts=[];
 let A4=440,sel=-1,quietUntil=0;
 const noteName=m=>NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1);
 
 Object.keys(TUN).forEach(k=>$('#tun').insertAdjacentHTML('beforeend',`<option>${k}</option>`));
-try{const s=JSON.parse(localStorage.getItem('strumprint2')||'{}');if(s.tun&&TUN[s.tun])$('#tun').value=s.tun;if(s.capo!=null)$('#capo').value=s.capo;if(s.gate)$('#gate').value=s.gate;if(s.chan)$('#chan').value=s.chan}catch(e){}
-const save=()=>{try{localStorage.setItem('strumprint2',JSON.stringify({tun:$('#tun').value,capo:$('#capo').value,gate:$('#gate').value,chan:$('#chan').value}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('strumprint3')||'{}');if(s.tun&&TUN[s.tun])$('#tun').value=s.tun;if(s.capo!=null)$('#capo').value=s.capo;if(s.gate!=null)$('#gate').value=s.gate;if(s.gAuto!=null)$('#gAuto').checked=s.gAuto;if(s.boost)$('#boost').value=s.boost;if(s.chan)$('#chan').value=s.chan}catch(e){}
+const save=()=>{try{localStorage.setItem('strumprint3',JSON.stringify({tun:$('#tun').value,capo:$('#capo').value,gate:$('#gate').value,gAuto:$('#gAuto').checked,boost:$('#boost').value,chan:$('#chan').value}))}catch(e){}};
 
 function ensureCtx(){
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);
-    hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=55;hp.Q.value=.7;hp.connect(an); // removes mains hum and rumble below the lowest string
+    boostG=ctx.createGain();hp=ctx.createBiquadFilter();boostG.connect(hp);hp.type='highpass';hp.frequency.value=55;hp.Q.value=.7;hp.connect(an); // removes mains hum and rumble below the lowest string
     const sink=ctx.createGain();sink.gain.value=0;an.connect(sink);sink.connect(ctx.destination)} // silent sink keeps the analyser running in every browser
   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
 }
@@ -245,7 +272,7 @@ function route(){
   if(!live)return;
   try{live.disconnect()}catch(e){} try{split.disconnect()}catch(e){}
   const ch=$('#chan').value;
-  if(ch==='mix')live.connect(hp);else{live.connect(split);split.connect(hp,+ch)}
+  if(ch==='mix')live.connect(boostG);else{live.connect(split);split.connect(boostG,+ch)}
 }
 async function listDevices(){
   try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput');
@@ -317,7 +344,7 @@ function choosePos(m){
 function emit(m,o={}){
   const pc=m%12;curPc=pc;count++;
   const p=o.pos||choosePos(m);if(o.pos&&o.pos.f>0)hand=o.pos.f;
-  if(p){cols.push({s:p.s,f:p.f,pc,m,man:!!o.man,lrn:!!o.lrn,det:o.det==null?m:o.det});if(cols.length>600)cols.shift();renderTab(true)}
+  if(p){cols.push({s:p.s,f:p.f,pc,m,man:!!o.man,lrn:!!o.lrn,det:o.det==null?m:o.det,t:performance.now()});if(cols.length>600)cols.shift();renderTab(true)}
   for(let i=0;i<12;i++)hist[i]*=.95;hist[pc]+=1;
   recent.push(pc);if(recent.length>10)recent.shift();
   $('#trail').insertAdjacentHTML('afterbegin',`<div class="pill" style="background:${col(pc)};color:${inkOn(col(pc))}">${NAMES[pc]}</div>`);
@@ -393,8 +420,11 @@ function renderTab(scroll){
   if(!cols.length)h+='<div class="hint" style="align-self:center;padding:0 12px">Your tab appears here as you play</div>';
   const last=cols.length-1;
   h+=cols.map((c,j)=>`<div class="tcol${j===sel?' sel':''}" data-j="${j}" title="${noteName(c.m)}${c.man?' · entered by hand':c.lrn?' · fixed by what the studio learned':''}">`+[5,4,3,2,1,0].map(s=>`<div class="cell">${s===c.s?`<em class="${c.man?'man':c.lrn?'lrn':''}" style="background:${col(c.pc)};color:${inkOn(col(c.pc))}${j===last&&scroll?'':';animation:none'}">${c.f}</em>`:''}</div>`).join('')+'</div>').join('');
+  const w=$('#tabwrap');h+=`<div class="tspace" style="width:${Math.round(w.clientWidth*.78)}px"></div>`;
   $('#tab').innerHTML=h;
-  if(scroll){const w=$('#tabwrap');w.scrollLeft=w.scrollWidth}
+  // when the newest note nears the right edge, slide so it sits a quarter of the way in, leaving 3/4 blank ahead
+  if(scroll&&cols.length){const el=$('#tab').querySelector(`.tcol[data-j="${last}"]`);if(el){const x=el.offsetLeft+el.offsetWidth,vw=w.clientWidth;
+    if(x>w.scrollLeft+vw*.9||x<w.scrollLeft+50){const to=Math.max(0,x-vw*.25);reduce?w.scrollLeft=to:w.scrollTo({left:to,behavior:'smooth'})}}}
 }
 renderTab(false);
 function tabText(){
@@ -402,7 +432,7 @@ function tabText(){
   if(capo)out.push('Capo '+capo);
   for(let k=0;k<Math.max(cols.length,1);k+=16){
     const seg=cols.slice(k,k+16);
-    [5,4,3,2,1,0].forEach(s=>{const l=NAMES[(open[s]+capo)%12].replace('♯','#');out.push(l.padEnd(2)+'|'+seg.map(c=>(c.s===s?String(c.f):'').padStart(2,'-').padEnd(4,'-')).join('')+'|')});
+    [5,4,3,2,1,0].forEach(s=>{const l=NAMES[(open[s]+capo)%12].replace('♯','#');out.push(l.padEnd(2)+'||'+seg.map(c=>(c.s===s?String(c.f):'').padStart(2,'-').padEnd(4,'-')).join('')+'|')});
     out.push('');
   }
   return out.join('\n');
@@ -445,16 +475,19 @@ try{const v=+localStorage.getItem('strumprint-a4');if(v>=415&&v<=466)A4=v}catch(
 $('#a4').value=A4;
 const fminNow=()=>{const open=TUN[$('#tun').value],capo=+$('#capo').value||0;return Math.max(55,A4*2**((Math.min(...open)+capo-69-1.5)/12))};
 // what the studio has learned from your fixes: heard note -> the note you said it really was
-let LEARN={fixes:[],map:{},seen:{}};
-try{const v=JSON.parse(localStorage.getItem('strumprint-learn')||'null');if(v&&v.map)LEARN={fixes:v.fixes||[],map:v.map,seen:v.seen||{}}}catch(e){}
+let LEARN={fixes:[],map:{},seen:{},centers:{}};
+try{const v=JSON.parse(localStorage.getItem('strumprint-learn')||'null');if(v&&v.map)LEARN={fixes:v.fixes||[],map:v.map,seen:v.seen||{},centers:v.centers||{}}}catch(e){}
 const saveLearn=()=>{try{localStorage.setItem('strumprint-learn',JSON.stringify(LEARN))}catch(e){}};
 // a learned fix applies only after at least 2 matching corrections that make up most of that note's fixes
 function learned(m){const e=LEARN.map[m];if(!e)return null;let best=null,tot=0;for(const k in e){tot+=e[k];if(best===null||e[k]>e[best])best=k}
   return best!==null&&+best!==m&&e[best]>=2&&e[best]/tot>=.6&&e[best]/Math.max(1,LEARN.seen[m]||0)>=.3?+best:null}
-function updateLearnInfo(){const n=Object.keys(LEARN.map).filter(k=>learned(+k)!==null).length;
-  $('#learnInfo').textContent=LEARN.fixes.length?`${LEARN.fixes.length} fix${LEARN.fixes.length>1?'es':''} saved · ${n} learned`:'No fixes yet'}
+function updateLearnInfo(){const n=Object.keys(LEARN.map).filter(k=>learned(+k)!==null).length,c=Object.keys(LEARN.centers).length;
+  $('#learnInfo').textContent=`${c} note${c===1?'':'s'} taught · ${LEARN.fixes.length} fix${LEARN.fixes.length===1?'':'es'} saved · ${n} auto-corrected`}
 updateLearnInfo();
-function onDetected(n){
+// notes you've taught (or open strings from calibration) have a known pitch on your guitar: snap to the nearest one
+function snap(n,mf){let best=n,bd=Math.abs(mf-n)+.12;for(const k of [n-1,n,n+1]){const c=LEARN.centers[k];if(c!==undefined){const d=Math.abs(mf-c);if(d<.6&&d<bd){bd=d;best=k}}}return best}
+function onDetected(n,mf){
+  if(mf!==undefined)n=snap(n,mf);
   LEARN.seen[n]=(LEARN.seen[n]||0)+1;if(Object.values(LEARN.seen).reduce((a,b)=>a+b,0)%20===0)saveLearn();
   const fix=learned(n),m=fix===null?n:fix;
   if(prac.target)practiceCheck(m);
@@ -474,44 +507,104 @@ function playNote(m,when){
 // fretboard
 function renderFb(){
   const open=TUN[$('#tun').value],capo=+$('#capo').value||0;
-  let h='<div></div>'+Array.from({length:16},(_,f)=>`<div class="fn${[3,5,7,9,12,15].includes(f)?' dot':''}">${f}</div>`).join('');
+  const fn=f=>`<div class="fn${[3,5,7,9,12,15].includes(f)?' dot':''}">${f||'open'}</div>`;
+  let h='<div></div>'+fn(0)+'<div class="nut h"></div>'+Array.from({length:15},(_,i)=>fn(i+1)).join('');
   for(const s of [5,4,3,2,1,0]){h+=`<div class="sl">${NAMES[(open[s]+capo)%12]}</div>`;
-    for(let f=0;f<16;f++){const m=open[s]+capo+f,t=prac.target&&prac.target.s===s&&prac.target.f===f;
-      h+=`<button class="fr${t?' tgt':''}" data-s="${s}" data-f="${f}" style="--n:${col(m%12)}" aria-label="${noteName(m)}, ${strName(s)}, fret ${f}">${NAMES[m%12]}</button>`}}
+    for(let f=0;f<16;f++){const m=open[s]+capo+f,t=(prac.target&&prac.target.s===s&&prac.target.f===f)||(teach.target&&teach.target.s===s&&teach.target.f===f),k=LEARN.centers[m]!==undefined;
+      if(f===1)h+='<div class="nut" aria-hidden="true"></div>';
+      h+=`<button class="fr${t?' tgt':''}${k?' kn':''}" data-s="${s}" data-f="${f}" style="--n:${col(m%12)}" aria-label="${noteName(m)}, ${strName(s)}, fret ${f}${k?', taught':''}">${NAMES[m%12]}</button>`}}
   $('#fb').innerHTML=h;
 }
 $('#fb').addEventListener('click',e=>{
   const b=e.target.closest('button.fr');if(!b)return;
   const open=TUN[$('#tun').value],capo=+$('#capo').value||0,s=+b.dataset.s,f=+b.dataset.f,m=open[s]+capo+f;
+  if(teach.on){teachStart(s,f,m);return}
   playNote(m);
   if(sel>=0&&cols[sel]){const c=cols[sel];
     if(!c.man&&c.det!==m){LEARN.fixes.push({heard:noteName(c.det),heardMidi:c.det,correct:noteName(m),correctMidi:m,string:6-s,fret:f,a4:A4,tuning:$('#tun').value,capo,time:new Date().toISOString()});
       const e2=LEARN.map[c.det]=LEARN.map[c.det]||{};e2[m]=(e2[m]||0)+1;saveLearn();updateLearnInfo()}
-    cols[sel]={s,f,pc:m%12,m,man:true,det:c.det};sel=-1;$('#del').disabled=true;renderTab(false);return}
+    cols[sel]={s,f,pc:m%12,m,man:true,det:c.det,t:c.t};sel=-1;$('#del').disabled=true;renderTab(false);return}
   emit(m,{man:true,pos:{s,f}});
 });
 $('#tab').addEventListener('click',e=>{const c=e.target.closest('.tcol[data-j]');if(!c)return;const j=+c.dataset.j;sel=sel===j?-1:j;$('#del').disabled=sel<0;
   if(sel>=0&&cols[sel])playNote(cols[sel].m);renderTab(false)});
 $('#del').addEventListener('click',()=>{if(sel<0)return;cols.splice(sel,1);sel=-1;$('#del').disabled=true;renderTab(false)});
 $('#undo').addEventListener('click',()=>{if(sel>=0){sel=-1;$('#del').disabled=true}else cols.pop();renderTab(false)});
-$('#playTab').addEventListener('click',()=>{ensureCtx();const t0=ctx.currentTime+.1;cols.forEach((c,i)=>playNote(c.m,t0+i*.32))});
+// gaps between notes as you played them (kept between 0.15 and 1.2 s so long pauses don't stall playback)
+function timesOf(){const out=[0];for(let i=1;i<cols.length;i++){const g=cols[i].t&&cols[i-1].t?(cols[i].t-cols[i-1].t)/1000:.35;out.push(out[i-1]+Math.max(.15,Math.min(1.2,g)))}return out}
+let playTimers=[];
+function stopPlay(){playTimers.forEach(clearTimeout);playTimers=[];document.querySelectorAll('#tab .tcol.now').forEach(e=>e.classList.remove('now'));$('#play').textContent='▶ Play'}
+$('#play').addEventListener('click',()=>{
+  if(playTimers.length){stopPlay();return}
+  if(!cols.length)return;ensureCtx();const T=timesOf(),t0=ctx.currentTime+.15,w=$('#tabwrap');$('#play').textContent='■ Stop';
+  cols.forEach((c,i)=>{playNote(c.m,t0+T[i]);playTimers.push(setTimeout(()=>{
+    document.querySelectorAll('#tab .tcol.now').forEach(e=>e.classList.remove('now'));const el=$(`#tab .tcol[data-j="${i}"]`);
+    if(el){el.classList.add('now');const x=el.offsetLeft;if(x<w.scrollLeft+50||x>w.scrollLeft+w.clientWidth*.75)w.scrollLeft=Math.max(0,x-w.clientWidth*.25)}},(T[i]+.15)*1000))});
+  playTimers.push(setTimeout(stopPlay,(T[T.length-1]+1.2)*1000));
+});
+const tabMsg=t=>{const m=$('#tabMsg');m.hidden=!t;m.textContent=t||''};
+function saveFile(name,data,type){
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();tabMsg(`Saved ${name}.`)}
+  catch(e){tabMsg('Downloads are blocked in this preview. Use the studio on your computer or GitHub Pages.')}
+}
+const stamp=()=>new Date().toISOString().slice(0,16).replace('T','-').replace(':','');
+function tabHeader(){const capo=+$('#capo').value||0;return`Strumprint Studio tab\nTuning: ${$('#tun').value}${capo?` · Capo ${capo}`:''}\nNotes: ${cols.map(c=>noteName(c.m)).join(' ')}\n`}
+$('#saveTxt').addEventListener('click',()=>{if(!cols.length){tabMsg('Play or enter some notes first.');return}saveFile(`strumprint-tab-${stamp()}.txt`,tabHeader()+'\n'+tabText()+'\n','text/plain')});
+// a standard MIDI file (format 0), so the tab opens in MuseScore, a DAW or Audacity
+function midiFile(){
+  const T=timesOf(),tpq=480,tpsec=960,ev=[];   // 120 BPM: 960 ticks per second
+  cols.forEach((c,i)=>{const on=Math.round(T[i]*tpsec),dur=Math.round(Math.min(i<cols.length-1?T[i+1]-T[i]:1,1)*tpsec);ev.push([on,0x90,c.m,90],[on+Math.max(60,dur-10),0x80,c.m,0])});
+  ev.sort((a,b)=>a[0]-b[0]||(a[1]===0x80?-1:1));
+  const vlq=n=>{const b=[n&127];while(n>>=7)b.unshift((n&127)|128);return b};
+  const tr=[0,0xFF,0x51,3,0x07,0xA1,0x20, 0,0xC0,25];   // tempo 120, acoustic steel guitar
+  let last=0;ev.forEach(([t,st,n,v])=>{tr.push(...vlq(t-last),st,n,v);last=t});tr.push(0,0xFF,0x2F,0);
+  const hd=[0x4D,0x54,0x68,0x64,0,0,0,6,0,0,0,1,tpq>>8,tpq&255],tk=[0x4D,0x54,0x72,0x6B,(tr.length>>>24)&255,(tr.length>>16)&255,(tr.length>>8)&255,tr.length&255];
+  return new Uint8Array([...hd,...tk,...tr]);
+}
+$('#saveMid').addEventListener('click',()=>{if(!cols.length){tabMsg('Play or enter some notes first.');return}saveFile(`strumprint-${stamp()}.mid`,midiFile(),'audio/midi')});
+$('#print').addEventListener('click',()=>{if(!cols.length){tabMsg('Play or enter some notes first.');return}
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  $('#printArea').innerHTML=`<h1>Strumprint Studio</h1><p>${esc(tabHeader()).replace(/\n/g,'<br>')}</p><pre>${esc(tabText())}</pre>`;
+  try{window.print()}catch(e){tabMsg('Printing is blocked in this preview. Use the studio on your computer or GitHub Pages.')}});
 $('#exportT').addEventListener('click',async()=>{
   const data=JSON.stringify({app:'Strumprint Studio',license:'CC0',a4:A4,fixes:LEARN.fixes,learned:Object.fromEntries(Object.keys(LEARN.map).map(k=>[noteName(+k),learned(+k)===null?null:noteName(learned(+k))]))},null,2);
   let msg='';try{await navigator.clipboard.writeText(data);msg='Copied to clipboard'}catch(e){}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='strumprint-training.json';document.body.appendChild(a);a.click();a.remove();msg=msg?msg+' and saved':'Saved'}catch(e){}
   $('#learnInfo').textContent=(msg||'Export blocked here: use the downloaded studio')+' · '+LEARN.fixes.length+' fixes';
 });
-$('#resetT').addEventListener('click',()=>{LEARN={fixes:[],map:{},seen:{}};saveLearn();updateLearnInfo()});
+$('#resetT').addEventListener('click',()=>{LEARN={fixes:[],map:{},seen:{},centers:{}};saveLearn();updateLearnInfo();renderFb()});
+// teach mode: click a fret, play it, and the studio stores how your guitar really sounds on that note
+const teach={on:false,target:null,samples:[],events:[],at:0};
+$('#teach').addEventListener('click',async()=>{teach.on=!teach.on;$('#teach').setAttribute('aria-pressed',teach.on);$('#teach').textContent=teach.on?'● Teach: on':'● Teach: off';
+  const o=$('#teachOut');o.hidden=!teach.on;o.className='target';
+  if(teach.on){o.textContent='Click the fret you want to teach.';if(!(active&&live))await startLive()}else{teach.target=null;renderFb()}});
+function teachStart(s,f,m){teach.target={s,f,m};teach.samples=[];teach.events=[];teach.at=performance.now();tracker.reset();quietUntil=performance.now()+250;
+  const o=$('#teachOut');o.className='target';o.textContent=`Play ${noteName(m)}: ${strName(s)}, fret ${f}, and let it ring…`;renderFb()}
+function teachFeed(res){
+  const T=teach.target;if(Math.abs(res.midi-T.m)<13)teach.samples.push(res.midi);if(res.event)teach.events.push(res.note);
+  if(teach.samples.length<36&&performance.now()-teach.at<7000)return;
+  const o=$('#teachOut');
+  if(teach.samples.length<10){o.className='target no';o.textContent=`Didn't hear ${noteName(T.m)}. Check your level and click the fret to try again.`;teach.target=null;renderFb();return}
+  const v=teach.samples.sort((a,b)=>a-b),med=v[v.length>>1],heard=Math.round(med);
+  if(Math.abs(med-T.m)<.75){const prev=LEARN.centers[T.m];LEARN.centers[T.m]=prev===undefined?med:prev*.5+med*.5;const ct=Math.round((med-T.m)*100);
+    o.className='target ok';o.textContent=`Taught ${noteName(T.m)}${Math.abs(ct)<=4?' (spot on)':` (your guitar plays it ${Math.abs(ct)}¢ ${ct>0?'sharp':'flat'})`}. Click another fret, or Teach to stop.`}
+  else if(![1,12,19,24].includes(Math.abs(heard-T.m))){o.className='target no';o.textContent=`Heard ${noteName(heard)}, which isn't ${noteName(T.m)}. Check the fret and click it to try again.`;teach.target=null;renderFb();return}
+  else{const e2=LEARN.map[heard]=LEARN.map[heard]||{};e2[T.m]=(e2[T.m]||0)+2;LEARN.seen[heard]=Math.max(LEARN.seen[heard]||0,1);
+    LEARN.fixes.push({heard:noteName(heard),heardMidi:heard,correct:noteName(T.m),correctMidi:T.m,string:6-T.s,fret:T.f,a4:A4,tuning:$('#tun').value,capo:+$('#capo').value||0,taught:true,time:new Date().toISOString()});
+    o.className='target ok';o.textContent=`Heard ${noteName(heard)}, so from now on that sound is written as ${noteName(T.m)}.`}
+  saveLearn();updateLearnInfo();teach.target=null;renderFb();
+}
 // tabs of the panel
 $('#train').addEventListener('click',e=>{const t=e.target.closest('.tb');if(!t)return;
   document.querySelectorAll('#train .tb').forEach(b=>b.classList.toggle('on',b===t));
-  ['edit','cal','prac'].forEach(p=>$('#p-'+p).hidden=p!==t.dataset.p)});
+  ['edit','prac'].forEach(p=>$('#p-'+p).hidden=p!==t.dataset.p)});
 // calibration
 const cal={noise:false,vals:[],str:false,i:0,samples:[],res:[],at:0};
 async function needInput(){if(!(active&&live))await startLive();return active&&!!live}
 $('#calNoise').addEventListener('click',async()=>{if(!await needInput())return;cal.vals=[];cal.noise=true;$('#noiseOut').textContent='Listening… stay quiet';
-  setTimeout(()=>{cal.noise=false;const v=cal.vals.sort((a,b)=>a-b),p90=v[Math.floor(v.length*.9)]||0,g=Math.max(1,Math.min(30,Math.round(p90*1000*2.5+1)));
-    $('#gate').value=g;save();$('#noiseOut').textContent=`Room noise ${(20*Math.log10(p90+1e-9)).toFixed(0)} dB, so sensitivity is now ${g}.`},2000)});
+  setTimeout(()=>{cal.noise=false;const v=cal.vals.sort((a,b)=>a-b),p90=v[Math.floor(v.length*.9)]||0;
+    const nd=20*Math.log10(p90+1e-9),gv=Math.max(0,Math.min(100,Math.round((-30-(nd+10))/.6)));$('#gate').value=gv;$('#gAuto').checked=false;save();
+    $('#noiseOut').textContent=`Room noise ${nd.toFixed(0)} dB, so the studio now listens from ${(nd+10).toFixed(0)} dB up. Tick Auto to let it follow the room instead.`},2000)});
 $('#calStr').addEventListener('click',async()=>{if(!await needInput())return;cal.str=true;cal.i=0;cal.samples=[];cal.res=[];cal.at=performance.now();$('#strTable').innerHTML='';$('#a4use').hidden=true;tracker.reset();calPrompt()});
 function calPrompt(){$('#strOut').textContent=`Play the open ${strName(cal.i)} and let it ring…`}
 function calFeed(res){
@@ -526,11 +619,13 @@ function calFeed(res){
   }
 }
 function calDone(){
-  cal.str=false;const got=cal.res.filter(r=>r.cents!==null),mean=got.length?got.reduce((a,r)=>a+r.cents,0)/got.length:0,spread=got.length?Math.max(...got.map(r=>r.cents))-Math.min(...got.map(r=>r.cents)):0;
+  cal.str=false;{const open=TUN[$('#tun').value],capo=+$('#capo').value||0;cal.res.forEach(r=>{if(r.cents!==null)LEARN.centers[open[r.s]+capo]=open[r.s]+capo+r.cents/100});saveLearn();updateLearnInfo();renderFb()}const got=cal.res.filter(r=>r.cents!==null),mean=got.length?got.reduce((a,r)=>a+r.cents,0)/got.length:0,spread=got.length?Math.max(...got.map(r=>r.cents))-Math.min(...got.map(r=>r.cents)):0;
   $('#strTable').innerHTML='<table class="stab">'+cal.res.map(r=>`<tr><td>${strName(r.s)}</td><td>${r.cents===null?'not heard':Math.abs(r.cents)<=5?'in tune':`${Math.abs(r.cents)}¢ ${r.cents>0?'sharp':'flat'}`}</td></tr>`).join('')+'</table>';
   $('#strOut').textContent=got.length?(spread>15?'Some strings are out of tune with each other: tune them with the tuner above, then check again.':'Your strings agree with each other.'):'No strings heard. Check your input and try again.';
   if(got.length>=4&&spread<=15&&Math.abs(mean)>4){const na=Math.round(A4*2**(mean/1200)*10)/10;const b=$('#a4use');b.hidden=false;b.textContent=`Use A4 = ${na} Hz (your guitar's overall tuning)`;b.onclick=()=>{setA4(na);b.hidden=true}}
+  if(got.length){try{localStorage.setItem('strumprint-calibrated','1')}catch(e){}$('#calState').textContent='· done ✓ (open to redo)'}
 }
+try{if(localStorage.getItem('strumprint-calibrated')){$('#calib').open=false;$('#calState').textContent='· done ✓ (open to redo)'}}catch(e){}
 function setA4(v){A4=Math.max(415,Math.min(466,+v||440));$('#a4').value=A4;tracker.reset();try{localStorage.setItem('strumprint-a4',A4)}catch(e){}}
 $('#a4').addEventListener('change',e=>setA4(e.target.value));
 // practice
@@ -549,10 +644,20 @@ function frame(t){
   if(an&&active){
     an.getFloatTimeDomainData(buf);
     const r=PitchEngine.detect(buf,ctx.sampleRate,{fmin:fminNow(),fmax:1400}),rms=r.rms;
-    const db=20*Math.log10(rms+1e-9);level=Math.max(0,Math.min(1,(db+60)/55));
+    const db=20*Math.log10(rms+1e-9);level=Math.max(0,Math.min(1,(db+80)/80));
     $('#lvl').style.width=(level*100).toFixed(0)+'%';
-    const gate=(+$('#gate').value)/1000;
-    if(live&&fno%15===0)status(`Listening · ${Math.max(-90,db).toFixed(0)} dB${rms<gate?' · too quiet':''}`);
+    // input boost: quiet interfaces (a guitar straight into a Focusrite) are lifted so the loudest playing peaks near -6 dB
+    if(live){let pk=0;for(let i=buf.length-1024;i<buf.length;i++){const a=Math.abs(buf[i]);if(a>pk)pk=a}
+      const g=Math.pow(10,boostDb/20);inPeak=Math.max(pk/g,inPeak*.9993);
+      const want=$('#boost').value==='auto'?Math.max(0,Math.min(36,20*Math.log10(.5/Math.max(inPeak,1e-5)))):+$('#boost').value;
+      if(Math.abs(want-boostDb)>.5){boostDb+=Math.sign(want-boostDb)*Math.min(Math.abs(want-boostDb),want>boostDb?.15:2);boostG.gain.setTargetAtTime(Math.pow(10,boostDb/20),ctx.currentTime,.05)}}
+    // sensitivity: auto follows the quietest moments (the room's noise) and listens 10 dB above them
+    nfHist.push(rms);if(nfHist.length>240)nfHist.shift();
+    let gate;
+    if($('#gAuto').checked){const v=[...nfHist].sort((a,b)=>a-b),nf=v[Math.floor(v.length*.1)]||1e-5;gate=Math.min(Math.pow(10,-35/20),Math.max(Math.pow(10,-90/20),nf*3.16))}
+    else gate=Math.pow(10,(-30-.6*$('#gate').value)/20);
+    if(fno%15===0){$('#gateVal').textContent=`${(20*Math.log10(gate)).toFixed(0)} dB${$('#gAuto').checked?' auto':''}`;
+      if(live){const raw=20*Math.log10(inPeak+1e-9);status(`Listening · ${Math.max(-90,db-boostDb).toFixed(0)} dB in${boostDb>.5?` +${boostDb.toFixed(0)} boost`:''}${raw<-45?' · turn up your interface gain':rms<gate?' · too quiet':''}`)}}
     if(cal.noise)cal.vals.push(rms);
     const res=tracker.step(r,gate,A4);
     if(res&&r.f){
@@ -561,7 +666,8 @@ function frame(t){
       $('#oct').textContent=`${noteName(n)} · ${r.f.toFixed(1)} Hz`;
       $('#needle').style.left=(50+ct)+'%';$('#cents').textContent=`tuner · ${ct>0?'+':''}${ct}¢`;
       if(cal.str)calFeed(res);
-      else if(res.event&&performance.now()>quietUntil)onDetected(n);
+      else if(teach.target){if(performance.now()>quietUntil)teachFeed(res)}
+      else if(res.event&&performance.now()>quietUntil)onDetected(n,res.midi);
     }
   }else{level*=.93;$('#lvl').style.width=(level*100).toFixed(0)+'%'}
   drawSky();drawOrb(t);drawTitle(t);
@@ -612,7 +718,8 @@ function titleNote(pc){lastNoteAt=performance.now();const md=MODES[pos(pc)];if(p
 const NEXT={title:'vibrate',vibrate:'print',print:'waves',waves:'title'},DUR={title:3800,vibrate:1500,print:6800,waves:7500};
 const advance=()=>{const n=NEXT[phase];if(n==='waves')enterWaves();else setPhase(n)};
 function drawTitle(t){
-  const[W,H,d]=size(tc);if(W!==tW||H!==tH||!P.length)sampleTitle();
+  const[W,H,d]=size(tc);if(W<4||H<4)return;  // hidden (printing or a collapsed view): nothing to draw
+  if(W!==tW||H!==tH||!P.length)sampleTitle();
   const now=performance.now(),playing=now-lastNoteAt<3000,age=now-phaseAt;
   if(reduce)phase='title';
   else if(!playing&&age>DUR[phase])advance();
@@ -653,7 +760,7 @@ $('#demo').addEventListener('click',playDemo);
 $('#chan').addEventListener('change',()=>{route();save()});
 $('#dev').addEventListener('change',()=>{if(stream)startLive()});
 ['#tun','#capo'].forEach(s=>$(s).addEventListener('change',()=>{renderTab(false);renderFb();save()}));
-$('#gate').addEventListener('change',save);
+$('#gate').addEventListener('input',()=>{$('#gAuto').checked=false});$('#gate').addEventListener('change',save);['#gAuto','#boost'].forEach(q=>$(q).addEventListener('change',save));
 $('#clear').addEventListener('click',()=>{cols=[];sel=-1;tracker.reset();hist.fill(0);recent=[];count=0;curPc=-1;hand=3;$('#trail').innerHTML='';
   $('#chips').innerHTML='<span class="hint">Play 6+ notes and I\'ll guess your key and the chords that fit</span>';$('#hubKey').textContent='Play 6+ notes';$('#hubSub').textContent='to find your key';
   $('#note').textContent='?';$('#note').style.color='';$('#oct').textContent='Play a single note';renderTab(false);updateCircle()});

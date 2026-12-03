@@ -83,6 +83,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <button id="tap" title="Tap four or more times in time">Tap</button>
   <label>Beats per bar<select id="bpb"><option value="4">4</option><option value="3">3</option><option value="6">6</option></select></label>
   <label class="chk"><input id="countin" type="checkbox" checked> 1-bar count-in</label>
+  <label>Input boost<select id="boost"><option value="0">0 dB</option><option value="6">+6 dB</option><option value="12">+12 dB</option><option value="18">+18 dB</option><option value="24">+24 dB</option></select></label>
   <label>Latency fix (ms)<input id="lat" type="number" min="0" max="500" step="5" value="40"></label>
   <label class="chk"><input id="mon" type="checkbox"> Hear input</label>
   <label class="chk"><input id="click" type="checkbox" checked> Click</label>
@@ -129,7 +130,7 @@ function ensureCtx(){
     ctx=new (window.AudioContext||window.webkitAudioContext)();sr=ctx.sampleRate;
     master=ctx.createGain();master.connect(ctx.destination);
     clickBus=ctx.createGain();clickBus.gain.value=.35;clickBus.connect(ctx.destination);
-    inMix=ctx.createGain();monG=ctx.createGain();monG.gain.value=0;inMix.connect(monG);monG.connect(ctx.destination);
+    inMix=ctx.createGain();inMix.gain.value=Math.pow(10,(+$('#boost').value||0)/20);monG=ctx.createGain();monG.gain.value=0;inMix.connect(monG);monG.connect(ctx.destination);
     proc=ctx.createScriptProcessor(4096,1,1);inMix.connect(proc);
     const sink=ctx.createGain();sink.gain.value=0;proc.connect(sink);sink.connect(ctx.destination);
     proc.onaudioprocess=capture;
@@ -206,7 +207,7 @@ function capture(e){
     const rsA=Math.round((lp.rs-t0)*sr),reA=rsA+N;let done=false;
     for(let i=0;i<n;i++){const a=a0+i;if(a<rsA)continue;if(a>=reA){done=true;break}
       if(lp.state==='armed'){lp.state='rec';lp.peaks.fill(0)}
-      const k=a%N;buf[k]=x[i];const b=k*BINS/N|0,av=Math.abs(x[i]);if(av>lp.peaks[b])lp.peaks[b]=av}
+      const k=a%N,xv=x[i]>1?1:x[i]<-1?-1:x[i];buf[k]=xv;const b=k*BINS/N|0,av=Math.abs(xv);if(av>lp.peaks[b])lp.peaks[b]=av}
     if(done&&lp.state==='rec'){lp.state='play';play(lp);applyGain(lp)}
   }
 }
@@ -357,6 +358,7 @@ setInterval(tempoLock,300);setTempo();
 $('#clock').addEventListener('click',()=>running?stopClock():startClock());
 $('#connect').addEventListener('click',connectInput);
 $('#chan').addEventListener('change',route);
+$('#boost').addEventListener('change',e=>{ensureCtx();inMix.gain.setTargetAtTime(Math.pow(10,(+e.target.value||0)/20),ctx.currentTime,.05)});
 $('#dev').addEventListener('change',()=>{if(stream)connectInput()});
 $('#mon').addEventListener('change',e=>{ensureCtx();monG.gain.setTargetAtTime(e.target.checked?1:0,ctx.currentTime,.02)});
 addEventListener('keydown',e=>{
