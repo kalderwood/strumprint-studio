@@ -5,32 +5,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Rubik+Moonrocks&display=swap" rel="stylesheet">
 <style>
 /* Same studio as the app: basalt ground, patina and lava accents, Futura text, Rubik Moonrocks name */
-:root{color-scheme:dark;--bg:#16181F;--ink:#F3ECE6;--dim:#A3ABBF;--line:rgba(18,191,191,.2);--panel:rgba(35,40,56,.62)}
+:root{color-scheme:dark;--bg:#000000;--ink:#12BFBF;--dim:#099F9F;--line:rgba(18,191,191,.2);--panel:rgba(0,127,127,.07)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#3D0000,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.65 Futura,'Futura PT',Jost,'Century Gothic',sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:28px max(5vw,18px) 64px}
 nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
 nav a{color:var(--dim);text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid transparent}
 nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--line);outline:none}
-nav a[aria-current]{color:#16181F;background:#12BFBF}
-.name{font:400 clamp(34px,6vw,52px)/1.05 'Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#E2622A);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a[aria-current]{color:#000000;background:#12BFBF}
+.name{font:400 clamp(34px,6vw,52px)/1.05 'Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#CD0B08);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{text-align:center;color:var(--dim);margin:8px auto 40px;max-width:34em}
 h2{font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#12BFBF;margin:40px 0 12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:6px 26px 18px}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
-ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid rgba(255,255,255,.06)}
+ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid rgba(18,191,191,.12)}
 ol.steps li:last-child{border:0}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#16181F;background:var(--c,#12BFBF)}
-ol.steps li:nth-child(2){--c:#09A0A0}ol.steps li:nth-child(3){--c:#007F7F;color:inherit}ol.steps li:nth-child(4){--c:#6B3A4A}ol.steps li:nth-child(5){--c:#CD0B08}ol.steps li:nth-child(6){--c:#D83719}ol.steps li:nth-child(n+7){--c:#E2622A}
-ol.steps li:nth-child(n+3)::before{color:#F3ECE6}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#000000;background:var(--c,#12BFBF)}
+ol.steps li:nth-child(2){--c:#099F9F}ol.steps li:nth-child(3){--c:#007F7F;color:inherit}ol.steps li:nth-child(4){--c:#7A0000}ol.steps li:nth-child(5){--c:#CD0B08}ol.steps li:nth-child(6){--c:#CD0B08}ol.steps li:nth-child(n+7){--c:#CD0B08}
+ol.steps li::before{color:#000}
 b{font-weight:600}
 dl{margin:0}dt{font-weight:600;margin-top:16px}dd{margin:2px 0 0;color:var(--dim)}
 ul{padding-left:20px}li{margin:6px 0}
 a{color:#12BFBF}
-code{font-size:15px;background:#232838;padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
-.go{display:block;width:max-content;margin:44px auto 0;font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;color:#F3ECE6;text-decoration:none;padding:13px 26px;border-radius:999px;background:linear-gradient(90deg,#CD0B08,#E2622A)}
+code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
+.go{display:block;width:max-content;margin:44px auto 0;font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;color:#000;text-decoration:none;padding:13px 26px;border-radius:999px;background:#12BFBF}
 .foot{text-align:center;color:var(--dim);font-size:13px;margin-top:40px}
-</style></head><body><main><nav aria-label="Pages"><a href="index.html">Studio</a><a href="instructions.html">Instructions</a><a href="about.html" aria-current="page">About</a></nav>
+</style></head><body><main><nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html">Looper</a><a href="instructions.html">Instructions</a><a href="about.html" aria-current="page">About</a></nav>
 <p class="name">Strumprint Studio</p>
 <p class="lead">Strum a song, get its print: notes, tab and the shape of its key, written out as you play.</p>
 

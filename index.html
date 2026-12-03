@@ -7,30 +7,30 @@
 /* VOICE: playful but crafted, a surreal instrument glowing in the dark
    IDEA: lava meeting oxidised copper: sound is heat, notes cool from molten orange into patina teal
    PICTURE: a breathing note orb beside a circle of fifths split into a cool basalt half and a molten half; basalt flow lines drift behind
-   COLOUR and TYPE: only the two mood-board palettes and mixes between them: basalt #16181F/#232838, patina #12BFBF/#007F7F, slate #39486A, plum #6B3A4A, lava #E2622A/#A8432A, red #CD0B08/#7A0000/#3D0000; Rubik Moonrocks for the sand title, Futura (Jost fallback) for everything else
+   COLOUR and TYPE: only the two mood-board palettes and mixes between them: basalt #000000/#001A1A, patina #12BFBF/#007F7F, slate #007F7F, plum #7A0000, lava #CD0B08/#7A0000, red #CD0B08/#7A0000/#3D0000; Rubik Moonrocks for the sand title, Futura (Jost fallback) for everything else
    LAYOUT: control bar, orb | circle, tab band, note trail, file dock */
-:root{color-scheme:dark;--bg:#16181F;--ink:#F3ECE6;--dim:#A3ABBF;--line:rgba(18,191,191,.2);--panel:rgba(35,40,56,.62);--teal:#12BFBF;--lava:#E2622A;--red:#CD0B08}
+:root{color-scheme:dark;--bg:#000000;--ink:#12BFBF;--dim:#099F9F;--line:rgba(18,191,191,.2);--panel:rgba(0,127,127,.07);--teal:#12BFBF;--lava:#CD0B08;--red:#CD0B08}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#3D0000,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.01em;overflow-x:clip}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:6px max(4vw,14px) 48px}
 #ttl{position:relative;z-index:1;display:block;width:100%;height:clamp(150px,24vw,260px);cursor:pointer;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1{display:inline-block;font:400 clamp(34px,5vw,52px)/1.05 'Rubik Moonrocks',Jost,sans-serif;margin:0;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#E2622A);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{display:inline-block;font:400 clamp(34px,5vw,52px)/1.05 'Rubik Moonrocks',Jost,sans-serif;margin:0;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#CD0B08);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--dim);margin:0 0 18px;text-align:center}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border-radius:22px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px)}
 .bar label{display:grid;gap:3px;font-size:13px;color:var(--dim)}
-select,input[type=number]{font:16px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;color:var(--ink);background:#232838;border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px}
-input[type=number]{width:72px}input[type=range]{width:130px;height:44px;accent-color:#E2622A}
-button,.filebtn{font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;color:#16181F;background:#12BFBF;display:inline-flex;align-items:center;gap:8px}
-button.alt,.filebtn{background:#232838;color:var(--ink);border:1px solid var(--line)}
-button.hot{background:linear-gradient(90deg,#CD0B08,#E2622A);color:#F3ECE6}
+select,input[type=number]{font:16px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;color:var(--ink);background:#001A1A;border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px}
+input[type=number]{width:72px}input[type=range]{width:130px;height:44px;accent-color:#CD0B08}
+button,.filebtn{font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spacing:.06em;height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;color:#000000;background:#12BFBF;display:inline-flex;align-items:center;gap:8px}
+button.alt,.filebtn{background:#001A1A;color:var(--ink);border:1px solid var(--line)}
+button.hot{background:#CD0B08;color:#000}
 button:hover,.filebtn:hover{filter:brightness(1.12)}
 button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-within{outline:3px solid #12BFBF;outline-offset:2px}
-.meter{flex:1 1 140px;height:44px;border-radius:999px;background:#232838;border:1px solid var(--line);overflow:hidden;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#007F7F,#12BFBF 45%,#E2622A 75%,#CD0B08);transition:width .06s}
-.meter span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink);text-shadow:0 1px 4px #16181F,0 0 2px #16181F}
-#banner{display:none;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:rgba(226,98,42,.12);border:1px solid rgba(226,98,42,.55)}
+.meter{flex:1 1 140px;height:44px;border-radius:999px;background:#001A1A;border:1px solid var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#007F7F,#12BFBF 45%,#CD0B08 75%,#CD0B08);transition:width .06s}
+.meter span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink);text-shadow:0 1px 4px #000000,0 0 2px #000000}
+#banner{display:none;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:rgba(205,11,8,.12);border:1px solid rgba(205,11,8,.55)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;margin-top:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:18px;position:relative}
 .orb{display:grid;place-items:center;min-height:420px;overflow:hidden}
@@ -38,15 +38,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
 .orbtxt{position:relative;text-align:center}
 #note{font:700 clamp(96px,15vw,160px)/1 Futura,'Futura PT',Jost,'Century Gothic',sans-serif;transition:color .2s;text-shadow:0 0 40px currentColor}
 #oct{font-size:17px;color:var(--dim)}
-.tuner{width:min(300px,70vw);height:12px;border-radius:9px;margin:16px auto 6px;background:linear-gradient(90deg,#7A0000,#CD0B08 20%,#E2622A 38%,#12BFBF 50%,#E2622A 62%,#CD0B08 80%,#7A0000);position:relative;opacity:.85}
-.tuner b{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;left:50%;border-radius:50%;background:#F3ECE6;box-shadow:0 0 0 4px #16181F,0 0 22px #12BFBF;transition:left .08s}
+.tuner{width:min(300px,70vw);height:12px;border-radius:9px;margin:16px auto 6px;background:linear-gradient(90deg,#7A0000,#CD0B08 20%,#CD0B08 38%,#12BFBF 50%,#CD0B08 62%,#CD0B08 80%,#7A0000);position:relative;opacity:.85}
+.tuner b{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;left:50%;border-radius:50%;background:#12BFBF;box-shadow:0 0 0 4px #000000,0 0 22px #12BFBF;transition:left .08s}
 #cents{font-size:15px;color:var(--dim);white-space:nowrap}
 .circ svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
-.wedge{stroke:#16181F;stroke-width:3;transition:fill .35s}
-.lbl{font:600 17px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#16181F;stroke-width:4px;pointer-events:none}
+.wedge{stroke:#000000;stroke-width:3;transition:fill .35s}
+.lbl{font:600 17px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#12BFBF;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#000000;stroke-width:5px;pointer-events:none}
 .lbl.m{font-size:13px}
-#hubKey{font:700 34px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#fff;text-anchor:middle}
-#hubSub{font:14px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#A3ABBF;text-anchor:middle}
+#hubKey{font:700 34px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#12BFBF;text-anchor:middle}
+#hubSub{font:14px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#099F9F;text-anchor:middle}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;min-height:36px}
 .chip{padding:5px 14px;border-radius:999px;font-weight:600;letter-spacing:.04em;color:#000;white-space:nowrap}
 .hint{color:var(--dim);font-size:14px;text-align:center}
@@ -54,30 +54,36 @@ h2{font:500 15px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;letter-spac
 .tabwrap{overflow-x:auto;padding-bottom:6px}
 #tab{display:flex;font:600 16px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;min-height:186px}
 .tcol{display:grid;grid-template-rows:repeat(6,31px);flex:none;width:40px}
-.tcol.lab{width:34px;color:var(--dim);font-size:14px;position:sticky;left:0;z-index:1;background:#1D2029}
+.tcol.lab{width:34px;color:var(--dim);font-size:14px;position:sticky;left:0;z-index:1;background:#000D0D}
 .cell{display:grid;place-items:center;background:linear-gradient(transparent 15px,rgba(18,191,191,.3) 15px,rgba(18,191,191,.3) 16px,transparent 16px)}
 .lab .cell{background:none}
 .cell em{font-style:normal;padding:0 5px;border-radius:7px;color:#000;animation:pop .45s ease-out}
 @keyframes pop{from{transform:scale(2.2);filter:blur(3px)}to{transform:none}}
 .trail{display:flex;gap:8px;flex-wrap:wrap;min-height:40px;margin-top:12px}
 .pill{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#000;font-weight:600;font-size:15px}
-.dock{margin-top:18px;border:2px dashed rgba(226,98,42,.4);border-radius:28px;padding:22px;text-align:center}
+.dock{margin-top:18px;border:2px dashed rgba(205,11,8,.4);border-radius:28px;padding:22px;text-align:center}
 .dock.over{border-color:#12BFBF;background:rgba(18,191,191,.07)}
 .filebtn input{position:absolute;opacity:0;width:1px;height:1px}
 .pages{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:-8px 0 18px}
 .pages a{color:var(--dim);text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid transparent}
 .pages a:hover,.pages a:focus-visible{color:var(--ink);border-color:var(--line);outline:none}
-.pages a[aria-current]{color:#16181F;background:#12BFBF}
+.pages a[aria-current]{color:#000000;background:#12BFBF}
 .foot{color:var(--dim);font-size:13px;margin-top:22px;text-align:center}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.orb{min-height:320px}}
 @media(prefers-reduced-motion:reduce){.cell em{animation:none}*{transition:none!important}}
+
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#007F7F}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#007F7F}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#CD0B08;border:2px solid #000;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#CD0B08;border:2px solid #000}
 </style></head><body>
 <canvas id="sky"></canvas>
 <canvas id="ttl" aria-hidden="true" title="Click to move to the next stage"></canvas>
 <main>
 <h1 class="sr">Strumprint Studio</h1>
 <p class="sub">Play your guitar. Watch it turn into notes, tab and the circle of fifths.</p>
-<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Studio</a><a href="instructions.html">Instructions</a><a href="about.html">About</a></nav>
+<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Studio</a><a href="looper.html">Looper</a><a href="instructions.html">Instructions</a><a href="about.html">About</a></nav>
 
 <div class="bar">
   <button id="go" class="hot">▶ Start listening</button>
@@ -130,15 +136,17 @@ const MIN=['Am','Em','Bm','F♯m','C♯m','G♯m','D♯m','B♭m','Fm','Cm','Gm'
 const pos=pc=>((pc%12)+12)*7%12;
 // cool basalt/patina half (C..B) meets the molten half (F#..F); the seam F|C is the lava edge
 // every swatch is from the two mood boards or the midpoint between two of them
-const PAL=['#12BFBF','#09A0A0','#007F7F','#1D6475','#39486A','#524159','#6B3A4A','#9C1D25','#CD0B08','#D83719','#E2622A','#C55229'];
-const BG='#16181F';
+// the 12 notes walk around the first mood board: aqua → teal → red → deep red → back, with blends between neighbours
+const ANCH=['#12BFBF','#007F7F','#CD0B08','#7A0000'];
+const PAL=Array.from({length:12},(_,i)=>{const a=ANCH[i/3|0],b=ANCH[((i/3|0)+1)%4],t=(i%3)/3,A=[1,3,5].map(k=>parseInt(a.slice(k,k+2),16)),B=[1,3,5].map(k=>parseInt(b.slice(k,k+2),16));return'#'+A.map((v,j)=>Math.round(v+(B[j]-v)*t).toString(16).padStart(2,'0')).join('')});
+const BG='#000000';
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const rgba=(h,a)=>`rgba(${hx(h).join(',')},${a})`;
-const inkOn=h=>{const[r,g,b]=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.18?'#16181F':'#F3ECE6'};
+const inkOn=h=>{const[r,g,b]=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.1?'#000000':'#12BFBF'};
 const colI=i=>PAL[((i%12)+12)%12];
 const col=pc=>colI(pos(pc));
-const glow=pc=>mix(col(pc),'#F3ECE6',.28); // lifted tint so dark swatches still read as text on basalt
+const glow=pc=>mix(col(pc),'#12BFBF',.28); // lifted tint so dark swatches still read as text on basalt
 const TUN={'Standard (E A D G B E)':[40,45,50,55,59,64],'Drop D':[38,45,50,55,59,64],'Half step down':[39,44,49,54,58,63],'Open G':[38,43,50,55,59,62],'DADGAD':[38,45,50,55,57,62]};
 const PMAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
 const PMIN=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
@@ -262,7 +270,7 @@ for(let i=0;i<12;i++){
   const a0=(-105+i*30)*Math.PI/180,a1=(-75+i*30)*Math.PI/180;
   html+=`<path class="wedge" id="o${i}" d="${arc(122,200,a0,a1)}"/><path class="wedge" id="i${i}" d="${arc(72,122,a0,a1)}"/>`;
 }
-html+='<g id="trace"></g><circle r="72" fill="#16181F"/><circle r="205" fill="none" stroke="rgba(18,191,191,.25)" stroke-dasharray="2 6"/>';
+html+='<g id="trace"></g><circle r="72" fill="#000000"/><circle r="205" fill="none" stroke="rgba(18,191,191,.25)" stroke-dasharray="2 6"/>';
 for(let i=0;i<12;i++){const a=(-90+i*30)*Math.PI/180;
   html+=`<text class="lbl" x="${(161*Math.cos(a)).toFixed(1)}" y="${(161*Math.sin(a)).toFixed(1)}">${MAJ[i]}</text><text class="lbl m" x="${(97*Math.cos(a)).toFixed(1)}" y="${(97*Math.sin(a)).toFixed(1)}">${MIN[i]}</text>`}
 html+='<text id="hubKey" y="6">?</text><text id="hubSub" y="30">key guess</text>';
@@ -281,13 +289,13 @@ function updateCircle(){
   if(key){const maj=key.minor?(key.k+3)%12:key.k;ti=pos(maj);tmin=key.minor;[-1,0,1].forEach(d=>fam.add((ti+d+12)%12))}
   for(let i=0;i<12;i++){
     const c=colI(i),inF=fam.has(i),now=curPc>=0&&pos(curPc)===i;
-    $('#o'+i).style.fill=now?mix(c,'#F3ECE6',.18):inF?(i===ti&&!tmin?c:mix(c,BG,.4)):mix(c,BG,.74);
+    $('#o'+i).style.fill=now?mix(c,'#12BFBF',.18):inF?(i===ti&&!tmin?c:mix(c,BG,.4)):mix(c,BG,.74);
     $('#i'+i).style.fill=inF?(i===ti&&tmin?c:mix(c,BG,.55)):mix(c,BG,.88);
   }
   let t='';
   for(let j=1;j<recent.length;j++){
     const A=(-90+pos(recent[j-1])*30)*Math.PI/180,B=(-90+pos(recent[j])*30)*Math.PI/180,r=186;
-    t+=`<path d="M${(r*Math.cos(A)).toFixed(1)} ${(r*Math.sin(A)).toFixed(1)} Q 0 0 ${(r*Math.cos(B)).toFixed(1)} ${(r*Math.sin(B)).toFixed(1)}" fill="none" stroke="${mix(col(recent[j]),'#F3ECE6',.15)}" stroke-width="3" stroke-linecap="round" opacity="${(j/recent.length*.75).toFixed(2)}"/>`;
+    t+=`<path d="M${(r*Math.cos(A)).toFixed(1)} ${(r*Math.sin(A)).toFixed(1)} Q 0 0 ${(r*Math.cos(B)).toFixed(1)} ${(r*Math.sin(B)).toFixed(1)}" fill="none" stroke="${mix(col(recent[j]),'#12BFBF',.15)}" stroke-width="3" stroke-linecap="round" opacity="${(j/recent.length*.75).toFixed(2)}"/>`;
   }
   $('#trace').innerHTML=t;
   if(key){
@@ -323,14 +331,14 @@ function tabText(){
 
 // visuals
 const sky=$('#sky'),sg=sky.getContext('2d'),oc=$('#orbc'),og=oc.getContext('2d');
-const blobs=Array.from({length:7},(_,i)=>({x:Math.random(),y:Math.random(),r:.18+Math.random()*.2,c:['#007F7F','#E2622A','#12BFBF','#CD0B08','#39486A','#6B3A4A','#E2622A'][i],vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0004}));
+const blobs=Array.from({length:7},(_,i)=>({x:Math.random(),y:Math.random(),r:.18+Math.random()*.2,c:['#007F7F','#CD0B08','#12BFBF','#CD0B08','#007F7F','#7A0000','#CD0B08'][i],vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0004}));
 function size(c,mx=1.5){const d=Math.min(devicePixelRatio||1,mx),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}return[c.width,c.height,d]}
 function drawSky(){
   const[W,H,d]=size(sky,.75);sg.clearRect(0,0,W,H);
   const tt=reduce?0:performance.now()/9000;sg.lineWidth=1.2*d;
   for(let k=0;k<34;k++){const y0=(k+.5)/34*H;sg.beginPath();
     for(let x=0;x<=W;x+=24*d){const y=y0+Math.sin(x/W*6.3+k*.7+tt)*14*d+Math.sin(x/W*17+k*1.9-tt*1.6)*5*d;x?sg.lineTo(x,y):sg.moveTo(x,y)}
-    sg.strokeStyle=k%9===4?rgba('#E2622A',.10+level*.25):rgba('#39486A',.32);sg.stroke()}
+    sg.strokeStyle=k%9===4?rgba('#CD0B08',.10+level*.25):rgba('#007F7F',.32);sg.stroke()}
   sg.globalCompositeOperation='lighter';
   blobs.forEach(b=>{if(!reduce){b.x+=b.vx;b.y+=b.vy;if(b.x<0||b.x>1)b.vx*=-1;if(b.y<0||b.y>1)b.vy*=-1}
     const r=b.r*Math.max(W,H)*(1+level*1.5),g=sg.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,r);
@@ -350,7 +358,7 @@ function drawOrb(t){
     og.beginPath();
     for(let i=0;i<=256;i++){const k=i%256,a=k/256*Math.PI*2+(reduce?0:t/4000*(ring+1)),v=active?buf[(k*7+ring*40)%buf.length]:0;
       const r=R*(1+ring*.13)+v*R*.9;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);i?og.lineTo(x,y):og.moveTo(x,y)}
-    og.strokeStyle=rgba([nc,'#12BFBF','#E2622A'][ring],.8-ring*.2);og.lineWidth=(3-ring)*d;og.stroke();
+    og.strokeStyle=rgba([nc,'#12BFBF','#CD0B08'][ring],.8-ring*.2);og.lineWidth=(3-ring)*d;og.stroke();
   }
 }
 
@@ -387,7 +395,7 @@ requestAnimationFrame(frame);
 // breaks apart into flowing waves before reforming. While you play, the sand stays in the waves, which flow along a Chladni plate's nodal lines, f = cos(nπx)cos(mπy) - cos(mπx)cos(nπy).
 const tc=$('#ttl'),tg=tc.getContext('2d');
 const MODES=[[1,2],[2,3],[1,4],[3,4],[2,5],[3,5],[1,6],[4,5],[2,7],[3,7],[5,6],[4,7]];
-const TCOL=['#12BFBF','#09A0A0','#007F7F','#6B3A4A','#CD0B08','#D83719','#E2622A'];
+const TCOL=['#12BFBF','#099F9F','#007F7F','#7A0000','#CD0B08','#CD0B08','#CD0B08'];
 const PRINTS=['A · whorl','B · loop','C · arch','D · cross','E · spiral'];
 let P=[],tgts=[],plates=[],tW=0,tH=0,phase='title',phaseAt=performance.now(),mode=[2,5],flow=0,lastNoteAt=-1e9,shake=0,printK=-1;
 function sampleTitle(){
@@ -431,7 +439,7 @@ function drawTitle(t){
   if(reduce)phase='title';
   else if(!playing&&age>DUR[phase])advance();
   if(phase==='waves')flow+=(.35+level*2.2)*d;
-  tg.globalCompositeOperation='source-over';tg.fillStyle=reduce?'#16181F':'rgba(22,24,31,.32)';tg.fillRect(0,0,W,H);
+  tg.globalCompositeOperation='source-over';tg.fillStyle=reduce?'#000000':'rgba(0,0,0,.32)';tg.fillRect(0,0,W,H);
   const amp=(1+level*4+shake*6)*d;shake*=.95;
   const vib=phase==='vibrate'?(age/DUR.vibrate)**2*6*d:0;
   if(phase==='print'){const al=Math.min(1,age/900)*.22;tg.strokeStyle=rgba('#12BFBF',al);tg.lineWidth=d;plates.forEach(pl=>{tg.beginPath();tg.arc(pl.x,pl.y,pl.R*1.04,0,Math.PI*2);tg.stroke()})}
@@ -454,7 +462,7 @@ function drawTitle(t){
   tg.globalCompositeOperation='lighter';const r=1.5*d;
   B.forEach((arr,k)=>{tg.fillStyle=rgba(TCOL[k],.85);for(const p of arr)tg.fillRect(p.x-r/2,p.y-r/2,r,r)});
   if(phase==='print'){tg.globalCompositeOperation='source-over';tg.font=`500 ${12*d}px Futura,'Futura PT',Jost,'Century Gothic',sans-serif`;tg.textAlign='center';
-    tg.textAlign='left';tg.fillStyle=rgba('#A3ABBF',Math.min(1,age/900));tg.fillText('cymatic fingerprint '+PRINTS[printK],12*d,16*d)}
+    tg.textAlign='left';tg.fillStyle=rgba('#099F9F',Math.min(1,age/900));tg.fillText('cymatic fingerprint '+PRINTS[printK],12*d,16*d)}
 }
 tc.addEventListener('click',()=>{lastNoteAt=-1e9;advance()});
 addEventListener('resize',()=>{tW=0});

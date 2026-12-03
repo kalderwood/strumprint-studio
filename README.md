@@ -7,6 +7,7 @@ Strumprint Studio is a free, open-source web app. Plug your guitar into an audio
 - **The note you're playing**, with a tuner
 - **Live tab** on the easiest string and fret, with tuning and capo settings
 - **The circle of fifths**: your likely key, the chords that fit, and the path your notes take
+- **A looper** (`looper.html`): 10, 20 and 40 second loops that nest inside each other on one clock, drawn as moiré rings
 - **A cymatic title**: sand particles that form the name, shake into fingerprint patterns and follow your notes
 
 ## Run it
@@ -29,7 +30,7 @@ No interface handy? Click **Try a demo**, or drop in a WAV recorded in Audacity.
 
 ## Status
 
-v0.7: single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
+v0.8: looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
 
 ## Contributing
 
