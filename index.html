@@ -42,11 +42,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
 .tuner b{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;left:50%;border-radius:50%;background:#12BFBF;box-shadow:0 0 0 4px #000000,0 0 22px #12BFBF;transition:left .08s}
 #cents{font-size:15px;color:var(--dim);white-space:nowrap}
 .circ svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
-.wedge{stroke:#000000;stroke-width:3;transition:fill .35s}
-.lbl{font:600 17px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#12BFBF;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#000000;stroke-width:5px;pointer-events:none}
-.lbl.m{font-size:13px}
-#hubKey{font:700 34px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#12BFBF;text-anchor:middle}
-#hubSub{font:14px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#099F9F;text-anchor:middle}
+.plate circle{fill:none;stroke:#007F7F;opacity:.28}
+.frame circle,.frame line{fill:none;stroke:#007F7F;stroke-width:1;opacity:.55}
+.nd circle{fill:#000D0D;stroke:#007F7F;stroke-width:1.2;transition:fill .3s,stroke .3s}
+.nd text{font:600 18px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#099F9F;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .3s}
+.nd.mi text{font-weight:500;font-size:15px}
+.nd text.sm{font-size:10.5px}
+.nd.fam circle{fill:#002B2B;stroke:#12BFBF;stroke-width:1.6}.nd.fam text{fill:#12BFBF}
+.nd.tonic circle{fill:#CD0B08;stroke:#CD0B08}.nd.tonic text{fill:#000}
+.nd.now circle{stroke:#CD0B08;stroke-width:3}
+.sig{font:600 14px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#CD0B08;text-anchor:middle;dominant-baseline:central}
+.sig.on{fill:#12BFBF;font-size:16px}
+.hub{fill:#000;stroke:#007F7F;stroke-width:1}
+#ripple.go{animation:rip 1.4s ease-out both;transform-box:fill-box}
+@keyframes rip{from{opacity:1}to{opacity:.35}}
+#hubKey{font:600 12.5px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#12BFBF;text-anchor:middle}
+#hubSub{font:10.5px Futura,'Futura PT',Jost,'Century Gothic',sans-serif;fill:#099F9F;text-anchor:middle}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;min-height:36px}
 .chip{padding:5px 14px;border-radius:999px;font-weight:600;letter-spacing:.04em;color:#000;white-space:nowrap}
 .hint{color:var(--dim);font-size:14px;text-align:center}
@@ -77,6 +88,35 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;ba
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#007F7F}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#CD0B08;border:2px solid #000;margin-top:-7px}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#CD0B08;border:2px solid #000}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs .tb{height:38px;padding:0 14px;font-size:13px;background:#001A1A;color:var(--ink);border:1px solid var(--line)}
+.tabs .tb.on{background:#12BFBF;color:#000}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+.hint.l{text-align:left;margin:0 0 8px}
+.inl{display:inline-flex;align-items:center;gap:6px;color:var(--dim);font-size:14px}
+.inl input[type=checkbox]{width:20px;height:20px;accent-color:#12BFBF}
+.steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.steps2>div{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.steps2 b{font-weight:600}
+.target{font-size:20px;margin:4px 0 12px;color:var(--ink)}
+.target.ok{color:#12BFBF}.target.no{color:#CD0B08}
+table.stab{border-collapse:collapse;font-size:14px;width:100%}
+table.stab td{padding:4px 6px;border-top:1px solid var(--line)}
+table.stab td:last-child{text-align:right;white-space:nowrap}
+.fbwrap{overflow-x:auto;padding-bottom:4px}
+.fb{display:grid;grid-template-columns:30px repeat(16,minmax(42px,1fr));gap:3px;min-width:740px}
+.fb .sl,.fb .fn{color:var(--dim);font-size:12px;display:grid;place-items:center}
+.fb .fn.dot{color:#CD0B08;font-weight:600}
+.fb button.fr{height:36px;padding:0;border-radius:8px;border:1px solid rgba(18,191,191,.18);border-bottom:3px solid var(--n);background:#000D0D;color:var(--dim);font-size:12px;letter-spacing:0;justify-content:center}
+.fb button.fr:hover{border-color:#12BFBF;color:#12BFBF}
+.fb button.fr.tgt{background:#CD0B08;color:#000;border-color:#CD0B08}
+.fb button.fr.hit{background:#12BFBF;color:#000}
+#tab .tcol:not(.lab){cursor:pointer;border-radius:8px}
+#tab .tcol.sel{background:rgba(205,11,8,.22)}
+.cell em.man{box-shadow:0 0 0 2px #12BFBF}
+.cell em.lrn{box-shadow:0 0 0 2px #CD0B08}
+[hidden]{display:none!important}
 </style></head><body>
 <canvas id="sky"></canvas>
 <canvas id="ttl" aria-hidden="true" title="Click to move to the next stage"></canvas>
@@ -109,7 +149,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
   </section>
   <section class="card circ" aria-label="Circle of fifths">
-    <svg id="circle" viewBox="-220 -220 440 440" role="img" aria-label="Circle of fifths showing the guessed key"></svg>
+    <svg id="circle" viewBox="-240 -240 480 480" role="img" aria-label="Circle of fifths showing the guessed key"></svg>
     <div class="chips" id="chips"><span class="hint">Play 6+ notes and I'll guess your key and the chords that fit</span></div>
   </section>
 </div>
@@ -120,13 +160,34 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <div class="trail" id="trail" aria-label="Recent notes"></div>
 </section>
 
+<section class="card" id="train" style="margin-top:18px" aria-label="Train and edit notes">
+  <h2>Train &amp; edit <span class="tabs" role="tablist"><button class="tb on" data-p="edit" role="tab">Notes</button><button class="tb" data-p="cal" role="tab">Calibrate</button><button class="tb" data-p="prac" role="tab">Practice</button></span></h2>
+  <div class="pane" id="p-edit">
+    <p class="hint l">Click a fret to add a note by hand. To fix a wrong note, click it in the tab above, then click the right fret. Every fix teaches the studio what your guitar really played.</p>
+    <div class="row"><button class="alt" id="undo">Undo</button><button class="alt" id="del" disabled>Delete note</button><button class="alt" id="playTab">▶ Play tab</button><button class="alt" id="exportT">Export training data</button><button class="alt" id="resetT">Reset learning</button><span class="hint" id="learnInfo"></span></div>
+  </div>
+  <div class="pane" id="p-cal" hidden>
+    <div class="steps2">
+      <div><b>1 · Room noise</b><p class="hint l">Stay quiet for 2 seconds so the studio ignores background hum.</p><button class="alt" id="calNoise">Measure noise</button><p class="hint l" id="noiseOut"></p></div>
+      <div><b>2 · Your strings</b><p class="hint l">Play each open string when asked, low to high, and let it ring.</p><button class="alt" id="calStr">Start string check</button><p class="hint l" id="strOut"></p><div id="strTable"></div></div>
+      <div><b>3 · Reference pitch</b><p class="hint l">440 Hz is standard. Change it if you tune to a recording or another instrument.</p><label class="inl">A4 <input id="a4" type="number" min="415" max="466" step=".1" value="440"> Hz</label><p><button class="alt" id="a4use" hidden></button></p></div>
+    </div>
+  </div>
+  <div class="pane" id="p-prac" hidden>
+    <div class="row"><label class="inl">Frets <select id="pRange"><option value="5">0–5</option><option value="12">0–12</option><option value="15">0–15</option></select></label><label class="inl"><input type="checkbox" id="pOct"> Any octave counts</label><button id="pNext">New note</button><span class="hint">Score <b id="pScore">0</b> · streak <b id="pStreak">0</b></span></div>
+    <p id="pTarget" class="target">Press New note, then play the red fret.</p>
+  </div>
+  <div class="fbwrap"><div id="fb" class="fb" aria-label="Fretboard: click a fret to enter a note"></div></div>
+</section>
+
 <div class="dock" id="dock">
   <p style="margin:0 0 10px">Drop an Audacity WAV here, or</p>
   <label class="filebtn">Choose an audio file<input id="file" type="file" accept="audio/*"></label>
   <p class="hint" style="margin:10px 0 0" id="fileinfo">It plays out loud and transcribes as if you were playing live.</p>
 </div>
-<p class="foot">Strumprint Studio v0.7 · open source, public domain (Unlicense) · single notes for now, chords come in Step 7 · works best with a clean direct-input signal</p>
+<p class="foot">Strumprint Studio v0.7 · open source, public domain (Unlicense) · single notes for now, chords come next · works best with a clean direct-input signal</p>
 </main>
+<script src="engine.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -152,16 +213,19 @@ const PMAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
 const PMIN=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let ctx=null,an=null,buf=null,live=null,split=null,stream=null,fileSrc=null,demoNodes=[],active=false;
+let hp=null,ctx=null,an=null,buf=null,live=null,split=null,stream=null,fileSrc=null,demoNodes=[],active=false;
 let cand=-1,stable=0,cur=-1,quiet=0,avg=0,onsetAt=-99,fno=0,curPc=-1,hand=3,level=0;
 let cols=[],hist=new Array(12).fill(0),recent=[],count=0,bursts=[];
+let A4=440,sel=-1,quietUntil=0;
+const noteName=m=>NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1);
 
 Object.keys(TUN).forEach(k=>$('#tun').insertAdjacentHTML('beforeend',`<option>${k}</option>`));
 try{const s=JSON.parse(localStorage.getItem('strumprint2')||'{}');if(s.tun&&TUN[s.tun])$('#tun').value=s.tun;if(s.capo!=null)$('#capo').value=s.capo;if(s.gate)$('#gate').value=s.gate;if(s.chan)$('#chan').value=s.chan}catch(e){}
 const save=()=>{try{localStorage.setItem('strumprint2',JSON.stringify({tun:$('#tun').value,capo:$('#capo').value,gate:$('#gate').value,chan:$('#chan').value}))}catch(e){}};
 
 function ensureCtx(){
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=2048;buf=new Float32Array(2048);
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=4096;buf=new Float32Array(4096);
+    hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=55;hp.Q.value=.7;hp.connect(an); // removes mains hum and rumble below the lowest string
     const sink=ctx.createGain();sink.gain.value=0;an.connect(sink);sink.connect(ctx.destination)} // silent sink keeps the analyser running in every browser
   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
 }
@@ -181,7 +245,7 @@ function route(){
   if(!live)return;
   try{live.disconnect()}catch(e){} try{split.disconnect()}catch(e){}
   const ch=$('#chan').value;
-  if(ch==='mix')live.connect(an);else{live.connect(split);split.connect(an,+ch)}
+  if(ch==='mix')live.connect(hp);else{live.connect(split);split.connect(hp,+ch)}
 }
 async function listDevices(){
   try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput');
@@ -213,7 +277,7 @@ function playDemo(){
     const o=ctx.createOscillator(),g=ctx.createGain(),t=t0+i*.36;
     o.type='triangle';o.frequency.value=440*2**((m-69)/12);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.002,t+.34);
-    o.connect(g);g.connect(an);g.connect(ctx.destination);o.start(t);o.stop(t+.35);demoNodes.push(o);
+    o.connect(g);g.connect(hp);g.connect(ctx.destination);o.start(t);o.stop(t+.35);demoNodes.push(o);
   });
   active=true;status('Demo playing');
   setTimeout(()=>{if(demoNodes.length){demoNodes=[];active=false;status('Demo finished')}},seq.length*360+400);
@@ -224,7 +288,7 @@ async function playFile(f){
   try{
     const ab=await ctx.decodeAudioData(await f.arrayBuffer());
     stopAll();banner('');
-    fileSrc=ctx.createBufferSource();fileSrc.buffer=ab;fileSrc.connect(an);fileSrc.connect(ctx.destination);
+    fileSrc=ctx.createBufferSource();fileSrc.buffer=ab;fileSrc.connect(hp);fileSrc.connect(ctx.destination);
     fileSrc.onended=()=>{active=false;status('File finished');fileSrc=null};
     fileSrc.start();active=true;status('Playing file');
     $('#fileinfo').textContent=`${f.name} · ${ab.duration.toFixed(1)} s`;
@@ -250,10 +314,10 @@ function choosePos(m){
   open.forEach((o,s)=>{const f=m-o-capo;if(f<0||f>19-capo)return;const cost=Math.abs(f-hand)+(f===0?.6:0)+s*.01;if(!best||cost<best.cost)best={s,f,cost}});
   if(best&&best.f>0)hand=best.f;return best;
 }
-function emit(m){
+function emit(m,o={}){
   const pc=m%12;curPc=pc;count++;
-  const p=choosePos(m);
-  if(p){cols.push({s:p.s,f:p.f,pc});if(cols.length>600)cols.shift();renderTab(true)}
+  const p=o.pos||choosePos(m);if(o.pos&&o.pos.f>0)hand=o.pos.f;
+  if(p){cols.push({s:p.s,f:p.f,pc,m,man:!!o.man,lrn:!!o.lrn,det:o.det==null?m:o.det});if(cols.length>600)cols.shift();renderTab(true)}
   for(let i=0;i<12;i++)hist[i]*=.95;hist[pc]+=1;
   recent.push(pc);if(recent.length>10)recent.shift();
   $('#trail').insertAdjacentHTML('afterbegin',`<div class="pill" style="background:${col(pc)};color:${inkOn(col(pc))}">${NAMES[pc]}</div>`);
@@ -262,20 +326,29 @@ function emit(m){
   updateCircle();titleNote(pc);
 }
 
-// circle of fifths
-const svg=$('#circle'),NS='http://www.w3.org/2000/svg';
-const arc=(r1,r2,a0,a1)=>{const P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');return`M${P(r2,a0)}A${r2} ${r2} 0 0 1 ${P(r2,a1)}L${P(r1,a1)}A${r1} ${r1} 0 0 0 ${P(r1,a0)}Z`};
-let html='';
+// circle of fifths, drawn as a cymatic plate: fine concentric rings behind three rings of round key nodes
+// (majors outside, relative minors in the middle, key signatures inside). The note you play sends ripples out
+// from its node, crossing the plate's rings into moiré.
+const svg=$('#circle');
+const SIG=['0','1♯','2♯','3♯','4♯','5♯','6♯/6♭','5♭','4♭','3♭','2♭','1♭'];
+const MAJL=MAJ.map((m,i)=>i===6?'F♯/G♭':m),MINL=MIN.map((m,i)=>i===6?'D♯m/E♭m':m);
+const RMAJ=194,RMIN=128,RSIG=80,RHUB=54,CP=(r,i)=>{const a=(-90+i*30)*Math.PI/180;return[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)]};
+let html='<g class="plate">';
+for(let r=8;r<=236;r+=4.5)html+=`<circle r="${r}" stroke-width="${(.45+.35*Math.abs(Math.sin(r/19))).toFixed(2)}"/>`;
+html+='</g><g class="frame">';
+[RHUB,106,160,232].forEach(r=>html+=`<circle r="${r}"/>`);
+for(let i=0;i<12;i++){const a=(-105+i*30)*Math.PI/180;html+=`<line x1="${(RHUB*Math.cos(a)).toFixed(1)}" y1="${(RHUB*Math.sin(a)).toFixed(1)}" x2="${(232*Math.cos(a)).toFixed(1)}" y2="${(232*Math.sin(a)).toFixed(1)}"/>`}
+html+='</g><g id="ripple"></g><g id="trace"></g>';
 for(let i=0;i<12;i++){
-  const a0=(-105+i*30)*Math.PI/180,a1=(-75+i*30)*Math.PI/180;
-  html+=`<path class="wedge" id="o${i}" d="${arc(122,200,a0,a1)}"/><path class="wedge" id="i${i}" d="${arc(72,122,a0,a1)}"/>`;
+  const[sx,sy]=CP(RSIG,i),[mx,my]=CP(RMIN,i),[Mx,My]=CP(RMAJ,i);
+  html+=`<text class="sig" id="s${i}" x="${sx}" y="${sy}">${SIG[i]}</text>`;
+  html+=`<g class="nd mi" id="i${i}"><circle cx="${mx}" cy="${my}" r="21"/><text x="${mx}" y="${my}"${i===6?' class="sm"':''}>${MINL[i]}</text></g>`;
+  html+=`<g class="nd ma" id="o${i}"><circle cx="${Mx}" cy="${My}" r="25"/><text x="${Mx}" y="${My}"${i===6?' class="sm"':''}>${MAJL[i]}</text></g>`;
 }
-html+='<g id="trace"></g><circle r="72" fill="#000000"/><circle r="205" fill="none" stroke="rgba(18,191,191,.25)" stroke-dasharray="2 6"/>';
-for(let i=0;i<12;i++){const a=(-90+i*30)*Math.PI/180;
-  html+=`<text class="lbl" x="${(161*Math.cos(a)).toFixed(1)}" y="${(161*Math.sin(a)).toFixed(1)}">${MAJ[i]}</text><text class="lbl m" x="${(97*Math.cos(a)).toFixed(1)}" y="${(97*Math.sin(a)).toFixed(1)}">${MIN[i]}</text>`}
-html+='<text id="hubKey" y="6">?</text><text id="hubSub" y="30">key guess</text>';
+html+=`<circle r="${RHUB-1}" class="hub"/><text id="hubKey" y="-7">Play 6+ notes</text><text id="hubSub" y="13">to find your key</text>`;
 svg.innerHTML=html;
-
+const sigWords=i=>i===0?'no sharps or flats':i===6?'6 sharps or 6 flats':i<6?`${i} sharp${i>1?'s':''}`:`${12-i} flat${12-i>1?'s':''}`;
+let ripAt=-1;
 function corr(a,b){const ma=a.reduce((s,v)=>s+v,0)/12,mb=b.reduce((s,v)=>s+v,0)/12;let n=0,da=0,db=0;for(let i=0;i<12;i++){n+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}return da&&db?n/Math.sqrt(da*db):0}
 function guessKey(){
   let best={r:-2};
@@ -287,19 +360,25 @@ function updateCircle(){
   const key=count>=6?guessKey():null;
   const fam=new Set();let ti=-1,tmin=false;
   if(key){const maj=key.minor?(key.k+3)%12:key.k;ti=pos(maj);tmin=key.minor;[-1,0,1].forEach(d=>fam.add((ti+d+12)%12))}
+  const ni=curPc>=0?pos(curPc):-1;
   for(let i=0;i<12;i++){
-    const c=colI(i),inF=fam.has(i),now=curPc>=0&&pos(curPc)===i;
-    $('#o'+i).style.fill=now?mix(c,'#12BFBF',.18):inF?(i===ti&&!tmin?c:mix(c,BG,.4)):mix(c,BG,.74);
-    $('#i'+i).style.fill=inF?(i===ti&&tmin?c:mix(c,BG,.55)):mix(c,BG,.88);
+    $('#o'+i).setAttribute('class','nd ma'+(fam.has(i)?' fam':'')+(i===ti&&!tmin?' tonic':'')+(i===ni?' now':''));
+    $('#i'+i).setAttribute('class','nd mi'+(fam.has(i)?' fam':'')+(i===ti&&tmin?' tonic':''));
+    $('#s'+i).setAttribute('class','sig'+(i===ti?' on':''));
   }
+  // ripples spread from the node of the note just played
+  if(ni>=0&&ni!==ripAt||ni>=0&&!reduce){const[x,y]=CP(RMAJ,ni);let r='';
+    for(let k=1;k<=9;k++)r+=`<circle cx="${x}" cy="${y}" r="${k*11}" fill="none" stroke="#CD0B08" stroke-width="${k%2?1.3:.7}" opacity="${(.9-k/11).toFixed(2)}"/>`;
+    const g=$('#ripple');g.innerHTML=r;g.classList.remove('go');void g.getBoundingClientRect();g.classList.add('go');ripAt=ni}
   let t='';
   for(let j=1;j<recent.length;j++){
-    const A=(-90+pos(recent[j-1])*30)*Math.PI/180,B=(-90+pos(recent[j])*30)*Math.PI/180,r=186;
-    t+=`<path d="M${(r*Math.cos(A)).toFixed(1)} ${(r*Math.sin(A)).toFixed(1)} Q 0 0 ${(r*Math.cos(B)).toFixed(1)} ${(r*Math.sin(B)).toFixed(1)}" fill="none" stroke="${mix(col(recent[j]),'#12BFBF',.15)}" stroke-width="3" stroke-linecap="round" opacity="${(j/recent.length*.75).toFixed(2)}"/>`;
+    const[ax,ay]=CP(RMAJ,pos(recent[j-1])),[bx,by]=CP(RMAJ,pos(recent[j]));
+    t+=`<path d="M${ax} ${ay} Q 0 0 ${bx} ${by}" fill="none" stroke="${col(recent[j])}" stroke-width="2" stroke-linecap="round" opacity="${(j/recent.length*.6).toFixed(2)}"/>`;
   }
   $('#trace').innerHTML=t;
   if(key){
-    $('#hubKey').textContent=key.minor?MIN[ti]:MAJ[ti];$('#hubSub').textContent=key.minor?'minor key guess':'major key guess';
+    const majN=MAJL[ti]+' major',minN=MINL[ti].replace(/m$/,'').replace('m/','/')+' minor';
+    $('#hubKey').textContent=tmin?minN:majN;$('#hubSub').textContent=sigWords(ti);
     const ch=key.minor?[[ti,1],[ti,0],[(ti+11)%12,1],[(ti+11)%12,0],[(ti+1)%12,0],[(ti+1)%12,1]]:[[ti,0],[(ti+11)%12,0],[(ti+1)%12,0],[ti,1],[(ti+11)%12,1],[(ti+1)%12,1]];
     $('#chips').innerHTML=ch.map(([i,m])=>{const c=m?mix(colI(i),BG,.18):colI(i);return`<span class="chip" style="background:${c};color:${inkOn(c)}">${m?MIN[i]:MAJ[i]}</span>`}).join('');
   }
@@ -313,7 +392,7 @@ function renderTab(scroll){
   let h='<div class="tcol lab">'+labs.map(l=>`<div class="cell">${l}</div>`).join('')+'</div>';
   if(!cols.length)h+='<div class="hint" style="align-self:center;padding:0 12px">Your tab appears here as you play</div>';
   const last=cols.length-1;
-  h+=cols.map((c,j)=>'<div class="tcol">'+[5,4,3,2,1,0].map(s=>`<div class="cell">${s===c.s?`<em style="background:${col(c.pc)};color:${inkOn(col(c.pc))}${j===last&&scroll?'':';animation:none'}">${c.f}</em>`:''}</div>`).join('')+'</div>').join('');
+  h+=cols.map((c,j)=>`<div class="tcol${j===sel?' sel':''}" data-j="${j}" title="${noteName(c.m)}${c.man?' · entered by hand':c.lrn?' · fixed by what the studio learned':''}">`+[5,4,3,2,1,0].map(s=>`<div class="cell">${s===c.s?`<em class="${c.man?'man':c.lrn?'lrn':''}" style="background:${col(c.pc)};color:${inkOn(col(c.pc))}${j===last&&scroll?'':';animation:none'}">${c.f}</em>`:''}</div>`).join('')+'</div>').join('');
   $('#tab').innerHTML=h;
   if(scroll){const w=$('#tabwrap');w.scrollLeft=w.scrollWidth}
 }
@@ -335,10 +414,6 @@ const blobs=Array.from({length:7},(_,i)=>({x:Math.random(),y:Math.random(),r:.18
 function size(c,mx=1.5){const d=Math.min(devicePixelRatio||1,mx),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}return[c.width,c.height,d]}
 function drawSky(){
   const[W,H,d]=size(sky,.75);sg.clearRect(0,0,W,H);
-  const tt=reduce?0:performance.now()/9000;sg.lineWidth=1.2*d;
-  for(let k=0;k<34;k++){const y0=(k+.5)/34*H;sg.beginPath();
-    for(let x=0;x<=W;x+=24*d){const y=y0+Math.sin(x/W*6.3+k*.7+tt)*14*d+Math.sin(x/W*17+k*1.9-tt*1.6)*5*d;x?sg.lineTo(x,y):sg.moveTo(x,y)}
-    sg.strokeStyle=k%9===4?rgba('#CD0B08',.10+level*.25):rgba('#007F7F',.32);sg.stroke()}
   sg.globalCompositeOperation='lighter';
   blobs.forEach(b=>{if(!reduce){b.x+=b.vx;b.y+=b.vy;if(b.x<0||b.x>1)b.vx*=-1;if(b.y<0||b.y>1)b.vy*=-1}
     const r=b.r*Math.max(W,H)*(1+level*1.5),g=sg.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,r);
@@ -362,28 +437,131 @@ function drawOrb(t){
   }
 }
 
+// ---------- note engine, learning, calibration, practice ----------
+const tracker=PitchEngine.Tracker();
+const ORD=['6th','5th','4th','3rd','2nd','1st'];
+const strName=s=>{const open=TUN[$('#tun').value],capo=+$('#capo').value||0;return`${ORD[s]} string (${NAMES[(open[s]+capo)%12]})`};
+try{const v=+localStorage.getItem('strumprint-a4');if(v>=415&&v<=466)A4=v}catch(e){}
+$('#a4').value=A4;
+const fminNow=()=>{const open=TUN[$('#tun').value],capo=+$('#capo').value||0;return Math.max(55,A4*2**((Math.min(...open)+capo-69-1.5)/12))};
+// what the studio has learned from your fixes: heard note -> the note you said it really was
+let LEARN={fixes:[],map:{},seen:{}};
+try{const v=JSON.parse(localStorage.getItem('strumprint-learn')||'null');if(v&&v.map)LEARN={fixes:v.fixes||[],map:v.map,seen:v.seen||{}}}catch(e){}
+const saveLearn=()=>{try{localStorage.setItem('strumprint-learn',JSON.stringify(LEARN))}catch(e){}};
+// a learned fix applies only after at least 2 matching corrections that make up most of that note's fixes
+function learned(m){const e=LEARN.map[m];if(!e)return null;let best=null,tot=0;for(const k in e){tot+=e[k];if(best===null||e[k]>e[best])best=k}
+  return best!==null&&+best!==m&&e[best]>=2&&e[best]/tot>=.6&&e[best]/Math.max(1,LEARN.seen[m]||0)>=.3?+best:null}
+function updateLearnInfo(){const n=Object.keys(LEARN.map).filter(k=>learned(+k)!==null).length;
+  $('#learnInfo').textContent=LEARN.fixes.length?`${LEARN.fixes.length} fix${LEARN.fixes.length>1?'es':''} saved · ${n} learned`:'No fixes yet'}
+updateLearnInfo();
+function onDetected(n){
+  LEARN.seen[n]=(LEARN.seen[n]||0)+1;if(Object.values(LEARN.seen).reduce((a,b)=>a+b,0)%20===0)saveLearn();
+  const fix=learned(n),m=fix===null?n:fix;
+  if(prac.target)practiceCheck(m);
+  emit(m,{lrn:fix!==null,det:n});
+}
+// a plucked-string sound (Karplus-Strong) so entered notes can be heard; detection pauses while it plays
+const tone=new Map();
+function playNote(m,when){
+  ensureCtx();quietUntil=performance.now()+700+(when?Math.max(0,(when-ctx.currentTime)*1000):0);
+  let b=tone.get(m);
+  if(!b){const sr=ctx.sampleRate,f=A4*2**((m-69)/12),L=Math.max(2,Math.round(sr/f-.5)),n=Math.floor(sr*1.6),q=new Float32Array(L),out=new Float32Array(n);
+    for(let i=0;i<L;i++)q[i]=Math.random()*2-1;let prev=0;const loss=Math.pow(.5,1/(f*.9));
+    for(let i=0;i<n;i++){const k=i%L,v=q[k];q[k]=loss*(.5*v+.5*prev);prev=v;out[i]=v*.3}
+    b=ctx.createBuffer(1,n,sr);b.copyToChannel(out,0);tone.set(m,b)}
+  const src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(when||0);
+}
+// fretboard
+function renderFb(){
+  const open=TUN[$('#tun').value],capo=+$('#capo').value||0;
+  let h='<div></div>'+Array.from({length:16},(_,f)=>`<div class="fn${[3,5,7,9,12,15].includes(f)?' dot':''}">${f}</div>`).join('');
+  for(const s of [5,4,3,2,1,0]){h+=`<div class="sl">${NAMES[(open[s]+capo)%12]}</div>`;
+    for(let f=0;f<16;f++){const m=open[s]+capo+f,t=prac.target&&prac.target.s===s&&prac.target.f===f;
+      h+=`<button class="fr${t?' tgt':''}" data-s="${s}" data-f="${f}" style="--n:${col(m%12)}" aria-label="${noteName(m)}, ${strName(s)}, fret ${f}">${NAMES[m%12]}</button>`}}
+  $('#fb').innerHTML=h;
+}
+$('#fb').addEventListener('click',e=>{
+  const b=e.target.closest('button.fr');if(!b)return;
+  const open=TUN[$('#tun').value],capo=+$('#capo').value||0,s=+b.dataset.s,f=+b.dataset.f,m=open[s]+capo+f;
+  playNote(m);
+  if(sel>=0&&cols[sel]){const c=cols[sel];
+    if(!c.man&&c.det!==m){LEARN.fixes.push({heard:noteName(c.det),heardMidi:c.det,correct:noteName(m),correctMidi:m,string:6-s,fret:f,a4:A4,tuning:$('#tun').value,capo,time:new Date().toISOString()});
+      const e2=LEARN.map[c.det]=LEARN.map[c.det]||{};e2[m]=(e2[m]||0)+1;saveLearn();updateLearnInfo()}
+    cols[sel]={s,f,pc:m%12,m,man:true,det:c.det};sel=-1;$('#del').disabled=true;renderTab(false);return}
+  emit(m,{man:true,pos:{s,f}});
+});
+$('#tab').addEventListener('click',e=>{const c=e.target.closest('.tcol[data-j]');if(!c)return;const j=+c.dataset.j;sel=sel===j?-1:j;$('#del').disabled=sel<0;
+  if(sel>=0&&cols[sel])playNote(cols[sel].m);renderTab(false)});
+$('#del').addEventListener('click',()=>{if(sel<0)return;cols.splice(sel,1);sel=-1;$('#del').disabled=true;renderTab(false)});
+$('#undo').addEventListener('click',()=>{if(sel>=0){sel=-1;$('#del').disabled=true}else cols.pop();renderTab(false)});
+$('#playTab').addEventListener('click',()=>{ensureCtx();const t0=ctx.currentTime+.1;cols.forEach((c,i)=>playNote(c.m,t0+i*.32))});
+$('#exportT').addEventListener('click',async()=>{
+  const data=JSON.stringify({app:'Strumprint Studio',license:'CC0',a4:A4,fixes:LEARN.fixes,learned:Object.fromEntries(Object.keys(LEARN.map).map(k=>[noteName(+k),learned(+k)===null?null:noteName(learned(+k))]))},null,2);
+  let msg='';try{await navigator.clipboard.writeText(data);msg='Copied to clipboard'}catch(e){}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='strumprint-training.json';document.body.appendChild(a);a.click();a.remove();msg=msg?msg+' and saved':'Saved'}catch(e){}
+  $('#learnInfo').textContent=(msg||'Export blocked here: use the downloaded studio')+' · '+LEARN.fixes.length+' fixes';
+});
+$('#resetT').addEventListener('click',()=>{LEARN={fixes:[],map:{},seen:{}};saveLearn();updateLearnInfo()});
+// tabs of the panel
+$('#train').addEventListener('click',e=>{const t=e.target.closest('.tb');if(!t)return;
+  document.querySelectorAll('#train .tb').forEach(b=>b.classList.toggle('on',b===t));
+  ['edit','cal','prac'].forEach(p=>$('#p-'+p).hidden=p!==t.dataset.p)});
+// calibration
+const cal={noise:false,vals:[],str:false,i:0,samples:[],res:[],at:0};
+async function needInput(){if(!(active&&live))await startLive();return active&&!!live}
+$('#calNoise').addEventListener('click',async()=>{if(!await needInput())return;cal.vals=[];cal.noise=true;$('#noiseOut').textContent='Listening… stay quiet';
+  setTimeout(()=>{cal.noise=false;const v=cal.vals.sort((a,b)=>a-b),p90=v[Math.floor(v.length*.9)]||0,g=Math.max(1,Math.min(30,Math.round(p90*1000*2.5+1)));
+    $('#gate').value=g;save();$('#noiseOut').textContent=`Room noise ${(20*Math.log10(p90+1e-9)).toFixed(0)} dB, so sensitivity is now ${g}.`},2000)});
+$('#calStr').addEventListener('click',async()=>{if(!await needInput())return;cal.str=true;cal.i=0;cal.samples=[];cal.res=[];cal.at=performance.now();$('#strTable').innerHTML='';$('#a4use').hidden=true;tracker.reset();calPrompt()});
+function calPrompt(){$('#strOut').textContent=`Play the open ${strName(cal.i)} and let it ring…`}
+function calFeed(res){
+  const open=TUN[$('#tun').value],capo=+$('#capo').value||0,target=open[cal.i]+capo;
+  if(Math.abs(res.midi-target)<.8)cal.samples.push(res.midi);
+  const late=performance.now()-cal.at>9000;
+  if(cal.samples.length>=40||late){
+    if(cal.samples.length>=10){const v=cal.samples.sort((a,b)=>a-b),med=v[v.length>>1];cal.res.push({s:cal.i,cents:Math.round((med-target)*100)})}
+    else cal.res.push({s:cal.i,cents:null});
+    cal.i++;cal.samples=[];cal.at=performance.now();
+    if(cal.i<6)calPrompt();else calDone();
+  }
+}
+function calDone(){
+  cal.str=false;const got=cal.res.filter(r=>r.cents!==null),mean=got.length?got.reduce((a,r)=>a+r.cents,0)/got.length:0,spread=got.length?Math.max(...got.map(r=>r.cents))-Math.min(...got.map(r=>r.cents)):0;
+  $('#strTable').innerHTML='<table class="stab">'+cal.res.map(r=>`<tr><td>${strName(r.s)}</td><td>${r.cents===null?'not heard':Math.abs(r.cents)<=5?'in tune':`${Math.abs(r.cents)}¢ ${r.cents>0?'sharp':'flat'}`}</td></tr>`).join('')+'</table>';
+  $('#strOut').textContent=got.length?(spread>15?'Some strings are out of tune with each other: tune them with the tuner above, then check again.':'Your strings agree with each other.'):'No strings heard. Check your input and try again.';
+  if(got.length>=4&&spread<=15&&Math.abs(mean)>4){const na=Math.round(A4*2**(mean/1200)*10)/10;const b=$('#a4use');b.hidden=false;b.textContent=`Use A4 = ${na} Hz (your guitar's overall tuning)`;b.onclick=()=>{setA4(na);b.hidden=true}}
+}
+function setA4(v){A4=Math.max(415,Math.min(466,+v||440));$('#a4').value=A4;tracker.reset();try{localStorage.setItem('strumprint-a4',A4)}catch(e){}}
+$('#a4').addEventListener('change',e=>setA4(e.target.value));
+// practice
+const prac={target:null,score:0,streak:0};
+function pracNext(){const open=TUN[$('#tun').value],capo=+$('#capo').value||0,mx=+$('#pRange').value,s=Math.random()*6|0,f=Math.random()*(mx+1)|0;
+  prac.target={s,f,m:open[s]+capo+f};const t=$('#pTarget');t.className='target';t.textContent=`Play ${noteName(prac.target.m)}: ${strName(s)}, fret ${f}`;renderFb()}
+function practiceCheck(n){const T=prac.target,t=$('#pTarget'),ok=$('#pOct').checked?((n-T.m)%12+12)%12===0:n===T.m;
+  if(ok){prac.score++;prac.streak++;t.className='target ok';t.textContent=`Yes! ${noteName(n)}`;const b=$(`#fb button[data-s="${T.s}"][data-f="${T.f}"]`);if(b)b.classList.add('hit');prac.target=null;setTimeout(pracNext,800)}
+  else{prac.streak=0;t.className='target no';t.textContent=`Heard ${noteName(n)}. Try ${noteName(T.m)} again: ${strName(T.s)}, fret ${T.f}`}
+  $('#pScore').textContent=prac.score;$('#pStreak').textContent=prac.streak}
+$('#pNext').addEventListener('click',()=>{ensureCtx();if(!(active&&live))startLive();pracNext()});
+renderFb();
+
 function frame(t){
   requestAnimationFrame(frame);fno++;
   if(an&&active){
     an.getFloatTimeDomainData(buf);
-    let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];const rms=Math.sqrt(s/buf.length);
+    const r=PitchEngine.detect(buf,ctx.sampleRate,{fmin:fminNow(),fmax:1400}),rms=r.rms;
     const db=20*Math.log10(rms+1e-9);level=Math.max(0,Math.min(1,(db+60)/55));
     $('#lvl').style.width=(level*100).toFixed(0)+'%';
     const gate=(+$('#gate').value)/1000;
     if(live&&fno%15===0)status(`Listening · ${Math.max(-90,db).toFixed(0)} dB${rms<gate?' · too quiet':''}`);
-    if(rms>avg*1.9&&rms>gate*1.5)onsetAt=fno;
-    avg=avg*.85+rms*.15;
-    if(rms<gate){if(++quiet>6){cand=-1;cur=-1}}
-    else{quiet=0;
-      const[f,c]=mpm(buf,ctx.sampleRate);
-      if(c>.8&&f>60&&f<1300){
-        const m=69+12*Math.log2(f/440),n=Math.round(m),ct=Math.round((m-n)*100);
-        $('#note').textContent=NAMES[n%12];$('#note').style.color=glow(n%12);
-        $('#oct').textContent=`${NAMES[n%12]}${Math.floor(n/12)-1} · ${f.toFixed(1)} Hz`;
-        $('#needle').style.left=(50+ct)+'%';$('#cents').textContent=`tuner · ${ct>0?'+':''}${ct}¢`;
-        if(n===cand)stable++;else{cand=n;stable=1}
-        if(stable>=3&&(n!==cur||fno-onsetAt<8)){cur=n;onsetAt=-99;emit(n)}
-      }
+    if(cal.noise)cal.vals.push(rms);
+    const res=tracker.step(r,gate,A4);
+    if(res&&r.f){
+      const n=res.note,ct=Math.max(-50,Math.min(50,Math.round((res.midi-n)*100)));
+      $('#note').textContent=NAMES[n%12];$('#note').style.color=glow(n%12);
+      $('#oct').textContent=`${noteName(n)} · ${r.f.toFixed(1)} Hz`;
+      $('#needle').style.left=(50+ct)+'%';$('#cents').textContent=`tuner · ${ct>0?'+':''}${ct}¢`;
+      if(cal.str)calFeed(res);
+      else if(res.event&&performance.now()>quietUntil)onDetected(n);
     }
   }else{level*=.93;$('#lvl').style.width=(level*100).toFixed(0)+'%'}
   drawSky();drawOrb(t);drawTitle(t);
@@ -474,10 +652,10 @@ $('#stop').addEventListener('click',stopAll);
 $('#demo').addEventListener('click',playDemo);
 $('#chan').addEventListener('change',()=>{route();save()});
 $('#dev').addEventListener('change',()=>{if(stream)startLive()});
-['#tun','#capo'].forEach(s=>$(s).addEventListener('change',()=>{renderTab(false);save()}));
+['#tun','#capo'].forEach(s=>$(s).addEventListener('change',()=>{renderTab(false);renderFb();save()}));
 $('#gate').addEventListener('change',save);
-$('#clear').addEventListener('click',()=>{cols=[];hist.fill(0);recent=[];count=0;curPc=-1;hand=3;$('#trail').innerHTML='';
-  $('#chips').innerHTML='<span class="hint">Play 6+ notes and I\'ll guess your key and the chords that fit</span>';$('#hubKey').textContent='?';$('#hubSub').textContent='key guess';
+$('#clear').addEventListener('click',()=>{cols=[];sel=-1;tracker.reset();hist.fill(0);recent=[];count=0;curPc=-1;hand=3;$('#trail').innerHTML='';
+  $('#chips').innerHTML='<span class="hint">Play 6+ notes and I\'ll guess your key and the chords that fit</span>';$('#hubKey').textContent='Play 6+ notes';$('#hubSub').textContent='to find your key';
   $('#note').textContent='?';$('#note').style.color='';$('#oct').textContent='Play a single note';renderTab(false);updateCircle()});
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(tabText());b.textContent='Copied!'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy tab',1500)});
 $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)playFile(f);e.target.value=''});

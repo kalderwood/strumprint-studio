@@ -7,10 +7,15 @@ Strumprint Studio is a free, open-source web app. Plug your guitar into an audio
 - **The note you're playing**, with a tuner
 - **Live tab** on the easiest string and fret, with tuning and capo settings
 - **The circle of fifths**: your likely key, the chords that fit, and the path your notes take
-- **A looper** (`looper.html`): 10, 20 and 40 second loops that nest inside each other on one clock, drawn as moiré rings
+- **Train & edit**: enter notes on a fretboard, fix wrong ones (the studio learns from your fixes), calibrate to your room and strings, and practice hitting target notes
+- **A looper** (`looper.html`): 4, 8 and 16 bar loops at your tempo that nest inside each other to build a song, drawn as moiré rings
 - **A cymatic title**: sand particles that form the name, shake into fingerprint patterns and follow your notes
 
-## Run it
+## Use it online
+
+**https://kalderwood.github.io/strumprint-studio/**: open it in Chrome, click **Start listening** and allow your audio input. Nothing you play leaves your computer.
+
+## Run it on your computer
 
 1. Download or clone this repo.
 2. Open `index.html` in Chrome.
@@ -30,7 +35,17 @@ No interface handy? Click **Try a demo**, or drop in a WAV recorded in Audacity.
 
 ## Status
 
-v0.8: looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
+v0.10: precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
+
+## Note detection
+
+`engine.js` combines two published pitch detectors, YIN (de Cheveigné & Kawahara, 2002) and the McLeod Pitch Method (McLeod & Wyvill, 2005), with an octave check, full-resolution refinement and pick-attack detection. Test it with:
+
+```
+node tests/pitch-bench.js
+```
+
+On synthetic plucked strings from D2 to E6 with noise and hum, it reads about 99% of frames and 97% of notes correctly (the earlier single detector: about 96% and 92%).
 
 ## Contributing
 

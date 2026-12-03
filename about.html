@@ -40,11 +40,13 @@ code{font-size:15px;background:#001A1A;padding:2px 7px;border-radius:6px;overflo
 
 <h2>The idea</h2>
 <div class="card"><p>Every player leaves a print. Sound is vibration, and vibration has shape: scatter sand on a vibrating plate and it gathers into patterns called cymatics. The title shows this. Its sand forms the name, shakes into one of five fingerprint patterns, then breaks into waves that follow your notes.</p>
-<p>The colors come from lava meeting oxidized copper. Sound is the heat; notes cool from molten orange into patina teal, and each of the twelve notes keeps its own color everywhere in the studio.</p></div>
+<p>The colors come from one mood board: rust red against oxidized copper teal, on black. Sound is the heat; notes cool from red into patina teal, and each of the twelve notes keeps its own color everywhere in the studio.</p></div>
 
 <h2>How it works</h2>
 <div class="card"><ul>
-<li><b>Hearing notes:</b> the McLeod Pitch Method finds the pitch of each sound, many times a second.</li>
+<li><b>Hearing notes:</b> two published pitch detectors, YIN (de Cheveigné &amp; Kawahara, 2002) and the McLeod Pitch Method (McLeod &amp; Wyvill, 2005), listen to every frame and vote. When they disagree by an octave, a check of the note's harmonics decides, and the final pitch is refined at full resolution.</li>
+<li><b>Clean notes:</b> a hum filter, median smoothing and pick-attack detection turn those readings into one note per pluck, including repeated notes.</li>
+<li><b>Learning from you:</b> when you fix a note, the studio remembers. Mistakes you fix repeatedly are corrected automatically from then on, on your computer only.</li>
 <li><b>Writing tab:</b> each note is placed on the string and fret closest to where your hand already is.</li>
 <li><b>Finding the key:</b> the notes you play are compared with the Krumhansl–Schmuckler key profiles, a classic model of how strongly each note belongs to each key.</li>
 </ul></div>
