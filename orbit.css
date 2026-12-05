@@ -1,0 +1,51 @@
+/* Strumprint solar system: every tool is a planet. Click one and it unfurls into the tool. */
+.sp-orbit nav.pages,.sp-orbit .stage,.sp-orbit main>.who,.sp-orbit main>.bar,.sp-orbit main>#calib,.sp-orbit main>#tabcard,.sp-orbit main>#train,.sp-orbit main>#dock{display:none!important}
+.sp-orbit .sub{margin-bottom:0}
+#space{position:relative;width:100%;height:max(560px,calc(100vh - clamp(150px,24vw,260px) - 40px));margin:0 auto;user-select:none;-webkit-user-select:none}
+#orbitc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.planet,.planet:nth-of-type(n){position:absolute;left:0;top:0;transform:translate(-50%,-50%)!important;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;
+  border-radius:50%!important;cursor:pointer;color:var(--ink,#E6F6F6);min-width:44px;min-height:44px;filter:none!important}
+.planet:hover,.planet:focus-visible{background-image:none!important}
+.planet:focus-visible{outline:2px dashed #CD0B08;outline-offset:6px}
+.planet .lbl{position:absolute;left:50%;top:100%;transform:translate(-50%,4px) rotate(var(--tilt,-2deg));white-space:nowrap;pointer-events:none;
+  font:15px/1.1 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;letter-spacing:.04em;text-align:center;text-shadow:0 0 6px #000,0 0 2px #000}
+.planet .lbl i{display:block;font-style:italic;color:#CD0B08;font-size:12px;letter-spacing:.06em;text-transform:lowercase}
+.planet .lbl small{display:block;color:#4A8988;font-size:12px;margin-top:2px}
+.planet.sun .lbl{top:auto;bottom:50%;transform:translate(-50%,50%);font-size:clamp(22px,2.8vw,34px);color:#fff;text-shadow:0 0 14px #3D0000,0 0 3px #000}
+.planet.sun .lbl small{font-size:13px;color:#FFD9D8;letter-spacing:.08em}
+.planet.start::before{content:'start here ↓';position:absolute;left:-10px;bottom:100%;margin-bottom:2px;white-space:nowrap;color:#CD0B08;font:italic 15px 'Terminal Grotesque',Futura,Jost,sans-serif;transform:rotate(-8deg);animation:sp-nudge 1.6s ease-in-out infinite}
+@keyframes sp-nudge{50%{transform:rotate(-8deg) translate(-4px,-3px)}}
+.space-note{position:absolute;pointer-events:none;color:#4A8988;font:italic 14px 'Terminal Grotesque',Futura,Jost,sans-serif;letter-spacing:.05em;opacity:.85}
+
+/* the unfurled tool */
+#unfurl{position:fixed;inset:0;z-index:20;overflow:auto;overscroll-behavior:contain;background:rgba(0,0,0,.93);
+  clip-path:circle(0px at var(--ox,50%) var(--oy,50%));transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+#unfurl.open{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%))}
+#unfurl[hidden]{display:none}
+#unfurl::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle at var(--ox,50%) var(--oy,50%),rgba(0,127,127,.18),transparent 45%),repeating-radial-gradient(circle at var(--ox,50%) var(--oy,50%),transparent 0 38px,rgba(18,191,191,.05) 38px 39px)}
+.ufbar{position:sticky;top:0;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px max(4vw,14px);
+  background:linear-gradient(#000 70%,transparent)}
+.ufbar .mini{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;font-size:14px;min-height:36px}
+.ufbar .mini b{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--pc);box-shadow:0 0 0 2px rgba(0,0,0,.6) inset}
+.ufbar .mini[aria-pressed=true]{background:#003333;color:#fff;box-shadow:2px 2px 0 var(--pc)}
+.ufbar .fold{margin-left:auto}
+.ufbody{position:relative;max-width:1240px;margin:0 auto;padding:4px max(4vw,14px) 60px}
+.tool{margin:0 0 22px;transform-origin:var(--tx,50%) 0}
+.tool[hidden]{display:none}
+#unfurl.open .tool{animation:sp-unroll .8s cubic-bezier(.2,.8,.2,1) both}
+#unfurl.open .tool:nth-child(2){animation-delay:.06s}
+@keyframes sp-unroll{0%{opacity:0;transform:scale(.35) rotate(-14deg);filter:blur(3px)}60%{opacity:1;filter:none}100%{transform:none}}
+.tool .card,.tool .bar,.tool details.calib{margin-top:0!important}
+.tool .bar+#banner{margin-bottom:14px}
+.tool .orb{margin-top:16px;min-height:340px}
+.tool.t-circle .circ{max-width:760px;margin:0 auto}
+.tool .who{margin:0}.tool .who #whoBtn{display:none}.tool .whoPanel{position:relative!important;inset:auto!important;max-width:760px;margin:0 auto}
+.tool .dock{max-width:760px;margin:0 auto}
+.tool-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;color:#4A8988;font:italic 15px 'Terminal Grotesque',Futura,Jost,sans-serif;letter-spacing:.05em}
+.tool-head b{font-style:normal;color:#fff;font-size:22px;letter-spacing:.03em}
+body.sp-lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#unfurl{transition:none}#unfurl.open .tool{animation:none}.planet.start::before{animation:none}}
+@media print{#space,#unfurl{display:none!important}}
+.tool .card h2::before{content:var(--fig)!important}
+@media(max-width:640px){.planet .lbl{font-size:13px}.planet .lbl small,.planet .lbl i{font-size:11px}.space-note{display:none}#space{height:max(620px,calc(100vh - 150px))}}
