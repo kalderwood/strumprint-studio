@@ -36,27 +36,105 @@ function fitH1(){document.querySelectorAll('h1:not(.sr),body.doc p.name').forEac
 const cur=($('nav[aria-label=Pages] a[aria-current]')||{}).getAttribute?.('href')||'';
 if(/instructions|about/.test(cur))document.body.classList.add('doc');
 fitH1();addEventListener('resize',fitH1);
-/* ---------- Instructions and About: every section becomes an old TV on a stacked wall ---------- */
+/* ---------- Instructions and About: a wall of dead TVs around one working set; every section is a channel ---------- */
 if(document.body.classList.contains('doc')){
   const heads=[...document.querySelectorAll('main>h2')];
   if(heads.length){
-    const wall=document.createElement('div');wall.className='tvwall';heads[0].before(wall);
-    const KINDS=['wood','orange','black','cream','magenta'],r=rng(77);
-    heads.forEach((h,i)=>{const card=h.nextElementSibling&&h.nextElementSibling.classList.contains('card')?h.nextElementSibling:null,kind=KINDS[i%KINDS.length],ch=String(i+1).padStart(2,'0');
-      const tv=document.createElement('section');tv.className='tv '+kind;tv.style.setProperty('--rot',((r()-.5)*2.4).toFixed(2)+'deg');tv.setAttribute('aria-label',h.textContent);
-      const ant=(kind==='orange'||kind==='black')?'<div class="tv-ant" aria-hidden="true"><i></i><i></i><b></b></div>':'';
-      tv.innerHTML=`${ant}<div class="tv-body"><div class="tv-screen"><div class="tv-content"></div><div class="tv-bars" aria-hidden="true"></div><div class="tv-hum" aria-hidden="true"></div></div>
-        <div class="tv-panel"><span class="tv-ch" aria-hidden="true">CH ${ch}</span><button class="tv-knob" type="button" aria-label="Change channel: replay the static on ${h.textContent.replace(/"/g,'')}"></button><button class="tv-knob small" type="button" tabindex="-1" aria-hidden="true"></button><span class="tv-grille" aria-hidden="true"></span></div></div>${kind==='wood'?'<div class="tv-legs" aria-hidden="true"><i></i><i></i></div>':''}`;
-      const scr=tv.querySelector('.tv-content');scr.append(h);if(card)scr.append(card);wall.append(tv)});
-    const tune=tv=>{tv.classList.remove('on');tv.classList.add('tuning');setTimeout(()=>{tv.classList.remove('tuning');tv.classList.add('on')},reduce?0:950)};
-    let turn=0;
-    wall.addEventListener('click',e=>{const k=e.target.closest('.tv-knob');if(!k)return;turn+=1;k.style.transform=`rotate(${turn*36}deg)`;tune(k.closest('.tv'))});
-    const sets=[...wall.querySelectorAll('.tv')];
-    if(reduce||!('IntersectionObserver' in window))sets.forEach(t=>t.classList.add('on'));
-    else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);setTimeout(()=>tune(e.target),120+Math.random()*380)}}),{threshold:.3});sets.forEach(t=>io.observe(t))}
+    const chans=heads.map(h=>{const c=h.nextElementSibling&&h.nextElementSibling.classList.contains('card')?h.nextElementSibling:null;return{title:h.textContent.trim(),h,card:c}});
+    const N=chans.length,pad=n=>String(n).padStart(2,'0'),r=rng(77);
+    const wall=document.createElement('div');wall.className='tvwall2';heads[0].before(wall);
+    // the working set
+    const main=document.createElement('section');main.className='tv tvmain black on';main.setAttribute('aria-label','Television: '+N+' channels');
+    main.innerHTML=`<div class="tv-ant" aria-hidden="true"><i></i><i></i><b></b></div><div class="tv-body"><div class="tv-col">
+      <div class="tv-screen" tabindex="0" aria-label="Screen. Scroll or use the tape buttons to read."><div class="tv-view"><div class="tv-content"></div></div>
+        <div class="osd osd-ch" aria-hidden="true"></div><div class="osd osd-st" aria-hidden="true"></div><div class="tv-bars" aria-hidden="true"></div><div class="tv-hum" aria-hidden="true"></div></div>
+      <div class="vcr" role="group" aria-label="Tape controls">
+        <button type="button" class="vb" data-v="rw" aria-label="Rewind" title="Rewind (←)">◀◀</button>
+        <button type="button" class="vb" data-v="pp" aria-label="Play or pause" title="Play / pause (Space)">▶❚❚</button>
+        <button type="button" class="vb" data-v="ff" aria-label="Fast forward" title="Fast forward (→)">▶▶</button>
+        <div class="tape" aria-hidden="true"><i></i></div><span class="ctr" aria-hidden="true">0:00</span></div></div>
+      <div class="tv-panel"><span class="tv-ch" aria-live="polite"></span>
+        <button type="button" class="tv-knob" data-v="next" aria-label="Next channel" title="Next channel (↓)"></button>
+        <div class="chud"><button type="button" class="vb sm" data-v="up" aria-label="Previous channel" title="Previous channel (↑)">▲</button><button type="button" class="vb sm" data-v="down" aria-label="Next channel" title="Next channel (↓)">▼</button></div>
+        <label class="guide"><span>Guide</span><select aria-label="Channel guide">${chans.map((c,i)=>`<option value="${i}">${pad(i+1)} ${c.title.replace(/</g,'&lt;')}</option>`).join('')}</select></label>
+        <span class="tv-grille" aria-hidden="true"></span></div></div>
+      <div class="tv-legs" aria-hidden="true"><i></i><i></i></div>`;
+    const cont=main.querySelector('.tv-content');
+    chans.forEach((c,i)=>{const d=document.createElement('div');d.className='chan';d.id='ch'+(i+1);d.hidden=i>0;d.append(c.h);if(c.card)d.append(c.card);cont.append(d);c.el=d});
+    // the dead sets: [column, span, row, span, kind, mode]
+    const L=[[1,2,1,1,'wood','snow'],[3,3,1,1,'orange','bars'],[6,2,1,1,'cream','off'],[8,2,1,1,'black','roll'],[10,3,1,1,'magenta','snow'],
+      [1,3,2,1,'black','bars'],[1,3,3,1,'cream','snow'],[1,3,4,1,'orange','off'],
+      [10,3,2,1,'wood','roll'],[10,3,3,1,'black','snow'],[10,3,4,1,'magenta','bars'],
+      [1,3,5,1,'wood','snow'],[4,2,5,1,'magenta','off'],[6,2,5,1,'orange','snow'],[8,2,5,1,'cream','bars'],[10,3,5,1,'wood','roll']];
+    const minis=L.map(([c,cs,rw,rs,kind,mode],i)=>{const ch=i<N?i:-1,t=document.createElement(ch>=0?'button':'div');
+      t.className=`tv mini ${kind} m-${mode}`+(ch<0?' dead':'');if(ch>=0){t.type='button';t.dataset.ch=ch;t.setAttribute('aria-label',`Tune to channel ${pad(ch+1)}: ${chans[ch].title}`);t.title=`CH ${pad(ch+1)} · ${chans[ch].title}`}else t.setAttribute('aria-hidden','true');
+      const w=(.72+r()*.28)*100,asp=[1.33,1.2,1.5,1.1,1.4][i%5];
+      t.style.cssText=`--c:${c};--cs:${cs};--r:${rw};--rs:${rs};--w:${w.toFixed(0)}%;--asp:${asp};--rot:${((r()-.5)*3).toFixed(2)}deg`;
+      t.innerHTML=`${(kind==='orange'||kind==='black')&&r()<.6?'<span class="tv-ant" aria-hidden="true"><i></i><i></i><b></b></span>':''}<span class="tv-body"><span class="tv-screen"><span class="tv-bars"></span><span class="mlabel">${ch>=0?'CH '+pad(ch+1):'– –'}</span></span>${cs>2?'<span class="tv-panel"><span class="tv-knob small"></span><span class="tv-knob small"></span><span class="tv-grille"></span></span>':''}</span>${rw===5?'<span class="tv-legs"><i></i><i></i></span>':''}`;
+      wall.append(t);return t});
+    main.style.cssText='--c:4;--cs:6;--r:2;--rs:3';wall.append(main);
+    const FACES='<i class="fc fc-t" aria-hidden="true"></i><i class="fc fc-b" aria-hidden="true"></i><i class="fc fc-l" aria-hidden="true"></i><i class="fc fc-r" aria-hidden="true"></i>';
+    [main,...minis].forEach(t=>t.querySelector('.tv-body').insertAdjacentHTML('afterbegin',FACES));
+    /* tuning and the tape transport */
+    const view=main.querySelector('.tv-view'),scr=main.querySelector('.tv-screen'),osdC=main.querySelector('.osd-ch'),osdS=main.querySelector('.osd-st'),ctr=main.querySelector('.ctr'),bar=main.querySelector('.tape i'),sel=main.querySelector('select'),led=main.querySelector('.tv-ch');
+    let cur=0,pos=0,max=0,mode='wait',hold=0,last=0,osdT=0;
+    const SPEED={play:16,ff:150,rw:-170};
+    const show=t=>{osdS.textContent=t;osdS.classList.add('vis');clearTimeout(osdT);if(!/PAUSE|END/.test(t))osdT=setTimeout(()=>osdS.classList.remove('vis'),2200)};
+    const measure=()=>{const ch=chans[cur].el;max=Math.max(0,ch.scrollHeight-view.clientHeight+24);main.classList.toggle('fits',max<=0)};
+    const place=()=>{pos=Math.max(0,Math.min(max,pos));cont.style.transform=`translateY(${-pos}px)`;const f=max?pos/max:0;bar.style.width=(f*100).toFixed(1)+'%';const sec=Math.round(pos/SPEED.play);ctr.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
+    function tune(i,quiet){cur=(i+N)%N;chans.forEach((c,k)=>c.el.hidden=k!==cur);sel.value=cur;led.textContent='CH '+pad(cur+1);
+      minis.forEach(m=>m.classList.toggle('air',+m.dataset.ch===cur));
+      osdC.innerHTML=`<b>CH ${pad(cur+1)}</b> ${chans[cur].title.replace(/</g,'&lt;')}`;osdC.classList.add('vis');setTimeout(()=>osdC.classList.remove('vis'),2600);
+      pos=0;main.classList.remove('on');main.classList.add('tuning');setTimeout(()=>{main.classList.remove('tuning');main.classList.add('on');measure();place();
+        mode=reduce||max<=0?'pause':'wait';hold=2.4;if(max<=0)show('');else if(reduce)show('❚❚ PAUSE')},quiet||reduce?0:700);
+      try{history.replaceState(null,'','#ch'+(cur+1))}catch(e){}}
+    function setMode(m){if(max<=0){show('FITS ON SCREEN');return}mode=m;show({play:'▶ PLAY',pause:'❚❚ PAUSE',ff:'▶▶ FF',rw:'◀◀ REW'}[m]);main.querySelector('[data-v=pp]').classList.toggle('on',m==='play')}
+    function step(t){requestAnimationFrame(step);const dt=Math.min(.1,(t-(last||t))/1000);last=t;if(!main.classList.contains('on'))return;
+      if(mode==='wait'){hold-=dt;if(hold<=0)setMode('play');return}
+      if(mode==='end'){hold-=dt;if(hold<=0){setMode('rw')}return}
+      if(SPEED[mode]){pos+=SPEED[mode]*dt;
+        if(pos>=max&&mode!=='rw'){pos=max;place();mode='end';hold=3.5;show('■ END');return}
+        if(pos<=0&&mode==='rw'){pos=0;place();mode='wait';hold=1.6;show('▶ PLAY');return}
+        place()}}
+    requestAnimationFrame(step);
+    main.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
+      if(v==='pp')setMode(mode==='play'?'pause':'play');else if(v==='ff')setMode(mode==='ff'?'play':'ff');else if(v==='rw')setMode(mode==='rw'?'pause':'rw');
+      else if(v==='up')tune(cur-1);else if(v==='down')tune(cur+1);else if(v==='next'){b.style.transform=`rotate(${(cur+1)*36}deg)`;tune(cur+1)}});
+    sel.addEventListener('change',()=>tune(+sel.value));
+    wall.addEventListener('click',e=>{const m=e.target.closest('.mini[data-ch]');if(m){tune(+m.dataset.ch);main.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}});
+    scr.addEventListener('wheel',e=>{if(max<=0)return;e.preventDefault();pos+=e.deltaY;place();if(mode!=='pause')setMode('pause')},{passive:false});
+    let ty=null;scr.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+    scr.addEventListener('touchmove',e=>{if(ty===null||max<=0)return;const y=e.touches[0].clientY;pos+=ty-y;ty=y;place();if(mode!=='pause')setMode('pause');e.preventDefault()},{passive:false});
+    cont.addEventListener('focusin',e=>{const a=e.target.getBoundingClientRect(),v=view.getBoundingClientRect();if(a.bottom>v.bottom||a.top<v.top){pos+=a.top-v.top-40;place();setMode('pause')}});
+    main.addEventListener('keydown',e=>{if(/SELECT/.test(e.target.tagName))return;const k=e.key;
+      if(k===' '&&e.target===scr){e.preventDefault();setMode(mode==='play'?'pause':'play')}else if(k==='ArrowRight'){e.preventDefault();setMode('ff')}else if(k==='ArrowLeft'){e.preventDefault();setMode('rw')}
+      else if(k==='ArrowDown'){e.preventDefault();tune(cur+1)}else if(k==='ArrowUp'){e.preventDefault();tune(cur-1)}});
+    addEventListener('resize',()=>{measure();place()});document.fonts&&document.fonts.ready.then(()=>{measure();place()});
+    /* pile the sets up like a heap of old TVs: a row stacked along the top, columns down both sides, a row in front of the legs */
+    wall.prepend(main);
+    const pr=rng(41),jit=minis.map(()=>[pr(),pr(),pr(),pr()]);
+    function pileUp(){
+      const C=wall.clientWidth;
+      if(C<900){wall.classList.remove('pile');wall.style.height='';wall.style.paddingTop='';minis.forEach(m=>['--ry','--rx','--d'].forEach(v=>m.style.removeProperty(v)));minis.forEach(m=>{m.style.left=m.style.top=m.style.width=m.style.zIndex=''});return}
+      wall.classList.add('pile');wall.style.paddingTop='0px';
+      const W=main.offsetWidth,H=main.offsetHeight,X=(C-W)/2,set=(m,x,w,z,rot)=>{const j=jit[minis.indexOf(m)],cx=(x+w/2-C/2)/(C/2);
+        m.style.width=Math.round(w)+'px';m.style.left=Math.round(x)+'px';m.style.zIndex=z;m.style.setProperty('--rot',(rot*.45).toFixed(1)+'deg');
+        // sets on the left turn toward the middle, sets on the right turn back; a few are cocked the wrong way, like a real heap
+        const ry=(-cx*42+(j[3]-.5)*30)*(j[0]<.15?-1:1);m.style.setProperty('--ry',ry.toFixed(1)+'deg');m.style.setProperty('--rx',((j[2]-.5)*10).toFixed(1)+'deg');
+        m.style.setProperty('--d',Math.round(w*(.42+j[1]*.18))+'px');m.classList.toggle('back',z<5)};
+      main.style.setProperty('--d',Math.round(W*.34)+'px');
+      const row=(g,y0,front)=>{const ws=g.map((m,i)=>.8+jit[minis.indexOf(m)][0]*.5),sum=ws.reduce((a,b)=>a+b,0),k=(C+80)/(sum*.86);let x=-40;
+        g.forEach((m,i)=>{const j=jit[minis.indexOf(m)],w=ws[i]*k;set(m,x,w,front?(i%2?6:7):(i%2?4:3),(j[1]-.5)*8);x+=w*.86});
+        g.forEach(m=>{const j=jit[minis.indexOf(m)],h=m.offsetHeight;m.style.top=Math.round(front?y0+14+j[2]*10:y0-h*.82+j[2]*h*.1)+'px'})};
+      const col=(g,side)=>{const cw=X+W*.12;g.forEach((m,i)=>{const j=jit[minis.indexOf(m)],w=cw*(.86+j[0]*.2);
+        set(m,side<0?X+W*.12-w-j[1]*cw*.1:X+W*.88+j[1]*cw*.1,w,1+(i%2),(j[2]-.5)*7);m.style.top=Math.round(H*.08+i*H*.92/g.length+(j[3]-.5)*H*.05)+'px'})};
+      row(minis.slice(0,5),H*.12,false);col(minis.slice(5,8),-1);col(minis.slice(8,11),1);const lg=main.querySelector('.tv-legs'),Hb=lg?lg.offsetTop+lg.offsetHeight:H;row(minis.slice(11,16),Hb,true);
+      let top=0,bot=H;minis.forEach(m=>{const t=parseFloat(m.style.top);top=Math.min(top,t);bot=Math.max(bot,t+m.offsetHeight)});
+      wall.style.boxSizing='border-box';wall.style.paddingTop=(-top)+'px';minis.forEach(m=>m.style.top=(parseFloat(m.style.top)-top)+'px');wall.style.height=(bot-top+10)+'px'}
+    pileUp();addEventListener('resize',pileUp);document.fonts&&document.fonts.ready.then(pileUp);setTimeout(pileUp,400);
+    const start=+((location.hash.match(/^#ch(\d+)/)||[])[1]||1)-1;tune(Math.max(0,Math.min(N-1,start)),true);
   }
-}document.fonts&&document.fonts.ready.then(fitH1);
-
+}
 /* ---------- redaction-block headline on the studio's tagline ---------- */
 const sub=$('p.sub');
 if(sub&&!sub.dataset.done){sub.dataset.done=1;const r=rng(31),words=sub.textContent.trim().split(/\s+/);let h='<i class="blk" style="width:.9em"></i>';
