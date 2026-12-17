@@ -64,8 +64,8 @@ body.doc main>.card dd{margin:4px 0 0;text-align:justify;max-width:46em}
 body.doc main>.card code,body.doc main>.card kbd{background:rgba(0,0,0,.12)!important;border-color:rgba(0,0,0,.4)!important;color:#000!important}
 
 /* ---------- buttons: off-white slips with a pink dot, dark secondaries ---------- */
-button:not(.fr):not(.tb):not(.foot):not(.planet),.filebtn{font:500 12.5px/1 var(--body)!important;letter-spacing:.06em!important;text-transform:uppercase;border-radius:0!important;transform:none!important;background:var(--blk2)!important;color:var(--bone)!important;border:1px solid rgba(241,232,234,.5)!important;box-shadow:none!important;background-image:none!important}
-button:not(.fr):not(.tb):not(.foot):hover,.filebtn:hover{border-color:var(--pink)!important;color:var(--pink2)!important;filter:none!important}
+button:not(.fr):not(.tb):not(.foot):not(.planet):not(.tv-knob),.filebtn{font:500 12.5px/1 var(--body)!important;letter-spacing:.06em!important;text-transform:uppercase;border-radius:0!important;transform:none!important;background:var(--blk2)!important;color:var(--bone)!important;border:1px solid rgba(241,232,234,.5)!important;box-shadow:none!important;background-image:none!important}
+button:not(.fr):not(.tb):not(.foot):not(.tv-knob):hover,.filebtn:hover{border-color:var(--pink)!important;color:var(--pink2)!important;filter:none!important}
 button.hot:not(.fr),button.go,a.go{background:var(--bone)!important;color:#111!important;border:1px solid var(--bone)!important}
 button.hot:not(.fr)::before,a.go::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--pink);display:inline-block;margin-right:4px;flex:none}
 button.hot:not(.fr):hover{background:#fff!important;color:#000!important}
@@ -125,3 +125,81 @@ p.foot,p.footer{display:none!important}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 @media print{body::after,#sketchbg,.skinfoot{display:none!important}body{background:#fff!important}}
 #ttl{mix-blend-mode:lighten}
+
+/* ================= old TVs: Instructions and About sections live on a wall of static-filled sets ================= */
+body.doc main{max-width:1240px!important}
+body.doc .lead{max-width:34em!important}
+.tvwall{columns:2 440px;column-gap:38px;margin-top:20px}
+.tv{break-inside:avoid;display:inline-block;width:100%;margin:0 0 46px;position:relative;transform:rotate(var(--rot,0deg));--cab:#5a3220;--cab2:#7a4628;--trim:#2a160d;--knob:#c9b9a2}
+.tv-body{position:relative;display:flex;gap:16px;padding:20px;border-radius:16px;background:linear-gradient(160deg,var(--cab2),var(--cab));box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(0,0,0,.45),0 18px 30px rgba(0,0,0,.55)}
+.tv-screen{position:relative;flex:1;min-width:0;border-radius:9% / 12%;background:radial-gradient(120% 90% at 50% 40%,#1d1719,#0b0909 75%);padding:28px 30px 30px;overflow:hidden;
+  box-shadow:0 0 0 7px var(--trim),0 0 0 9px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.95),inset 0 0 90px rgba(220,92,126,.10)}
+/* static, scanlines, glass glare */
+.tv-screen::before{content:'';position:absolute;inset:-40px;background-image:var(--grain);background-size:150px 150px;opacity:.13;mix-blend-mode:screen;animation:tv-snow .45s steps(5) infinite;pointer-events:none;z-index:2}
+.tv-screen::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 3px),radial-gradient(70% 45% at 30% 14%,rgba(255,255,255,.10),transparent 60%),radial-gradient(130% 110% at 50% 50%,transparent 62%,rgba(0,0,0,.65))}
+@keyframes tv-snow{20%{transform:translate(-11px,7px)}40%{transform:translate(9px,-13px)}60%{transform:translate(-5px,-6px)}80%{transform:translate(13px,9px)}}
+/* test card: wavy colour bars over heavy static until the set tunes in */
+.tv-bars{position:absolute;inset:0;z-index:4;pointer-events:none;filter:url(#tvwave);opacity:0;transition:opacity .25s steps(3);
+  background:linear-gradient(#000 0 0) bottom/100% 0 no-repeat,
+   linear-gradient(90deg,#c8c8c8 0 14.3%,#d8d040 0 28.6%,#3fc8c8 0 42.9%,#3fc84a 0 57.1%,#c845c0 0 71.4%,#c83a3a 0 85.7%,#3a4ac8 0) top/100% 68% no-repeat,
+   linear-gradient(90deg,#3a4ac8 0 14.3%,#111 0 28.6%,#c845c0 0 42.9%,#111 0 57.1%,#3fc8c8 0 71.4%,#111 0 85.7%,#c8c8c8 0) 0 68%/100% 9% no-repeat,
+   linear-gradient(90deg,#123 0 18%,#eee 0 36%,#2a1450 0 54%,#0d0d0d 0 76%,#1a1a1a 0) bottom/100% 23% no-repeat}
+.tv-bars::after{content:'';position:absolute;inset:0;background-image:var(--grain);background-size:110px 110px;opacity:.55;mix-blend-mode:overlay;animation:tv-snow .3s steps(4) infinite}
+.tv:not(.on) .tv-bars,.tv.tuning .tv-bars{opacity:1}
+.tv.tuning .tv-screen::before{opacity:.9}
+.tv.tuning .tv-content{animation:tv-roll .9s steps(9)}
+@keyframes tv-roll{0%{opacity:0;transform:translateY(-30%) skewX(8deg)}40%{opacity:.4;transform:translateY(12%) skewX(-6deg)}70%{opacity:.7;transform:translateX(-2%)}100%{opacity:1;transform:none}}
+.tv:not(.on) .tv-content{opacity:0}
+.tv.on .tv-content{opacity:1;animation:tv-flicker 6s infinite}
+@keyframes tv-flicker{0%,96%,100%{opacity:1}97%{opacity:.82;transform:translateX(1px)}98%{opacity:.95}}
+/* a thin rolling hum bar */
+.tv.on .tv-screen .tv-hum{position:absolute;left:0;right:0;height:22%;top:-25%;z-index:3;pointer-events:none;background:linear-gradient(transparent,rgba(255,255,255,.045),transparent);animation:tv-hum 7s linear infinite}
+@keyframes tv-hum{to{top:110%}}
+/* what's on screen */
+.tv-content{position:relative;z-index:1;color:var(--bone);font-size:14.5px;line-height:1.5;text-shadow:0 0 6px rgba(241,232,234,.25)}
+.tv-content h2{font:400 clamp(24px,2.6vw,34px)/1.02 var(--disp)!important;text-transform:uppercase;color:var(--pink)!important;margin:0 0 14px!important;letter-spacing:.02em;text-shadow:-1.5px 0 rgba(63,200,200,.45),1.5px 0 rgba(220,40,90,.5),0 0 14px rgba(220,92,126,.45)}
+.tv-content h2::before{content:none!important}
+.tv-content .card{background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important}
+.tv-content .card::after,.tv-content .card::before{content:none!important}
+.tv-content dt{font:400 18px/1.1 var(--disp);text-transform:uppercase;color:var(--pink2);margin-top:14px;letter-spacing:.02em}
+.tv-content dd{margin:3px 0 0;text-align:justify}
+.tv-content p,.tv-content ul{margin:.4em 0}
+.tv-content ul{padding-left:1.1em}
+.tv-content li::marker{color:var(--pink)}
+.tv-content b{color:#fff;font-weight:600}
+.tv-content a{color:var(--pink2)}
+.tv-content code,.tv-content kbd{background:rgba(220,92,126,.12)!important;color:var(--pink3)!important;border-color:rgba(220,92,126,.45)!important}
+/* control panel: channel readout, knobs, speaker grille */
+.tv-panel{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0;border-radius:6px;background:linear-gradient(var(--trim),rgba(0,0,0,.25));box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+.tv-ch{white-space:nowrap;font:400 15px/1 var(--disp);color:var(--pink);background:#0a0708;padding:6px 7px;border-radius:3px;letter-spacing:.08em;box-shadow:inset 0 0 6px #000;text-shadow:0 0 6px var(--pink)}
+.tv-knob{all:unset;box-sizing:border-box;width:38px;height:38px;border-radius:50%;cursor:pointer;position:relative;
+  background:radial-gradient(circle at 38% 32%,#fff6 0 12%,transparent 30%),conic-gradient(from 0deg,var(--knob),#6d5f52,var(--knob),#8a7a6a,var(--knob));box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tv-knob::after{content:'';position:absolute;left:50%;top:4px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:#1a1110}
+.tv-knob:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.tv-knob.small{width:26px;height:26px}.tv-knob.small::after{height:8px;top:3px}
+.tv-grille{flex:1;width:52px;min-height:50px;border-radius:4px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 2px,transparent 2px 5px),linear-gradient(var(--cab2),var(--cab));box-shadow:inset 0 0 6px rgba(0,0,0,.6)}
+/* legs, antennas */
+.tv-legs{display:flex;justify-content:space-between;padding:0 12%;height:46px;margin-top:-2px}
+.tv-legs i{width:12px;height:100%;background:linear-gradient(90deg,#3a2012,#6b3c22,#3a2012);clip-path:polygon(0 0,100% 0,72% 82%,72% 100%,28% 100%,28% 82%);transform-origin:top}
+.tv-legs i:first-child{transform:rotate(9deg)}.tv-legs i:last-child{transform:rotate(-9deg)}
+.tv-legs i::after{content:'';display:block;margin-top:38px;height:8px;background:#c9a24a}
+.tv-ant{position:relative;height:70px;margin-bottom:-6px}
+.tv-ant i{position:absolute;bottom:0;left:50%;width:3px;height:92px;background:linear-gradient(#ddd,#777);transform-origin:bottom;border-radius:2px}
+.tv-ant i:nth-child(1){transform:rotate(-28deg)}.tv-ant i:nth-child(2){transform:rotate(24deg);height:80px}
+.tv-ant b{position:absolute;bottom:0;left:50%;width:46px;height:16px;margin-left:-23px;border-radius:14px 14px 4px 4px;background:linear-gradient(#333,#111)}
+/* cabinet styles */
+.tv.wood{--cab:#4a2716;--cab2:#7a4628;--trim:#c9b28a;--knob:#d8c7a6}
+.tv.wood .tv-body{background:repeating-linear-gradient(92deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px,rgba(255,220,180,.05) 9px 11px,transparent 11px 19px),linear-gradient(160deg,var(--cab2),var(--cab))}
+.tv.orange{--cab:#b4501a;--cab2:#e57a25;--trim:#1d1714;--knob:#e9e2d6}
+.tv.orange .tv-body{border-radius:28px}
+.tv.cream{--cab:#a99a7f;--cab2:#ddd2bd;--trim:#3b342c;--knob:#5a5148}
+.tv.cream .tv-body{flex-direction:column}.tv.cream .tv-panel{width:auto;flex-direction:row;height:52px;padding:0 10px}.tv.cream .tv-grille{min-height:0;height:34px;width:auto}
+.tv.black{--cab:#121112;--cab2:#2b292b;--trim:#8d8a8e;--knob:#b9b6ba}
+.tv.black .tv-body{border-radius:10px}
+.tv.magenta{--cab:#2a0f22;--cab2:#5b1d48;--trim:#160812;--knob:#c98ab9}
+.tv.magenta .tv-body{box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 0 40px rgba(220,92,126,.25),0 18px 30px rgba(0,0,0,.55)}
+.tvwall+.go,.tvwall~.go{margin-top:10px!important}
+@media(max-width:600px){.tv-panel{width:52px}.tv-ch{font-size:11px;padding:4px}.tv-knob{width:30px;height:30px}.tv-screen{padding:22px 20px}.tv{--rot:0deg!important}}
+@media(prefers-reduced-motion:reduce){.tv-screen::before,.tv-bars::after,.tv.on .tv-content,.tv .tv-hum{animation:none!important}.tv.tuning .tv-content{animation:none}}
+@media print{.tv-bars,.tv-panel,.tv-ant,.tv-legs,.tv-screen::before,.tv-screen::after{display:none!important}.tv-content{opacity:1!important;color:#000}}

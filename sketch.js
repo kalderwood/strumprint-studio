@@ -11,6 +11,7 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
  <filter id="torn" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
  <filter id="torn2" x="-2%" y="-6%" width="104%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
  <filter id="ink" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="tvwave" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="1" seed="2"><animate attributeName="seed" values="1;7;3;9;5" dur=".5s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
  <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
 
@@ -34,7 +35,27 @@ function fitH1(){document.querySelectorAll('h1:not(.sr),body.doc p.name').forEac
 /* pink tiles on the reading pages */
 const cur=($('nav[aria-label=Pages] a[aria-current]')||{}).getAttribute?.('href')||'';
 if(/instructions|about/.test(cur))document.body.classList.add('doc');
-fitH1();addEventListener('resize',fitH1);document.fonts&&document.fonts.ready.then(fitH1);
+fitH1();addEventListener('resize',fitH1);
+/* ---------- Instructions and About: every section becomes an old TV on a stacked wall ---------- */
+if(document.body.classList.contains('doc')){
+  const heads=[...document.querySelectorAll('main>h2')];
+  if(heads.length){
+    const wall=document.createElement('div');wall.className='tvwall';heads[0].before(wall);
+    const KINDS=['wood','orange','black','cream','magenta'],r=rng(77);
+    heads.forEach((h,i)=>{const card=h.nextElementSibling&&h.nextElementSibling.classList.contains('card')?h.nextElementSibling:null,kind=KINDS[i%KINDS.length],ch=String(i+1).padStart(2,'0');
+      const tv=document.createElement('section');tv.className='tv '+kind;tv.style.setProperty('--rot',((r()-.5)*2.4).toFixed(2)+'deg');tv.setAttribute('aria-label',h.textContent);
+      const ant=(kind==='orange'||kind==='black')?'<div class="tv-ant" aria-hidden="true"><i></i><i></i><b></b></div>':'';
+      tv.innerHTML=`${ant}<div class="tv-body"><div class="tv-screen"><div class="tv-content"></div><div class="tv-bars" aria-hidden="true"></div><div class="tv-hum" aria-hidden="true"></div></div>
+        <div class="tv-panel"><span class="tv-ch" aria-hidden="true">CH ${ch}</span><button class="tv-knob" type="button" aria-label="Change channel: replay the static on ${h.textContent.replace(/"/g,'')}"></button><button class="tv-knob small" type="button" tabindex="-1" aria-hidden="true"></button><span class="tv-grille" aria-hidden="true"></span></div></div>${kind==='wood'?'<div class="tv-legs" aria-hidden="true"><i></i><i></i></div>':''}`;
+      const scr=tv.querySelector('.tv-content');scr.append(h);if(card)scr.append(card);wall.append(tv)});
+    const tune=tv=>{tv.classList.remove('on');tv.classList.add('tuning');setTimeout(()=>{tv.classList.remove('tuning');tv.classList.add('on')},reduce?0:950)};
+    let turn=0;
+    wall.addEventListener('click',e=>{const k=e.target.closest('.tv-knob');if(!k)return;turn+=1;k.style.transform=`rotate(${turn*36}deg)`;tune(k.closest('.tv'))});
+    const sets=[...wall.querySelectorAll('.tv')];
+    if(reduce||!('IntersectionObserver' in window))sets.forEach(t=>t.classList.add('on'));
+    else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);setTimeout(()=>tune(e.target),120+Math.random()*380)}}),{threshold:.3});sets.forEach(t=>io.observe(t))}
+  }
+}document.fonts&&document.fonts.ready.then(fitH1);
 
 /* ---------- redaction-block headline on the studio's tagline ---------- */
 const sub=$('p.sub');
