@@ -2,6 +2,9 @@ Strumprint Studio
 Released into the public domain under the Unlicense (see LICENSE).
 
 The app bundles no third-party code. It uses Terminal Grotesque by Raphaël Bastide and Jérémy Landes (Velvetyne), SIL Open Font License 1.1, from the fonts/ folder.
+Display fonts, loaded at runtime from jsDelivr (Fontsource):
+- Underdog by Sergey Steblina and Jovanny Lemonad, SIL Open Font License 1.1
+- Rubik Mono One, SIL Open Font License 1.1
 As fallbacks it loads these fonts from Google Fonts at runtime:
 - Rubik Moonrocks, SIL Open Font License 1.1
 - Jost, SIL Open Font License 1.1
@@ -10,3 +13,5 @@ It uses Futura only if it is already installed on the viewer's computer; Futura 
 
 Pitch detection uses the McLeod Pitch Method (McLeod & Wyvill, 2005), implemented from the published algorithm.
 Key guessing uses the Krumhansl-Schmuckler key profiles.
+The pedals in pedals.js are original code written from published, openly available designs, papers and circuit analyses; no third-party code is included. Sources and their licenses are listed in CREDITS.md. The patches in patches.js are CC0 1.0.
+The visual style (pink noise: grain, heatmap contours, splatter bands, stage silhouettes) is drawn by code in sketch.js; it uses no photos or third-party images.

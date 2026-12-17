@@ -1,80 +1,146 @@
-// Strumprint sketchbook layer, shared by every page.
-// 1) Pencil filters (#rough, #rough2) that sketch.css puts on outlines, so lines wobble like pen on paper.
-// 2) A chalkboard background of hand-drawn studies, drawn by code with jittery double strokes:
-//    hatched spheres that become rings and break into blobs, nested compression ellipses,
-//    small Chladni plates, arrows and scribbled notes. Teal and red chalk only.
+// Strumprint Studio skin: pink noise, shared by every page. Public domain (Unlicense).
+// Everything here is drawn by code (no photos): film grain, a faint thermal heatmap with topographic
+// contour lines, eroded pink splatter bands with connector lines, line-art weeds, a smoky stage for the
+// footer, redaction-block headlines and the big footer wordmark.
 (()=>{
-  document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="rough2" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
-  const cv=document.createElement('canvas');cv.id='sketchbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-  const g=cv.getContext('2d'),TEAL='18,191,191',RED='205,11,8';
-  let R,J;
-  const seedOf=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%2147483647;return h||7};
-  // a pen line through points, drawn twice with a little jitter so it looks hand-made
-  function pen(pts,col,a,w,closed){for(let pass=0;pass<2;pass++){g.beginPath();pts.forEach(([x,y],i)=>{const jx=x+(R()-.5)*J,jy=y+(R()-.5)*J;i?g.lineTo(jx,jy):g.moveTo(jx,jy)});
-      if(closed)g.closePath();g.strokeStyle=`rgba(${col},${a*(pass?.6:1)})`;g.lineWidth=w*(pass?.7:1);g.stroke()}}
-  const loop=(cx,cy,rx,ry,rot,wob,n=60,ph=0)=>Array.from({length:n},(_,i)=>{const t=i/n*Math.PI*2,r=1+wob(t+ph);const x=Math.cos(t)*rx*r,y=Math.sin(t)*ry*r;
-      return[cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)]});
-  const still=()=>0;
-  function hatchedSphere(cx,cy,r,col,a){pen(loop(cx,cy,r,r,0,t=>.02*Math.sin(t*5+R()*6)),col,a,1.2,true);
-    for(let k=0;k<26;k++){const rr=r*(.2+.78*R()),a0=R()*6.3,len=.6+R()*1.4;const pts=[];for(let i=0;i<=8;i++){const t=a0+len*i/8;pts.push([cx+Math.cos(t)*rr*.9,cy+Math.sin(t)*rr*.55-r*.1])}pen(pts,col,a*.6,.7)}}
-  function torus(cx,cy,r,col,a){pen(loop(cx,cy,r,r,0,t=>.03*Math.sin(t*6)),col,a,1.2,true);pen(loop(cx,cy,r*.32,r*.3,0,still),col,a,1,true);
-    for(let k=0;k<5;k++)pen(loop(cx,cy,r*(.42+k*.11),r*(.4+k*.11),0,t=>.02*Math.sin(t*9+k)),col,a*.45,.7,true)}
-  function wavyRing(cx,cy,r,col,a,lobes){for(let k=0;k<5;k++)pen(loop(cx,cy,r*(1-k*.08),r*(1-k*.08),0,t=>.14*Math.sin(t*lobes),90),col,a*(k?.5:1),k?.7:1.3,true);
-    pen(loop(cx,cy,r*.5,r*.5,0,t=>.1*Math.sin(t*lobes+1),70),col,a,1.1,true)}
-  function blobs(cx,cy,r,col,a){for(let k=0;k<7;k++){const x=cx+(R()-.5)*r*2.2,y=cy+(R()-.5)*r*2,s=r*(.12+R()*.3);hatchedSphere(x,y,s,col,a*.9);
-      if(R()<.4){const x2=x+s*1.6,y2=y+(R()-.5)*s;pen([[x+s*.8,y],[x2-s*.6,y2]],col,a,s*.5);hatchedSphere(x2,y2,s*.8,col,a*.9)}}}
-  function arrow(x1,y1,x2,y2,col,a){pen([[x1,y1],[x2,y2]],col,a,1);const ang=Math.atan2(y2-y1,x2-x1);
-    pen([[x2-Math.cos(ang-.4)*9,y2-Math.sin(ang-.4)*9],[x2,y2],[x2-Math.cos(ang+.4)*9,y2-Math.sin(ang+.4)*9]],col,a,1)}
-  // sphere -> ring -> waves -> chaos, like a page from a sketchbook
-  function sequence(x,y,r,col,a){const step=r*3.1;hatchedSphere(x,y,r,col,a);arrow(x+r*1.15,y,x+step-r*1.2,y,col,a);torus(x+step,y,r,col,a);
-    arrow(x+step+r*1.15,y,x+2*step-r*1.3,y,col,a);wavyRing(x+2*step,y,r*1.05,col,a,5+(R()*4|0));arrow(x+2*step+r*1.25,y,x+3*step-r*1.4,y,col,a);blobs(x+3*step,y,r,col,a)}
-  // nested compression ellipses fanning out from an axis (octave formation)
-  function compression(cx,cy,s,col,a){pen([[cx,cy-s*1.6],[cx,cy+s*1.4]],col,a*1.2,2);
-    for(const side of[-1,1])for(let k=0;k<3;k++){const ex=cx+side*s*(.45+k*.42),ey=cy-s*(.7-k*.45),sc=s*(.22+k*.12),rot=side*(.6+k*.25);
-      for(let q=0;q<4;q++)pen(loop(ex,ey,sc*(1-q*.22),sc*.55*(1-q*.22),rot,t=>.03*Math.sin(t*4+q),48),col,a*(q%2?.55:1),q?.8:1.4,true)}
-    for(const side of[-1,1])for(let q=0;q<4;q++)pen(loop(cx+side*s*.9,cy+s*1.2,s*.8*(1-q*.2),s*.22*(1-q*.2),0,still,48),col,a*.8,1,true)}
-  // a little Chladni plate: dots where the plate stays still
-  function plate(cx,cy,r,col,a){pen(loop(cx,cy,r,r,0,t=>.02*Math.sin(t*7)),col,a,1.2,true);const n=2+(R()*4|0),m=n+1+(R()*3|0);
-    for(let i=0;i<420;i++){const u=R()*2-1,v=R()*2-1;if(u*u+v*v>.92)continue;const f=Math.cos(n*Math.PI*u/2)*Math.cos(m*Math.PI*v/2)+Math.cos(m*Math.PI*u/2)*Math.cos(n*Math.PI*v/2);
-      if(Math.abs(f)<.12){g.fillStyle=`rgba(${col},${a})`;g.fillRect(cx+u*r,cy+v*r,1.6,1.6)}}}
-  // calligraphic ink fan: rays of dashes, beads and drips around an arc
-  function inkFan(cx,cy,r,col,a,a0,span){const rays=22+(R()*14|0);for(let i=0;i<rays;i++){const t=a0+span*i/rays,len=r*(.55+R()*.6),ct=Math.cos(t),st=Math.sin(t);
-      pen([[cx+ct*r*.35,cy+st*r*.35],[cx+ct*len,cy+st*len]],col,a,.9);
-      const beads=2+(R()*4|0);for(let b=0;b<beads;b++){const q=r*(.4+R()*(len/r-.35)),x=cx+ct*q,y=cy+st*q,sz=1.2+R()*2.6;g.fillStyle=`rgba(${col},${a})`;g.beginPath();g.ellipse(x,y,sz,sz*(R()<.5?1:1.8),t,0,6.3);(R()<.5?g.fill():g.stroke())}
-      if(R()<.3){const x=cx+ct*len,y=cy+st*len;pen([[x,y],[x+(R()-.5)*2,y+8+R()*14]],col,a*.8,1.4)}}
-    pen(Array.from({length:40},(_,i)=>{const t=a0+span*i/39;return[cx+Math.cos(t)*r*.35,cy+Math.sin(t)*r*.35]}),col,a*1.2,2.2)}
-  // mirrored ink blot: thick dashes repeated left-right and top-bottom
-  function blot(cx,cy,s,col,a){for(let i=0;i<46;i++){const x=R()*s,y=(R()-.5)*s*1.3,w=2+R()*7*(1-x/s),h=1+R()*3;g.fillStyle=`rgba(${col},${a*(.6+R()*.6)})`;
-      for(const sx of[-1,1])for(const sy of[-1,1]){g.beginPath();g.ellipse(cx+sx*x,cy+sy*y,w,h,0,0,6.3);g.fill()}}
-    for(let i=-6;i<=6;i++){g.fillStyle=`rgba(${col},${a})`;g.fillRect(cx+i*3,cy-6-R()*8,1.2,12+R()*14)}}
-  // contour lines flowing across, bending around a point (like water around a trunk)
-  function contours(cx,cy,w,h,col,a){const n=14;for(let k=0;k<n;k++){const y0=cy-h/2+h*k/n,pts=[];
-      for(let i=0;i<=60;i++){const x=cx-w/2+w*i/60,dx=x-cx,dy=y0-cy,d2=dx*dx+dy*dy,push=2600/(d2+900);pts.push([x,y0+dy*push*.9+Math.sin(i*.4+k)*1.5])}
-      pen(pts,k%4?col:RED,a*(k%4?.8:.6),.8)}
-    pen(loop(cx,cy,10,40,0,t=>.05*Math.sin(t*5),30),col,a*1.2,1.6,true)}
-  // a column of tiny data marks down the page edge
-  function dataColumn(x,H,col,a){g.font=`9px 'Terminal Grotesque',monospace`;const ch='01·:|/+-=<>#';
-    for(let y=14;y<H;y+=11){if(R()<.15)continue;let t='';const n=2+(R()*7|0);for(let i=0;i<n;i++)t+=ch[R()*ch.length|0];g.fillStyle=`rgba(${R()<.85?TEAL:RED},${a*(.5+R())})`;g.fillText(t,x,y)}}
-  const NOTES=['sphere → ring → chaos','fig. 64 — compression rings','octave formation','nodal lines (sand rests here)','the string remembers','sfera · kaos · sfera','listen → see → write','A = 440 ?','12 notes, 1 circle','where the hand rests'];
-  function note(x,y,t,col,a,rot){g.save();g.translate(x,y);g.rotate(rot);g.font=`italic ${13+R()*5|0}px 'Terminal Grotesque',Futura,Georgia,serif`;g.fillStyle=`rgba(${col},${a})`;g.fillText(t,0,0);
-    const w=g.measureText(t).width;pen([[0,6],[w*.5,8+R()*2],[w,5]],col,a*.6,.8);g.restore()}
-  function draw(){
-    const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);
-    const seed=seedOf(location.pathname+'|'+Math.round(W/200)+'x'+Math.round(H/200));let s=seed;R=()=>{s=(s*16807)%2147483647;return s/2147483647};J=1.6;
-    g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
-    // chalk dust and faint notebook rules
-    for(let i=0;i<W*H/900;i++){g.fillStyle=`rgba(${R()<.8?TEAL:RED},${.03+R()*.08})`;g.fillRect(R()*W,R()*H,R()*1.6+.4,R()*1.6+.4)}
-    for(let y=40;y<H;y+=34){g.strokeStyle=`rgba(${TEAL},.035)`;g.lineWidth=1;g.beginPath();g.moveTo(0,y+(R()-.5)*2);g.lineTo(W,y+(R()-.5)*2);g.stroke()}
-    // studies scattered around the page, kept faint so the tools stay readable
-    const A=.22,spots=Math.max(5,Math.round(W*H/140000));
-    for(let i=0;i<spots;i++){const x=R()*W,y=R()*H,k=R(),col=R()<.7?TEAL:RED;
-      if(k<.2)sequence(x-120,y,16+R()*16,col,A);else if(k<.34)compression(x,y,40+R()*50,col,A);else if(k<.48)plate(x,y,24+R()*30,col,A*1.3);else if(k<.62)inkFan(x,y,50+R()*50,col,A*1.1,R()*6.3,2+R()*1.6);
-      else if(k<.74)blot(x,y,30+R()*30,col,A);else if(k<.88)contours(x,y,220+R()*160,120+R()*80,TEAL,A*.9);else hatchedSphere(x,y,20+R()*40,col,A)}
-    dataColumn(6,H,TEAL,.16);if(W>900)dataColumn(W-46,H,TEAL,.13);
-    for(let i=0;i<Math.max(3,spots*.8);i++)note(R()*W*.85,40+R()*(H-60),NOTES[R()*NOTES.length|0],R()<.6?TEAL:RED,.22,(R()-.5)*.12);
-  }
-  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,200)});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);draw();
+const TAU=Math.PI*2,$=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- ink filters: torn card edges, rough wordmark, slight ink bleed on headings ---------- */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="torn" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="torn2" x="-2%" y="-6%" width="104%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="ink" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+
+/* ---------- seeded random and smooth value noise ---------- */
+function rng(s){s=(s>>>0)||1;return()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296}
+function hash(x,y,s){let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,2147483647);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  const a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,s,o=4){let t=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){t+=a*vnoise(x*f,y*f,s+i*17);n+=a;a*=.5;f*=2.03}return t/n}
+
+/* ---------- film grain tile ---------- */
+{const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d'),im=g.createImageData(220,220),r=rng(9);
+ for(let i=0;i<im.data.length;i+=4){const v=r()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+ document.documentElement.style.setProperty('--grain',`url(${c.toDataURL('image/png')})`)}
+
+/* the page menu always sits at the very top */
+{const n=$('nav[aria-label=Pages]'),m=$('main'),t=$('#ttl');if(n&&t&&t.parentElement&&!m.contains(t)){t.before(n);n.classList.add('topnav')}else if(n&&m&&m.firstElementChild!==n)m.prepend(n)}
+/* big page titles shrink to fit their column */
+function fitH1(){document.querySelectorAll('h1:not(.sr),body.doc p.name').forEach(h=>{h.style.removeProperty('--h1size');const fs=parseFloat(getComputedStyle(h).fontSize);
+  const r=document.createRange();r.selectNodeContents(h);const w=r.getBoundingClientRect().width,avail=h.clientWidth;if(w>avail&&avail>0)h.style.setProperty('--h1size',Math.floor(fs*avail/w*.97)+'px')})}
+/* pink tiles on the reading pages */
+const cur=($('nav[aria-label=Pages] a[aria-current]')||{}).getAttribute?.('href')||'';
+if(/instructions|about/.test(cur))document.body.classList.add('doc');
+fitH1();addEventListener('resize',fitH1);document.fonts&&document.fonts.ready.then(fitH1);
+
+/* ---------- redaction-block headline on the studio's tagline ---------- */
+const sub=$('p.sub');
+if(sub&&!sub.dataset.done){sub.dataset.done=1;const r=rng(31),words=sub.textContent.trim().split(/\s+/);let h='<i class="blk" style="width:.9em"></i>';
+  words.forEach((w,i)=>{h+=`<span class="w">${w.replace(/[<>&]/g,'')}</span>`;if(i<words.length-1)h+=r()<.45?`<i class="blk" style="width:${(.5+r()*1.8).toFixed(2)}em"></i>`:' '});
+  h+='<i class="blk" style="width:1.6em"></i>';sub.innerHTML=h;sub.classList.add('redact');sub.setAttribute('aria-label',words.join(' '))}
+
+/* ---------- smoky stage for the footer: pink haze, grain and stage silhouettes, all drawn ---------- */
+function smoke(){const W=1280,H=560,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=rng(5);
+  const im=g.createImageData(W/4,H/4),d=im.data;
+  for(let y=0;y<H/4;y++)for(let x=0;x<W/4;x++){const n=fbm(x*.018,y*.03,3,5),m=fbm(x*.05+9,y*.05,8,3),t=Math.min(1,Math.max(0,n*1.35-.12));
+    const k=(y*W/4+x)*4;const cl=[[90,31,49],[200,72,108],[226,104,138],[240,170,196],[214,150,214]];const f=t*(cl.length-1),i=Math.min(cl.length-2,f|0),u=f-i;
+    for(let j=0;j<3;j++)d[k+j]=cl[i][j]+(cl[i+1][j]-cl[i][j])*u-(m-.5)*30;d[k+3]=255}
+  const o=document.createElement('canvas');o.width=W/4;o.height=H/4;o.getContext('2d').putImageData(im,0,0);g.imageSmoothingQuality='high';g.drawImage(o,0,0,W,H);
+  // darker smoke at the top edge
+  const tg=g.createLinearGradient(0,0,0,H*.35);tg.addColorStop(0,'rgba(20,8,12,.55)');tg.addColorStop(1,'rgba(20,8,12,0)');g.fillStyle=tg;g.fillRect(0,0,W,H*.35);
+  // stage silhouettes: amp stacks, mic stands, a drum kit and the stage edge
+  g.fillStyle=g.strokeStyle='#0c0a0b';g.lineCap='round';
+  const amp=(x,w,h)=>{g.fillRect(x,H*.78-h,w,h);g.fillStyle='rgba(60,30,40,.6)';for(let i=0;i<3;i++)g.fillRect(x+6,H*.78-h+8+i*(h/3),w-12,2);g.fillStyle='#0c0a0b'};
+  amp(30,150,130);amp(40,130,70);amp(W-190,160,150);amp(W-180,140,60);
+  const stand=(x,y,bx,by,lw=4)=>{g.lineWidth=lw;g.beginPath();g.moveTo(x,H*.8);g.lineTo(x,y);g.lineTo(bx,by);g.stroke();g.beginPath();g.ellipse(bx,by,10,6,-.5,0,TAU);g.fill();
+    g.lineWidth=3;g.beginPath();g.moveTo(x,H*.8);g.lineTo(x-24,H*.84);g.moveTo(x,H*.8);g.lineTo(x+24,H*.84);g.stroke()};
+  stand(330,H*.42,420,H*.33);stand(W-360,H*.4,W-440,H*.3);stand(W*.5+210,H*.5,W*.5+150,H*.42,3);
+  // drums
+  g.beginPath();g.ellipse(W*.5,H*.66,70,70,0,0,TAU);g.fill();g.fillRect(W*.5-110,H*.6,60,70);g.fillRect(W*.5+50,H*.62,60,60);
+  g.lineWidth=3;[[W*.5-170,H*.45,60],[W*.5+180,H*.43,70],[W*.5-60,H*.5,40]].forEach(([x,y,rx])=>{g.beginPath();g.moveTo(x,H*.8);g.lineTo(x,y);g.stroke();g.beginPath();g.ellipse(x,y,rx,8,(r()-.5)*.3,0,TAU);g.fill()});
+  // ragged stage edge
+  g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,H*.8+fbm(x*.02,1,6,3)*24-12);g.lineTo(W,H);g.fill();g.fillRect(0,H*.86,W,H);
+  // grain
+  const gi=g.getImageData(0,0,W,H),gd=gi.data;for(let i=0;i<gd.length;i+=4){const v=(r()-.5)*38;gd[i]+=v;gd[i+1]+=v;gd[i+2]+=v}g.putImageData(gi,0,0);
+  return c.toDataURL('image/jpeg',.82)}
+
+/* ---------- the big footer ---------- */
+const main=$('main');
+if(main&&!$('.skinfoot')){
+  const links=[...document.querySelectorAll('nav[aria-label=Pages] a')].map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
+  const home=/^(index\.html)?$/.test(cur)||cur==='index.html';
+  const f=document.createElement('footer');f.className='skinfoot';
+  f.innerHTML=`<div class="sf-stage"><div><h3>Every strum leaves a print.</h3><p>Play live and watch it become notes, tab, loops and tone. Free, open source and public domain.</p>${home?'<a class="go" href="instructions.html">Read the instructions</a>':'<a class="go" href="index.html">Open the studio</a>'}</div></div>
+    <div class="row"><div class="cap">A free, open-source<br>guitar studio</div><nav aria-label="Footer">${links}</nav><div class="cap">Built from sound, sand<br>and open code.</div></div>
+    <div class="mark" aria-hidden="true"><i>Strumprint</i><b>Strumprint</b></div>
+    <div class="legal"><span><a href="LICENSE">Public domain (Unlicense)</a><a href="pedals.html#credits">Credits</a><a href="about.html">About</a></span><span>Strumprint Studio · ${new Date().getFullYear()}</span></div>`;
+  main.after(f);
+  setTimeout(()=>{try{document.documentElement.style.setProperty('--smoke',`url(${smoke()})`)}catch(e){}},30);
+  const fit=()=>{const m=f.querySelector('.mark'),b=m.querySelector('b'),w=m.clientWidth-parseFloat(getComputedStyle(m).paddingLeft)*2;b.style.setProperty('--msize','100px');m.style.setProperty('--msize','100px');
+    const k=w/Math.max(1,b.getBoundingClientRect().width);m.style.setProperty('--msize',Math.max(30,100*k*.995)+'px');b.style.removeProperty('--msize')};
+  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+}
+
+/* ---------- background: faint heatmap + contours, pink splatter bands, line-art weeds ---------- */
+const cv=document.createElement('canvas');cv.id='sketchbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const g=cv.getContext('2d');
+// thermal ramp, kept dark and muted so it only tints the black
+const HEAT=[[14,30,52],[22,74,88],[150,112,40],[176,82,34],[168,40,58],[200,70,110]];
+function heat(t){t=Math.max(0,Math.min(1,t))*(HEAT.length-1);const i=Math.min(HEAT.length-2,t|0),u=t-i;return HEAT[i].map((v,j)=>v+(HEAT[i+1][j]-v)*u)}
+function heatmap(W,H){
+  const S=6,w=Math.ceil(W/S),h=Math.ceil(H/S),off=document.createElement('canvas');off.width=w;off.height=h;const o=off.getContext('2d'),im=o.createImageData(w,h),d=im.data,F=new Float32Array((w+1)*(h+1));
+  for(let y=0;y<=h;y++)for(let x=0;x<=w;x++)F[y*(w+1)+x]=fbm(x*S/520,y*S/520,21,4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=F[y*(w+1)+x],mask=Math.max(0,fbm(x*S/900+40,y*S/900,55,3)*1.9-.78),c=heat((v-.25)*1.9),k=(y*w+x)*4;
+    d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=Math.min(1,mask)*42}
+  o.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(off,0,0,W,H);
+  // dashed survey grid, very faint
+  g.save();g.strokeStyle='rgba(241,232,234,.035)';g.lineWidth=1;g.setLineDash([2,5]);
+  for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.stroke()}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke()}g.restore();
+  // topographic contour lines (marching squares on the same field)
+  g.save();g.lineWidth=1;g.beginPath();
+  for(let L=.3;L<.75;L+=.028){for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const a=F[y*(w+1)+x],b=F[y*(w+1)+x+1],c=F[(y+1)*(w+1)+x+1],e=F[(y+1)*(w+1)+x],idx=(a>L)|((b>L)<<1)|((c>L)<<2)|((e>L)<<3);if(idx===0||idx===15)continue;
+    const X=x*S,Y=y*S,t=(p,q)=>(L-p)/(q-p||1e-6),T=[X+t(a,b)*S,Y],R=[X+S,Y+t(b,c)*S],B=[X+t(e,c)*S,Y+S],Lf=[X,Y+t(a,e)*S];
+    const seg=(p,q)=>{g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])};
+    switch(idx){case 1:case 14:seg(Lf,T);break;case 2:case 13:seg(T,R);break;case 3:case 12:seg(Lf,R);break;case 4:case 11:seg(R,B);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(Lf,B);break;case 5:seg(Lf,T);seg(R,B);break;case 10:seg(T,R);seg(Lf,B);break}}}
+  const cg=g.createLinearGradient(0,0,W,H);cg.addColorStop(0,'rgba(241,232,234,.07)');cg.addColorStop(.5,'rgba(242,167,190,.05)');cg.addColorStop(1,'rgba(241,232,234,.07)');g.strokeStyle=cg;g.stroke();g.restore();
+}
+function band(W,H,y0,slope,seed){
+  const S=2,hw=Math.min(240,W*.16),top=Math.max(0,y0-hw*1.8-Math.abs(slope)*W*.5),bot=Math.min(H,y0+hw*1.8+Math.abs(slope)*W*.5),w=Math.ceil(W/S),h=Math.ceil((bot-top)/S);if(h<=0)return;
+  const off=document.createElement('canvas');off.width=w;off.height=h;const o=off.getContext('2d'),im=o.createImageData(w,h),d=im.data;
+  for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const x=xx*S,y=top+yy*S,yc=y0+slope*(x-W/2)+(fbm(x*.003,seed,seed,3)-.5)*hw*1.6,dist=Math.abs(y-yc)/hw;
+    const v=fbm(x*.011,y*.011,seed,5)*.95+(1-dist)*.75-.82+(vnoise(x*.09,y*.09,seed+5)-.5)*.16;if(v>0){const k=(yy*w+xx)*4;d[k]=220;d[k+1]=92;d[k+2]=126;d[k+3]=v>.04?235:150}}
+  o.putImageData(im,0,0);g.imageSmoothingEnabled=false;g.drawImage(off,0,top,W,h*S);g.imageSmoothingEnabled=true;
+  // hollow squares on the band, tied off with thin lines
+  const r=rng(seed*7+1);g.save();g.strokeStyle='rgba(220,92,126,.9)';g.lineWidth=1.4;
+  for(let i=0;i<4;i++){const x=W*(.2+r()*.6),y=y0+slope*(x-W/2)+(r()-.5)*hw*.8,s=30+r()*26;g.fillStyle='#0f0e0f';g.fillRect(x,y,s,s);g.strokeRect(x-4,y-4,s+8,s+8);
+    const tx=r()<.5?x-120-r()*160:x+s+120+r()*160,ty=y+(r()-.5)*260;g.beginPath();g.moveTo(x+s/2,y+s/2);g.lineTo(tx,ty);g.stroke()}
+  g.restore()}
+function weed(x,yb,hgt,seed,lean){const r=rng(seed);g.save();g.strokeStyle='rgba(220,92,126,.55)';g.lineWidth=1.1;g.lineJoin='round';
+  const pts=[];for(let i=0;i<=24;i++){const t=i/24;pts.push([x+lean*t*t*hgt*.25+Math.sin(t*5+seed)*4,yb-t*hgt])}
+  // stem drawn as an outline
+  for(const s of[-1,1]){g.beginPath();pts.forEach(([px,py],i)=>{const w=(1-i/24)*3+.6;i?g.lineTo(px+s*w,py):g.moveTo(px+s*w,py)});g.stroke()}
+  // narrow leaves, alternating sides, shrinking toward the top
+  for(let i=3;i<24;i+=1+(r()*2|0)){const[px,py]=pts[i],side=i%2?1:-1,len=(1-i/26)*hgt*.22+10,ang=side*(.5+r()*.5)-Math.PI/2+lean*.2,cx=px+Math.cos(ang)*len,cy=py+Math.sin(ang)*len,wd=len*.13;
+    const nx=-Math.sin(ang)*wd,ny=Math.cos(ang)*wd,mx=(px+cx)/2,my=(py+cy)/2+len*.12;
+    g.beginPath();g.moveTo(px,py);g.quadraticCurveTo(mx+nx,my+ny,cx,cy+len*.08);g.quadraticCurveTo(mx-nx,my-ny,px,py);g.stroke();
+    g.beginPath();g.moveTo(px,py);g.lineTo(mx,my+len*.04);g.stroke()}
+  g.restore()}
+let lastH=0,lastW=0,tmr=0;
+function draw(){
+  const W=document.documentElement.clientWidth,foot=$('.skinfoot'),H=Math.max(document.documentElement.scrollHeight,innerHeight);
+  if(Math.abs(H-lastH)<40&&W===lastW)return;lastH=H;lastW=W;
+  const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const end=foot?foot.offsetTop:H;
+  heatmap(W,end);
+  band(W,end,Math.min(end*.3,innerHeight*1.15),-.12,3);
+  if(end>innerHeight*2.4)band(W,end,end*.72,.1,8);
+  const fb=end-20;weed(W*.04,fb,Math.min(380,end*.12),4,.6);weed(W*.12,fb,Math.min(260,end*.09),9,-.4);weed(W*.9,fb,Math.min(300,end*.1),13,-.5);
+}
+const sched=()=>{clearTimeout(tmr);tmr=setTimeout(draw,220)};
+draw();addEventListener('resize',sched);document.fonts&&document.fonts.ready.then(()=>{lastH=0;sched()});
+if(window.ResizeObserver)new ResizeObserver(sched).observe(document.body);
 })();

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedalboard · Strumprint Studio</title>
+<!-- Strumprint Studio · Pedalboard. Public domain (Unlicense). Every pedal is our own clean-room code; credits at the bottom of the page and in CREDITS.md. -->
+<style>
+@font-face{font-family:'Terminal Grotesque';src:url(fonts/terminal-grotesque.woff2) format('woff2'),url(fonts/terminal-grotesque.otf) format('opentype'),url(fonts/terminal-grotesque_open.otf) format('opentype');font-display:swap}
+:root{--bg:#000000;--panel:rgba(28,23,25,.28);--line:rgba(154,127,136,.42);--ink:#F4EDEE;--dim:#B7A2A9;
+  --aqua:#F1E8EA;--mint:#E8789A;--slate:#9A7F88;--ash:#6E6467;--rose:#A64B66;--rust:#C2456A;--red:#DC5C7E;--teal:#8E3A55;--deep:#2A2226;--abyss:#1C1719;--maroon:#5A1F31;--ember:#2A1219}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#2A1219,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:0 auto;padding:24px max(4vw,14px) 56px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+nav a{color:var(--dim);text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--line);outline:none}
+nav a[aria-current]{color:#000;background:#F1E8EA}
+h1{font:400 clamp(34px,6vw,52px)/1.05 'Terminal Grotesque','Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#F1E8EA,#8E3A55 32%,#DC5C7E 64%,#DC5C7E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--dim);margin:6px auto 20px;max-width:40em}
+a{color:#F1E8EA}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(42,34,38,.28),rgba(42,18,25,.22));border:1px solid rgba(154,127,136,.35)}
+.bar label{display:grid;gap:3px;font-size:13px;color:var(--dim)}
+.bar label.chk{display:flex;align-items:center;gap:8px;height:44px;font-size:15px;color:var(--ink)}
+.chk input{width:20px;height:20px;accent-color:#F1E8EA}
+select,input[type=number],input[type=text]{font:16px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;color:var(--ink);background:#161314;border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px;width:120px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#8E3A55}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#8E3A55}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#DC5C7E;border:2px solid #000;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#DC5C7E;border:2px solid #000}
+button,.filebtn{font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;letter-spacing:.06em;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--ink);background:#161314;display:inline-flex;align-items:center;gap:7px;position:relative;white-space:nowrap}
+button.hot{background:#DC5C7E;border:0;color:#000}
+button.on{background:#F1E8EA;color:#000;border-color:#F1E8EA}
+button:hover,.filebtn:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:default;filter:none}
+button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-within,.knob:focus-visible{outline:3px solid #F1E8EA;outline-offset:2px}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.meter{flex:1 1 120px;min-width:110px;height:44px;border-radius:999px;background:#161314;border:1px solid var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#1C1719,#8E3A55 25%,#E8789A 45%,#9A7F88 58%,#A64B66 74%,#C2456A 87%,#DC5C7E)}
+.meter span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;text-shadow:0 1px 4px #000,0 0 2px #000}
+#banner{display:none;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:rgba(220,92,126,.12);border:1px solid rgba(220,92,126,.55)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:18px;position:relative}
+.card h2{font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.boardhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.boardhead .name{font-size:22px;color:#fff;letter-spacing:.02em}
+.boardhead .name small{display:block;font-size:13px;color:var(--dim);letter-spacing:.04em}
+.boardhead .acts{display:flex;gap:6px;flex-wrap:wrap}
+.boardhead .acts button{height:38px;font-size:13px;padding:0 12px}
+.chain{display:flex;flex-wrap:wrap;gap:12px 0;align-items:flex-start;margin-top:14px}
+.jack{display:grid;place-items:center;align-self:stretch;font-size:12px;letter-spacing:.16em;color:var(--dim);padding:0 6px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.cable{width:22px;margin-top:70px;height:2px;background:repeating-linear-gradient(90deg,#9A7F88 0 5px,transparent 5px 8px);position:relative}
+.cable::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#9A7F88}
+.empty{color:var(--dim);padding:20px;text-align:center;flex:1}
+.pedal{--pc:#F1E8EA;width:216px;border-radius:18px 22px 16px 24px;padding:12px 12px 10px;position:relative;background:linear-gradient(170deg,color-mix(in srgb,var(--pc) 26%,#000) 0%,#000 78%);border:1.5px solid color-mix(in srgb,var(--pc) 70%,#000);display:flex;flex-direction:column;gap:8px}
+.pedal.off{filter:saturate(.35) brightness(.72)}
+.pedal .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.pedal .nm{font-size:21px;line-height:1.05;color:#fff;letter-spacing:.02em}
+.pedal .kd{font-size:12px;color:color-mix(in srgb,var(--pc) 55%,#fff);font-style:italic;line-height:1.2;margin-top:2px}
+.pedal .mv{display:flex;gap:3px}
+.pedal .mv button{height:28px;width:28px;padding:0;justify-content:center;font-size:13px;border-radius:50%;transform:none!important}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center}
+.kn{display:flex;flex-direction:column;align-items:center;width:62px;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.15}
+.kn .val{color:var(--ink);font-size:11px;min-height:13px}
+.knob{width:46px;height:46px;cursor:ns-resize;touch-action:none;border-radius:50%;display:block}
+.kn.sel{width:auto;min-width:62px}.kn select{height:30px;font-size:12.5px;border-radius:9px;padding:0 4px;margin:8px 0 3px}
+.pedal .bot{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:2px;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--pc) 40%,transparent)}
+.foot{flex:none;height:46px!important;width:46px;min-width:46px;border-radius:50%!important;padding:0!important;justify-content:center;background:radial-gradient(circle at 40% 35%,#9aa,#333 60%,#111)!important;border:2px solid #000!important;color:#000!important;font-size:11px!important;transform:none!important}
+.led{width:12px;height:12px;border-radius:50%;background:#2A1219;box-shadow:inset 0 0 2px #000;flex:none}
+.pedal:not(.off) .led{background:#DC5C7E;box-shadow:0 0 10px #DC5C7E,0 0 3px #fff inset}
+.src{font-size:11px;color:var(--dim);line-height:1.25}
+.src a{color:var(--dim)}
+.pedal .filebtn{height:30px;font-size:12px;padding:0 10px}
+.pedal .note{font-size:11px;color:var(--aqua)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{height:38px;font-size:14px}
+.tabs button[aria-selected=true]{background:#F1E8EA;color:#000;border-color:#F1E8EA}
+.lib{max-height:min(1100px,calc(100vh - 60px));overflow:auto;position:sticky;top:14px}
+.cat{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.item{display:grid;grid-template-columns:12px 1fr auto;gap:4px 10px;align-items:start;padding:9px 4px;border-top:1px dashed rgba(154,127,136,.3)}
+.item i{width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--pc)}
+.item b{font-weight:500;color:#fff}
+.item small{display:block;color:var(--dim);font-size:12.5px;line-height:1.3}
+.item button{height:34px;font-size:13px;padding:0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.tags button{height:30px;font-size:12px;padding:0 10px}
+.tags button[aria-pressed=true]{background:#DC5C7E;color:#000;border-color:#DC5C7E}
+.tag{display:inline-block;font-size:11px;color:#000;background:#9A7F88;border-radius:999px;padding:0 7px;margin:2px 3px 0 0}
+.tag.me{background:#F1E8EA}
+.mine-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.mine-row input{flex:1 1 140px;height:38px}
+.mine-row button,.mine-row .filebtn{height:38px;font-size:13px;padding:0 12px}
+.credits{margin-top:18px}
+.credits dl{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:10px 18px;margin:0}
+.credits dt{color:#fff}
+.credits dt small{display:block;color:var(--dim);font-size:12.5px}
+.credits dd{margin:0;color:var(--dim);font-size:14px}
+.credits dd b{color:var(--ink);font-weight:500}
+@media(max-width:700px){.credits dl{grid-template-columns:1fr}.credits dd{margin-bottom:8px}}
+.keys{color:var(--dim);font-size:13px;text-align:center;margin-top:14px}
+.footer{text-align:center;color:var(--dim);font-size:13px;margin-top:30px}
+@media(max-width:520px){.pedal{width:100%}.cable{width:100%;height:16px;background:none}.cable::after{left:50%;top:2px;border-left-color:transparent;border-top-color:#9A7F88}.chain{flex-direction:column}.jack{writing-mode:horizontal-tb;transform:none}}
+</style><link rel="stylesheet" href="sketch.css">
+</head><body><main>
+<nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html">Looper</a><a href="pedals.html" aria-current="page">Pedals</a><a href="instructions.html">Instructions</a><a href="about.html">About</a></nav>
+<h1>Pedalboard</h1>
+<p class="lead">Plug in and play through a board of effect pedals, or load a ready-made patch. Every pedal is open source, written for this project from openly published designs, and credited at the bottom of the page. <span id="who"></span></p>
+
+<div class="bar">
+  <button id="go" class="hot">▶ Plug in</button>
+  <button id="demo" title="Play a short recorded-style riff through the board, so you can try patches without a guitar">♪ Demo riff</button>
+  <label>Input<select id="dev"><option value="">Default input</option></select></label>
+  <label>Channel<select id="chan"><option value="mix">Both inputs</option><option value="0">Input 1 only</option><option value="1">Input 2 only</option></select></label>
+  <label>Input boost<select id="boost"><option value="0">0 dB</option><option value="6">+6 dB</option><option value="12">+12 dB</option><option value="18">+18 dB</option><option value="24">+24 dB</option></select></label>
+  <label>Output<input id="vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Output volume"></label>
+  <label class="chk" title="Use headphones when you play through a microphone, or the speakers will feed back"><input id="mon" type="checkbox" checked> Hear it</label>
+  <div class="meter" aria-label="Input level"><i id="lvIn"></i><span id="stIn">In</span></div>
+  <div class="meter" aria-label="Output level"><i id="lvOut"></i><span id="stOut">Out</span></div>
+</div>
+<div id="banner" role="status"></div>
+
+<div class="layout">
+  <section class="card" aria-label="Your board">
+    <h2>Your board</h2>
+    <div class="boardhead">
+      <div class="name" id="pname">Untitled board<small id="pnotes">Add pedals from the library, or load a patch.</small></div>
+      <div class="acts"><button id="allon" title="Switch every pedal on">All on</button><button id="alloff" title="Bypass every pedal">All off</button><button id="clear">Clear board</button></div>
+    </div>
+    <div class="chain" id="chain" aria-live="polite"></div>
+    <p class="keys">Drag a knob up or down (or use the arrow keys). Double-click a knob to reset it. Click the footswitch to switch a pedal on or off. <kbd>Space</kbd> plays or stops the demo riff.</p>
+  </section>
+
+  <aside class="card lib" aria-label="Library">
+    <h2>Library</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="pedals">Pedals</button>
+      <button role="tab" aria-selected="false" data-tab="patches">Patches</button>
+      <button role="tab" aria-selected="false" data-tab="mine">My patches</button>
+    </div>
+    <div id="t-pedals" role="tabpanel"></div>
+    <div id="t-patches" role="tabpanel" hidden><div class="tags" id="tagf"></div><div id="plist"></div></div>
+    <div id="t-mine" role="tabpanel" hidden>
+      <div class="mine-row"><input id="saveName" type="text" placeholder="Name this patch" aria-label="Patch name"><button id="save" class="hot">Save board</button></div>
+      <div class="mine-row"><button id="exportAll">Export all (.json)</button><label class="filebtn">Import .json<input id="import" type="file" accept=".json,application/json"></label></div>
+      <div id="mlist"></div>
+      <p class="src">Patches you save stay in this browser, for the current player. Export one to share it, or send it in to the community library (see CONTRIBUTING.md). Shared patches are public domain (CC0).</p>
+    </div>
+  </aside>
+</div>
+
+<section class="card credits" aria-label="Credits">
+  <h2>Credits: where these pedals come from</h2>
+  <p class="src" style="font-size:14px;margin-top:0">All pedal code is written for Strumprint Studio and released into the public domain. No outside code is copied in; each pedal was built from the open designs, papers and circuit analyses below, and lists them under its knobs. Pedal names are our own. Circuit families (TS808, Big Muff and so on) are named only to describe a sound; those names belong to their owners, and this project is not affiliated with them. The built-in patches are CC0.</p>
+  <dl id="credits"></dl>
+  <h2 style="margin-top:22px">More open resources</h2>
+  <dl id="more"></dl>
+</section>
+<p class="footer">Strumprint Studio · free and open source · public domain (Unlicense)</p>
+</main>
+<script src="pedals.js"></script>
+<script src="patches.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SP=window.SPPedals,LIB=window.SP_PATCHES||[];
+
+/* ---------- player profile: boards and patches are saved per player, no login ---------- */
+let PFX='',INSTR='guitar';
+try{const P=JSON.parse(localStorage.getItem('strumprint-profiles')||'null');if(P&&P.list&&P.list[P.current]){PFX='sp:'+P.current+':';const me=P.list[P.current];
+  INSTR=/bass/.test(me.instrument)?'bass':me.instrument==='uke'?'uke':'guitar';$('#who').textContent='Player: '+me.name+'.'}}catch(e){}
+const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- audio ---------- */
+const AC=window.AudioContext||window.webkitAudioContext;
+const ctx=new AC({latencyHint:'interactive'});
+let board=null,boost,outG,mon,anIn,anOut,stream=null,live=null,split=null,demoSrc=null,demoBuf=null;
+const banner=t=>{const b=$('#banner');b.style.display=t?'block':'none';b.textContent=t||''};
+const ready=SP.load(ctx).then(()=>{
+  board=new SP.Board(ctx);boost=ctx.createGain();outG=ctx.createGain();mon=ctx.createGain();anIn=ctx.createAnalyser();anOut=ctx.createAnalyser();anIn.fftSize=anOut.fftSize=1024;
+  boost.connect(board.input);board.input.connect(anIn);board.master.connect(outG);outG.connect(anOut);outG.connect(mon);mon.connect(ctx.destination);
+  setVol();setBoost();setMon();
+  const saved=store.get('pedals-board',null);
+  loadPatch(saved&&saved.chain?saved:LIB.find(p=>p.name==='Edge of Breakup')||LIB[0],true);
+}).catch(e=>banner('This browser could not start the audio engine ('+(e&&e.message||e)+'). Try Chrome, Edge or Firefox.'));
+function setVol(){if(outG)outG.gain.setTargetAtTime(Math.pow(+$('#vol').value,2)*1.6,ctx.currentTime,.02)}
+function setBoost(){if(boost)boost.gain.value=Math.pow(10,+$('#boost').value/20)}
+function setMon(){if(mon)mon.gain.setTargetAtTime($('#mon').checked?1:0,ctx.currentTime,.02)}
+$('#vol').addEventListener('input',()=>{setVol();store.set('pedals-io',io())});
+$('#boost').addEventListener('change',()=>{setBoost();store.set('pedals-io',io())});
+$('#mon').addEventListener('change',()=>{setMon();store.set('pedals-io',io())});
+const io=()=>({vol:$('#vol').value,boost:$('#boost').value,chan:$('#chan').value,mon:$('#mon').checked});
+{const s=store.get('pedals-io',null);if(s){$('#vol').value=s.vol;$('#boost').value=s.boost;$('#chan').value=s.chan;$('#mon').checked=s.mon!==false}}
+
+function route(){if(!live)return;try{live.disconnect()}catch(e){}try{split.disconnect()}catch(e){}const ch=$('#chan').value;if(ch==='mix')live.connect(boost);else{live.connect(split);split.connect(boost,+ch)}}
+$('#chan').addEventListener('change',()=>{route();store.set('pedals-io',io())});
+async function listDevices(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput'),v=$('#dev').value;
+  $('#dev').innerHTML='<option value="">Default input</option>'+d.map((x,i)=>`<option value="${esc(x.deviceId)}">${esc(x.label||'Input '+(i+1))}</option>`).join('');$('#dev').value=v}catch(e){}}
+async function plugIn(){
+  await ready;await ctx.resume();
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){banner('This browser won\u2019t share audio inputs with a page opened this way. Open pedals.html in Chrome, or run python3 -m http.server 8000 in the folder and go to http://localhost:8000/pedals.html. The demo riff still works.');return}
+  const dev=$('#dev').value;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:dev?{exact:dev}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},latency:0}})}
+  catch(e){banner(e&&e.name==='NotFoundError'?'No audio input found. Check your interface is plugged in.':'Audio input was blocked. Allow the microphone in the address bar; on a Mac also switch on your browser in System Settings \u2192 Privacy & Security \u2192 Microphone. The hosted preview on claude.ai can never use inputs: open pedals.html from your project folder. The demo riff still works.');return}
+  live=ctx.createMediaStreamSource(stream);split=ctx.createChannelSplitter(2);route();listDevices();
+  const lat=Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0))*1000);
+  banner(lat>25?`Plugged in. Round-trip delay is about ${lat} ms; if that feels late, close other audio apps or pick your interface as the output in your computer\u2019s sound settings. Use headphones if you play through a microphone.`:'');
+  $('#go').textContent='\u25a0 Unplug';$('#go').classList.remove('hot');
+}
+function unplug(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;try{live&&live.disconnect()}catch(e){}live=null;$('#go').textContent='\u25b6 Plug in';$('#go').classList.add('hot')}
+$('#go').addEventListener('click',()=>stream?unplug():plugIn());
+$('#dev').addEventListener('change',()=>{if(stream){unplug();plugIn()}});
+
+/* demo riff: plucked strings (Karplus-Strong) so the board can be heard without an instrument */
+function makeRiff(){const sr=ctx.sampleRate,bpm=96,beat=60/bpm,len=Math.round(sr*beat*8),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
+  const hz=m=>440*Math.pow(2,(m-69)/12),notes=[];
+  const low={guitar:[40,47,52,55,52,47,45,52],bass:[28,35,40,43,40,35,33,40],uke:[60,64,67,69,67,64,62,67]}[INSTR];
+  // a picked line, then a strummed chord, then a short lick
+  low.slice(0,4).forEach((m,i)=>notes.push([i*.5*beat,m,.5]));
+  const chord=INSTR==='bass'?[28,35,40]:INSTR==='uke'?[67,60,64,69]:[40,47,52,56,59,64];chord.forEach((m,i)=>notes.push([2*beat+i*.018,m,.3]));
+  chord.forEach((m,i)=>notes.push([3.5*beat+i*.014,m,.22]));
+  [0,3,5,7,5,3].forEach((s,i)=>notes.push([5*beat+i*.33*beat,low[2]+12+s+(INSTR==='bass'?-12:0),.45]));
+  for(const[t,m,a]of notes){const f=hz(m),L=Math.max(2,Math.round(sr/f)),buf=new Float32Array(L);let lp=0;for(let i=0;i<L;i++){lp=lp*.5+(Math.random()*2-1)*.5;buf[i]=lp}
+    const s0=Math.round(t*sr),dur=Math.min(len-s0,Math.round(sr*beat*3));let k=0;for(let i=0;i<dur;i++){const j=k%L,n=(k+1)%L;buf[j]=(buf[j]*.5+buf[n]*.5)*.9965;d[s0+i]+=buf[j]*a;k++}}
+  return b}
+async function demo(on){await ready;await ctx.resume();if(demoSrc){try{demoSrc.stop()}catch(e){}demoSrc=null}
+  if(on===false||($('#demo').classList.contains('on')&&on===undefined)){$('#demo').classList.remove('on');$('#demo').textContent='\u266a Demo riff';return}
+  demoBuf=demoBuf||makeRiff();demoSrc=ctx.createBufferSource();demoSrc.buffer=demoBuf;demoSrc.loop=true;demoSrc.connect(board.input);demoSrc.start();
+  $('#demo').classList.add('on');$('#demo').textContent='\u25a0 Stop demo'}
+$('#demo').addEventListener('click',()=>demo());
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&!e.target.classList.contains('knob')){e.preventDefault();demo()}});
+
+/* meters */
+const tb=new Float32Array(1024);
+function meter(an,el,lab,name){an.getFloatTimeDomainData(tb);let p=0;for(const v of tb)p=Math.max(p,Math.abs(v));const dbv=20*Math.log10(p+1e-9);
+  el.style.width=Math.max(0,Math.min(100,(dbv+60)/60*100))+'%';lab.textContent=name+(p>.98?' · too hot':'')}
+(function loop(){requestAnimationFrame(loop);if(!anIn)return;meter(anIn,$('#lvIn'),$('#stIn'),'In');meter(anOut,$('#lvOut'),$('#stOut'),'Out')})();
+
+/* ---------- the board UI ---------- */
+let current={name:'Untitled board',notes:''};
+const saveBoard=(()=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(()=>store.set('pedals-board',{...board.toPatch(current.name),notes:current.notes}),250)}})();
+function srcLine(d){return 'Based on: '+d.src.map(s=>`<a href="#src-${s}">${esc(SP.SOURCES[s].name)}</a>`).join(', ')}
+function fmt(kn,v){return kn.choices?kn.choices[v|0]:Math.round(v*10*10)/10}
+function knobSVG(v,c){const a=-135+v*270,r=19,rad=x=>(x-90)*Math.PI/180,P=x=>[23+r*Math.cos(rad(x)),23+r*Math.sin(rad(x))];
+  const[sx,sy]=P(-135),[ex,ey]=P(a),large=a+135>180?1:0;
+  return `<svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true"><circle cx="23" cy="23" r="${r}" fill="#000" stroke="#3a2a30" stroke-width="3"/>`+
+   (v>0.004?`<path d="M${sx},${sy} A${r},${r} 0 ${large} 1 ${ex},${ey}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`:'')+
+   `<circle cx="23" cy="23" r="13" fill="#111" stroke="#555" stroke-width="1"/><line x1="23" y1="23" x2="${23+12*Math.cos(rad(a))}" y2="${23+12*Math.sin(rad(a))}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`}
+function render(){
+  const ch=$('#chain');ch.innerHTML='';
+  $('#pname').firstChild.textContent=current.name;$('#pnotes').textContent=current.notes||(board.pedals.length?board.pedals.length+' pedals':'Add pedals from the library, or load a patch.');
+  const jack=t=>{const j=document.createElement('div');j.className='jack';j.textContent=t;return j},cable=()=>{const c=document.createElement('div');c.className='cable';c.setAttribute('aria-hidden','true');return c};
+  ch.append(jack('GUITAR'),cable());
+  if(!board.pedals.length){const e=document.createElement('div');e.className='empty';e.textContent='No pedals yet: your guitar goes straight to the output. Add a pedal from the library.';ch.append(e,cable())}
+  board.pedals.forEach((p,i)=>{
+    const d=p.def,el=document.createElement('div');el.className='pedal'+(p.on?'':' off');el.style.setProperty('--pc',d.col);el.setAttribute('role','group');el.setAttribute('aria-label',d.name+' pedal');
+    el.innerHTML=`<div class="top"><div><div class="nm">${esc(d.name)}</div><div class="kd">${esc(d.kind)}</div></div><div class="mv"><button data-a="l" title="Move earlier in the chain" aria-label="Move ${esc(d.name)} earlier" ${i?'':'disabled'}>\u25c0</button><button data-a="r" title="Move later in the chain" aria-label="Move ${esc(d.name)} later" ${i<board.pedals.length-1?'':'disabled'}>\u25b6</button><button data-a="x" title="Remove from board" aria-label="Remove ${esc(d.name)}">\u2715</button></div></div>
+      <div class="knobs">${d.knobs.map(kn=>kn.choices?`<div class="kn sel"><select data-k="${kn.k}" aria-label="${esc(d.name)} ${esc(kn.label)}">${kn.choices.map((c,ci)=>`<option value="${ci}" ${ci===(p.vals[kn.k]|0)?'selected':''}>${esc(c)}</option>`).join('')}</select>${esc(kn.label)}</div>`
+        :`<div class="kn"><div class="knob" tabindex="0" role="slider" data-k="${kn.k}" aria-label="${esc(d.name)} ${esc(kn.label)}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${fmt(kn,p.vals[kn.k])}">${knobSVG(p.vals[kn.k],d.col)}</div>${esc(kn.label)}<span class="val">${fmt(kn,p.vals[kn.k])}</span></div>`).join('')}</div>
+      ${d.file?`<label class="filebtn">${esc(d.file.label)}<input type="file" accept="${d.file.accept}"></label><span class="note" aria-live="polite"></span>`:''}
+      <span class="src">${srcLine(d)}</span><div class="bot"><span class="led" aria-hidden="true"></span><button class="foot" aria-pressed="${p.on}" title="Footswitch: on or bypassed" aria-label="${esc(d.name)} ${p.on?'on':'bypassed'}">${p.on?'ON':'OFF'}</button></div>`;
+    el.querySelector('[data-a=l]').onclick=()=>{board.move(p,-1);render();saveBoard()};
+    el.querySelector('[data-a=r]').onclick=()=>{board.move(p,1);render();saveBoard()};
+    el.querySelector('[data-a=x]').onclick=()=>{board.remove(p);render();saveBoard()};
+    el.querySelector('.foot').onclick=e=>{p.toggle();el.classList.toggle('off',!p.on);e.currentTarget.textContent=p.on?'ON':'OFF';e.currentTarget.setAttribute('aria-pressed',p.on);e.currentTarget.setAttribute('aria-label',d.name+(p.on?' on':' bypassed'));saveBoard()};
+    el.querySelectorAll('select[data-k]').forEach(s=>s.onchange=()=>{p.set(s.dataset.k,+s.value);saveBoard()});
+    el.querySelectorAll('.knob').forEach(k=>wireKnob(k,p,d.knobs.find(x=>x.k===k.dataset.k),d.col));
+    const fi=el.querySelector('.filebtn input');if(fi)fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{const msg=await p.fx.file(await f.arrayBuffer());el.querySelector('.note').textContent=msg;const s=el.querySelector('select[data-k=type]');if(s)s.value=4;p.vals.type=4}catch(e){el.querySelector('.note').textContent='That file could not be read as audio.'}};
+    ch.append(el,cable());
+  });
+  ch.append(jack('AMP / OUT'));
+}
+function wireKnob(k,p,kn,col){
+  const setV=v=>{v=Math.max(0,Math.min(1,v));p.set(kn.k,v);k.innerHTML=knobSVG(v,col);k.setAttribute('aria-valuenow',fmt(kn,v));k.parentElement.querySelector('.val').textContent=fmt(kn,v);saveBoard()};
+  let y0=0,v0=0,drag=false;
+  k.addEventListener('pointerdown',e=>{drag=true;y0=e.clientY;v0=p.vals[kn.k];k.setPointerCapture(e.pointerId);e.preventDefault()});
+  k.addEventListener('pointermove',e=>{if(drag)setV(v0+(y0-e.clientY)/(e.shiftKey?600:160))});
+  k.addEventListener('pointerup',()=>drag=false);k.addEventListener('pointercancel',()=>drag=false);
+  k.addEventListener('dblclick',()=>setV(kn.def));
+  k.addEventListener('wheel',e=>{e.preventDefault();setV(p.vals[kn.k]-Math.sign(e.deltaY)*.03)},{passive:false});
+  k.addEventListener('keydown',e=>{const s=e.shiftKey?.1:.02,m={ArrowUp:s,ArrowRight:s,ArrowDown:-s,ArrowLeft:-s,PageUp:.1,PageDown:-.1};
+    if(m[e.key]!==undefined){e.preventDefault();setV(p.vals[kn.k]+m[e.key])}else if(e.key==='Home'){e.preventDefault();setV(0)}else if(e.key==='End'){e.preventDefault();setV(1)}});
+}
+function loadPatch(pt,quiet){board.load(pt);current={name:pt.name||'Untitled board',notes:pt.notes||''};render();if(!quiet)saveBoard()}
+$('#clear').onclick=()=>{board.clear();current={name:'Untitled board',notes:''};render();saveBoard()};
+$('#allon').onclick=()=>{board.pedals.forEach(p=>p.toggle(true));render();saveBoard()};
+$('#alloff').onclick=()=>{board.pedals.forEach(p=>p.toggle(false));render();saveBoard()};
+
+/* ---------- library: pedals ---------- */
+$('#t-pedals').innerHTML=SP.CATS.map(c=>`<div class="cat">${esc(c)}</div>`+SP.DEFS.filter(d=>d.cat===c).map(d=>
+  `<div class="item" style="--pc:${d.col}"><i></i><div><b>${esc(d.name)}</b><small>${esc(d.kind)}. ${esc(d.blurb)}</small></div><button data-add="${d.id}" aria-label="Add ${esc(d.name)} to the board">+ Add</button></div>`).join('')).join('');
+$('#t-pedals').addEventListener('click',async e=>{const b=e.target.closest('[data-add]');if(!b)return;await ready;
+  // drives go before amps, time effects go last: put a new pedal where it usually belongs
+  const order=SP.CATS,d=SP.BY[b.dataset.add],ci=order.indexOf(d.cat);let at=board.pedals.findIndex(p=>order.indexOf(p.def.cat)>ci);
+  if(d.id==='cab'){const a=board.pedals.findIndex(p=>p.id==='amp');at=a>=0?a+1:at}
+  board.add(d.id,{},true,at<0?undefined:at);render();saveBoard();
+  const els=$$('.pedal');(els[at<0?els.length-1:at]||els[els.length-1])?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* ---------- library: patches ---------- */
+let tagSel='all';
+const TAGS=['all','yours',...new Set(LIB.flatMap(p=>p.tags))];
+function renderTags(){$('#tagf').innerHTML=TAGS.map(t=>`<button aria-pressed="${t===tagSel}" data-t="${esc(t)}">${t==='yours'?'for your '+INSTR:esc(t)}</button>`).join('')}
+function renderPatches(){const L=LIB.filter(p=>tagSel==='all'||(tagSel==='yours'?(p.for===INSTR||p.for==='any'):p.tags.includes(tagSel)));
+  $('#plist').innerHTML=L.map((p,i)=>`<div class="item" style="--pc:${p.for==='bass'?'#DC5C7E':p.for==='uke'?'#E8789A':'#F1E8EA'}"><i></i><div><b>${esc(p.name)}</b><small>${esc(p.notes)}</small>
+    <div>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<span class="tag ${p.for===INSTR||p.for==='any'?'me':''}">${esc(p.for)}</span></div><small>${p.chain.map(c=>esc(SP.BY[c[0]]?SP.BY[c[0]].name:c[0])).join(' \u2192 ')} · ${esc(p.license)}</small></div>
+    <button data-load="${LIB.indexOf(p)}" aria-label="Load ${esc(p.name)}">Load</button></div>`).join('')||'<p class="src">No patches with that tag yet.</p>'}
+$('#tagf').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tagSel=b.dataset.t;renderTags();renderPatches()});
+$('#plist').addEventListener('click',async e=>{const b=e.target.closest('[data-load]');if(!b)return;await ready;loadPatch(LIB[+b.dataset.load])});
+renderTags();renderPatches();
+
+/* ---------- library: my patches ---------- */
+let mine=store.get('pedals-mine',[]);
+const dl=(name,obj)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'patch';
+function renderMine(){$('#mlist').innerHTML=mine.length?mine.map((p,i)=>`<div class="item" style="--pc:#DC5C7E"><i></i><div><b>${esc(p.name)}</b><small>${p.chain.map(c=>esc(SP.BY[c[0]]?SP.BY[c[0]].name:c[0])).join(' \u2192 ')}</small></div>
+  <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:end"><button data-m="load" data-i="${i}">Load</button><button data-m="exp" data-i="${i}" aria-label="Export ${esc(p.name)}">Export</button><button data-m="del" data-i="${i}" aria-label="Delete ${esc(p.name)}">\u2715</button></div></div>`).join(''):'<p class="src">Nothing saved yet. Set up the board, name it and press Save board.</p>'}
+$('#save').onclick=()=>{const n=$('#saveName').value.trim()||current.name||'My patch';const p={...board.toPatch(n),by:'',tags:[],notes:''};
+  const i=mine.findIndex(x=>x.name===n);if(i>=0)mine[i]=p;else mine.unshift(p);store.set('pedals-mine',mine);current.name=n;render();saveBoard();renderMine();$('#saveName').value=''};
+$('#mlist').addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b)return;const p=mine[+b.dataset.i];
+  if(b.dataset.m==='load'){await ready;loadPatch(p)}else if(b.dataset.m==='exp')dl(slug(p.name)+'.json',p);
+  else if(b.dataset.m==='del'&&confirm('Delete the patch \u201c'+p.name+'\u201d from this browser?')){mine.splice(+b.dataset.i,1);store.set('pedals-mine',mine);renderMine()}});
+$('#exportAll').onclick=()=>dl('strumprint-patches.json',mine);
+$('#import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d))d=[d];let n=0;
+  for(const p of d)if(p&&Array.isArray(p.chain)){const clean={name:String(p.name||'Imported patch').slice(0,80),by:String(p.by||'').slice(0,80),license:'CC0-1.0',tags:Array.isArray(p.tags)?p.tags.map(String).slice(0,8):[],notes:String(p.notes||'').slice(0,400),
+    chain:p.chain.filter(c=>Array.isArray(c)&&SP.BY[c[0]]).map(([id,v,on])=>[id,Object.fromEntries(Object.entries(v||{}).filter(([k,x])=>SP.BY[id].knobs.some(kn=>kn.k===k)&&typeof x==='number'&&isFinite(x))),on!==false])};mine.unshift(clean);n++}
+  store.set('pedals-mine',mine);renderMine();banner(n?'':'No patches found in that file.')}catch(err){banner('That file is not a patch (.json) file.')}e.target.value=''};
+renderMine();
+
+$$('.tabs [role=tab]').forEach(t=>t.onclick=()=>{$$('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));['pedals','patches','mine'].forEach(n=>$('#t-'+n).hidden=n!==t.dataset.tab)});
+
+/* ---------- credits ---------- */
+$('#credits').innerHTML=Object.entries(SP.SOURCES).map(([id,s])=>{const used=SP.DEFS.filter(d=>d.src.includes(id)).map(d=>d.name);
+  return `<dt id="src-${id}"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${esc(s.who)}</small><small>License: ${esc(s.license)}</small></dt><dd>${esc(s.used)}${used.length?`<br><b>Used in:</b> ${used.map(esc).join(', ')}`:''}</dd>`}).join('');
+$('#more').innerHTML=SP.RESOURCES.map(r=>`<dt><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></dt><dd>${esc(r.note)}</dd>`).join('');
+document.addEventListener('pointerdown',()=>{if(ctx.state==='suspended')ctx.resume()},{once:true});
+window.__sp={ctx,get board(){return board},ready,demo,loadPatch};
+}
+</script>
+<script src="sketch.js"></script>
+</body></html>

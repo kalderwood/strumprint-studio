@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>pedal test</title>
+<script src="../pedals.js"></script><script src="../patches.js"></script>
+<script>
+// renders a plucked-string riff through each pedal and each patch offline and reports level and sanity
+function riff(sr,secs){const n=sr*secs,b=new Float32Array(n);const notes=[[0,82.4],[.5,110],[1,146.8],[1.5,196],[2,164.8],[2.6,110]];
+  for(const[t,f]of notes){const L=Math.round(sr/f),buf=new Float32Array(L);for(let i=0;i<L;i++)buf[i]=Math.random()*2-1;let s=Math.round(t*sr),k=0,amp=.35;
+    for(let i=s;i<Math.min(n,s+sr*1.5);i++){const j=k%L,nx=(k+1)%L;buf[j]=.5*(buf[j]+buf[nx])*.996;b[i]+=buf[j]*amp;k++}}return b}
+async function run(chain){const sr=48000,secs=3.2,ctx=new OfflineAudioContext(2,sr*secs,sr);await SPPedals.load(ctx);
+  const ab=ctx.createBuffer(1,sr*secs,sr);ab.copyToChannel(riff(sr,secs),0);const src=ctx.createBufferSource();src.buffer=ab;
+  const bd=new SPPedals.Board(ctx);bd.load({chain});src.connect(bd.input);bd.output.connect(ctx.destination);src.start();
+  const out=await ctx.startRendering();let pk=0,ss=0,bad=0;for(let c=0;c<2;c++){const d=out.getChannelData(c);for(let i=0;i<d.length;i++){const v=d[i];if(!isFinite(v))bad++;else{pk=Math.max(pk,Math.abs(v));ss+=v*v}}}
+  return{pk:+pk.toFixed(3),rms:+(20*Math.log10(Math.sqrt(ss/(out.length*2))+1e-12)).toFixed(1),bad}}
+window.go=async()=>{const r={dry:await run([])};
+  for(const d of SPPedals.DEFS)r['pedal:'+d.id]=await run([[d.id,{},true]]);
+  for(const d of SPPedals.DEFS)for(const kn of d.knobs)if(kn.choices)for(let i=0;i<kn.choices.length;i++)r[`pedal:${d.id}:${kn.k}=${i}`]=await run([[d.id,{[kn.k]:i},true]]);
+  for(const p of SP_PATCHES)r['patch:'+p.name]=await run(p.chain);return r};
+</script>
+<script>
+window.extremes=async()=>{const r={};for(const d of SPPedals.DEFS)for(const e of[0,1]){const v={};d.knobs.forEach(k=>v[k.k]=k.choices?(e?k.choices.length-1:0):e);r[d.id+(e?':max':':min')]=await run([[d.id,v,true]])}return r};
+window.pitchcheck=async()=>{const sr=48000,out={};for(const [i,semi] of [[1,-12],[4,7],[5,12]]){const ctx=new OfflineAudioContext(1,sr,sr);await SPPedals.load(ctx);
+  const o=ctx.createOscillator();o.frequency.value=220;const bd=new SPPedals.Board(ctx);bd.load({chain:[['pitch',{interval:i,mix:1},true]]});
+  // mix 1 still keeps 40% dry, so measure the shifted voice alone by reading the worklet straight
+  const p=bd.pedals[0];p.fx.out.disconnect();const w=new AudioWorkletNode(ctx,'sp-pitch',{outputChannelCount:[1]});w.parameters.get('semis').value=semi;o.connect(w);w.connect(ctx.destination);o.start();
+  const b=await ctx.startRendering(),d=b.getChannelData(0);
+  // estimate the frequency by autocorrelation over the second half
+  const s=d.subarray(sr/2,sr/2+8192);let best=0,bl=0;for(let L=40;L<1000;L++){let c=0;for(let j=0;j<4096;j++)c+=s[j]*s[j+L];if(c>best){best=c;bl=L}}out[semi]=+(sr/bl).toFixed(1)}return out};
+</script>

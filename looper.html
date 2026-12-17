@@ -13,39 +13,39 @@
 /* VOICE: same studio, quieter: a tool for practice
    IDEA: nested loops as concentric cymatic plates: the 4-bar ring turns four times for each turn of the 16-bar ring
    PICTURE: three nested sets of concentric lines (moiré, like a cymatic plate) whose weight is the loop's sound; a small Chladni tile per loop
-   COLOUR and TYPE: only the first mood board: black, #12BFBF (4 bars), #CD0B08 (8 bars), #007F7F (16 bars), #7A0000/#3D0000 for depth; Futura (Jost fallback)
+   COLOUR and TYPE: only the first mood board: black, #F1E8EA (4 bars), #DC5C7E (8 bars), #8E3A55 (16 bars), #5A1F31/#2A1219 for depth; Futura (Jost fallback)
    LAYOUT: menu, name, control bar, rings | three loop cards */
-:root{color-scheme:dark;--bg:#000000;--ink:#12BFBF;--dim:#099F9F;--line:rgba(18,191,191,.2);--panel:rgba(0,127,127,.07)}
+:root{color-scheme:dark;--bg:#000000;--ink:#F1E8EA;--dim:#C9B9BE;--line:rgba(241,232,234,.2);--panel:rgba(142,58,85,.07)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#3D0000,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 60% at 50% 120%,#2A1219,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;overflow-x:clip}
 main{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 56px}
 nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
 nav a{color:var(--dim);text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid transparent}
 nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--line);outline:none}
-nav a[aria-current]{color:#000000;background:#12BFBF}
-h1{font:400 clamp(34px,6vw,52px)/1.05 'Terminal Grotesque','Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#12BFBF,#007F7F 32%,#CD0B08 64%,#CD0B08);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a[aria-current]{color:#000000;background:#F1E8EA}
+h1{font:400 clamp(34px,6vw,52px)/1.05 'Terminal Grotesque','Rubik Moonrocks',Jost,sans-serif;margin:0;text-align:center;background:linear-gradient(90deg,#F1E8EA,#8E3A55 32%,#DC5C7E 64%,#DC5C7E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{text-align:center;color:var(--dim);margin:6px auto 20px;max-width:36em}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:14px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
 .bar label{display:grid;gap:3px;font-size:13px;color:var(--dim)}
 .bar label.chk{display:flex;align-items:center;gap:8px;height:44px;font-size:15px;color:var(--ink)}
-.chk input{width:20px;height:20px;accent-color:#12BFBF}
-select,input[type=number]{font:16px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;color:var(--ink);background:#001A1A;border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px}
+.chk input{width:20px;height:20px;accent-color:#F1E8EA}
+select,input[type=number]{font:16px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;color:var(--ink);background:#161314;border:1px solid var(--line);border-radius:12px;height:44px;padding:0 10px}
 input[type=number]{width:84px}
-input[type=range]{accent-color:#CD0B08;height:32px}
-button,.filebtn{font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;letter-spacing:.06em;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--ink);background:#001A1A;display:inline-flex;align-items:center;gap:7px;position:relative;white-space:nowrap}
-button.hot{background:#CD0B08;border:0;color:#000}
-button.on{background:#12BFBF;color:#000000;border-color:#12BFBF}
-button.rec{background:#CD0B08;border-color:#CD0B08;color:#000}
-button.armed{border-color:#CD0B08;color:#12BFBF;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{background:rgba(205,11,8,.35)}}
+input[type=range]{accent-color:#DC5C7E;height:32px}
+button,.filebtn{font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;letter-spacing:.06em;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--ink);background:#161314;display:inline-flex;align-items:center;gap:7px;position:relative;white-space:nowrap}
+button.hot{background:#DC5C7E;border:0;color:#000}
+button.on{background:#F1E8EA;color:#000000;border-color:#F1E8EA}
+button.rec{background:#DC5C7E;border-color:#DC5C7E;color:#000}
+button.armed{border-color:#DC5C7E;color:#F1E8EA;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:rgba(220,92,126,.35)}}
 button:hover,.filebtn:hover{filter:brightness(1.15)}
 button:disabled{opacity:.4;cursor:default;filter:none}
-button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-within{outline:3px solid #12BFBF;outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-within{outline:3px solid #F1E8EA;outline-offset:2px}
 .filebtn input{position:absolute;opacity:0;width:1px;height:1px}
-.meter{flex:1 1 140px;height:44px;border-radius:999px;background:#001A1A;border:1px solid var(--line);overflow:hidden;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#007F7F,#12BFBF 45%,#CD0B08 75%,#CD0B08)}
+.meter{flex:1 1 140px;height:44px;border-radius:999px;background:#161314;border:1px solid var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#8E3A55,#F1E8EA 45%,#DC5C7E 75%,#DC5C7E)}
 .meter span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;text-shadow:0 1px 4px #000000,0 0 2px #000000}
-#banner{display:none;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:rgba(205,11,8,.12);border:1px solid rgba(205,11,8,.55)}
+#banner{display:none;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:rgba(220,92,126,.12);border:1px solid rgba(220,92,126,.55)}
 .stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:18px;position:relative}
 .ringcard{padding:0;overflow:hidden;background:#000}
@@ -65,44 +65,44 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
 .vol{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin-left:auto}
 .vol input{width:110px}
 .keys{color:var(--dim);font-size:13px;text-align:center;margin-top:14px}
-kbd{font:inherit;background:#001A1A;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--ink)}
+kbd{font:inherit;background:#161314;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--ink)}
 .foot{text-align:center;color:var(--dim);font-size:13px;margin-top:30px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.ringcard{max-width:560px;width:100%;margin:0 auto}.vol{margin-left:0}}
-@media(prefers-reduced-motion:reduce){button.armed{animation:none;background:rgba(205,11,8,.35)}}
+@media(prefers-reduced-motion:reduce){button.armed{animation:none;background:rgba(220,92,126,.35)}}
 
 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#007F7F}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#007F7F}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#CD0B08;border:2px solid #000;margin-top:-7px}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#CD0B08;border:2px solid #000}
-:root{--aqua:#12BFBF;--mint:#2EA4A4;--slate:#4A8988;--ash:#706564;--rose:#95413F;--rust:#B12623;--red:#CD0B08;--teal:#007F7F;--deep:#004C4C;--abyss:#003333;--maroon:#7A0000;--ember:#3D0000}
-.bar{background:linear-gradient(135deg,rgba(0,76,76,.28),rgba(61,0,0,.22));border-color:rgba(74,137,136,.35)}
-.loop:nth-of-type(1){background:linear-gradient(120deg,rgba(18,191,191,.08),rgba(0,51,51,.18))}
-.loop:nth-of-type(2){background:linear-gradient(120deg,rgba(149,65,63,.12),rgba(61,0,0,.22))}
-.loop:nth-of-type(3){background:linear-gradient(120deg,rgba(74,137,136,.10),rgba(0,51,51,.24))}
-.ringcard .legend{background:linear-gradient(90deg,rgba(0,51,51,.35),rgba(61,0,0,.3))}
-.meter i{background:linear-gradient(90deg,#003333,#007F7F 25%,#2EA4A4 45%,#4A8988 58%,#95413F 74%,#B12623 87%,#CD0B08)}
-#cd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 clamp(90px,16vw,170px)/1 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;color:#CD0B08;text-shadow:0 0 30px rgba(205,11,8,.7),0 0 4px #000}
-#cd.go{color:#12BFBF;text-shadow:0 0 30px rgba(18,191,191,.7),0 0 4px #000;font-size:clamp(56px,10vw,110px);letter-spacing:.06em}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#8E3A55}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#8E3A55}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#DC5C7E;border:2px solid #000;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#DC5C7E;border:2px solid #000}
+:root{--aqua:#F1E8EA;--mint:#E8789A;--slate:#9A7F88;--ash:#6E6467;--rose:#A64B66;--rust:#C2456A;--red:#DC5C7E;--teal:#8E3A55;--deep:#2A2226;--abyss:#1C1719;--maroon:#5A1F31;--ember:#2A1219}
+.bar{background:linear-gradient(135deg,rgba(42,34,38,.28),rgba(42,18,25,.22));border-color:rgba(154,127,136,.35)}
+.loop:nth-of-type(1){background:linear-gradient(120deg,rgba(241,232,234,.08),rgba(28,23,25,.18))}
+.loop:nth-of-type(2){background:linear-gradient(120deg,rgba(166,75,102,.12),rgba(42,18,25,.22))}
+.loop:nth-of-type(3){background:linear-gradient(120deg,rgba(154,127,136,.10),rgba(28,23,25,.24))}
+.ringcard .legend{background:linear-gradient(90deg,rgba(28,23,25,.35),rgba(42,18,25,.3))}
+.meter i{background:linear-gradient(90deg,#1C1719,#8E3A55 25%,#E8789A 45%,#9A7F88 58%,#A64B66 74%,#C2456A 87%,#DC5C7E)}
+#cd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 clamp(90px,16vw,170px)/1 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;color:#DC5C7E;text-shadow:0 0 30px rgba(220,92,126,.7),0 0 4px #000}
+#cd.go{color:#F1E8EA;text-shadow:0 0 30px rgba(241,232,234,.7),0 0 4px #000;font-size:clamp(56px,10vw,110px);letter-spacing:.06em}
 #cd.pop{animation:pop .5s ease-out}
 @keyframes pop{from{transform:scale(1.6);opacity:.2}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#cd.pop{animation:none}}
 .loops{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-content:start}
 .loop{padding:14px}.loop .btns{gap:6px}.loop .btns button,.loop .btns .filebtn{height:38px;padding:0 11px;font-size:13px}
 .loop h2{font-size:13px}.loop .tile{width:52px;height:52px}.loop kbd{font-size:11px;padding:0 5px;margin-left:4px;letter-spacing:0}
-.loop:nth-of-type(n+5):nth-of-type(-n+6){background:linear-gradient(120deg,rgba(149,65,63,.12),rgba(61,0,0,.22))}
-.loop:nth-of-type(7){background:linear-gradient(120deg,rgba(74,137,136,.10),rgba(0,51,51,.24))}
-.loop:nth-of-type(-n+4){background:linear-gradient(120deg,rgba(18,191,191,.07),rgba(0,51,51,.18))}
+.loop:nth-of-type(n+5):nth-of-type(-n+6){background:linear-gradient(120deg,rgba(166,75,102,.12),rgba(42,18,25,.22))}
+.loop:nth-of-type(7){background:linear-gradient(120deg,rgba(154,127,136,.10),rgba(28,23,25,.24))}
+.loop:nth-of-type(-n+4){background:linear-gradient(120deg,rgba(241,232,234,.07),rgba(28,23,25,.18))}
 .stage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 #line{display:block;width:100%;height:104px;border-bottom:1px solid var(--line)}
 .slot{font-size:12px;letter-spacing:.04em;text-transform:none;color:var(--dim);margin-left:auto;margin-right:10px;white-space:nowrap}
-.export{margin-top:18px;background:linear-gradient(120deg,rgba(149,65,63,.10),rgba(0,51,51,.22))}
+.export{margin-top:18px;background:linear-gradient(120deg,rgba(166,75,102,.10),rgba(28,23,25,.22))}
 .export h2{font:500 15px 'Terminal Grotesque',Futura,'Futura PT',Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
 .export .inl{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
 .export .st{white-space:normal}
 </style><link rel="stylesheet" href="sketch.css">
 </head><body><main>
-<nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html" aria-current="page">Looper</a><a href="instructions.html">Instructions</a><a href="about.html">About</a></nav>
+<nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html" aria-current="page">Looper</a><a href="pedals.html">Pedals</a><a href="instructions.html">Instructions</a><a href="about.html">About</a></nav>
 <h1>Looper</h1>
 <p class="lead">Build a song from seven loops that fit inside each other: four 4-bar loops, two 8-bar loops and one 16-bar loop, all locked to one tempo. Every 4-bar loop plays four times, and every 8-bar loop twice, for each pass of the 16-bar loop.</p>
 
@@ -129,7 +129,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <section class="card ringcard" aria-label="Loop rings: the 4, 8 and 16 bar loops drawn as nested sets of lines">
     <canvas id="line" aria-label="16-bar timeline: which loop plays in which bars"></canvas>
     <div class="rings"><canvas id="rings"></canvas><div id="cd" aria-live="assertive"></div></div>
-    <div class="legend"><span><i style="background:#12BFBF"></i>4 bars</span><span><i style="background:#CD0B08"></i>8 bars</span><span><i style="background:#007F7F"></i>16 bars</span><span id="clocktxt">Clock stopped</span></div>
+    <div class="legend"><span><i style="background:#F1E8EA"></i>4 bars</span><span><i style="background:#DC5C7E"></i>8 bars</span><span><i style="background:#8E3A55"></i>16 bars</span><span id="clocktxt">Clock stopped</span></div>
   </section>
   <section class="loops" id="loops"></section>
 </div>
@@ -153,7 +153,7 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const rgba=(h,a)=>`rgba(${hx(h).join(',')},${a})`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // inner to outer: each loop is twice the one inside it
-const LOOPS=[{bars:4,tag:'A',c:'#12BFBF'},{bars:4,tag:'B',c:'#2EA4A4'},{bars:4,tag:'C',c:'#4A8988'},{bars:4,tag:'D',c:'#0E9C9C'},{bars:8,tag:'A',c:'#CD0B08'},{bars:8,tag:'B',c:'#B4605D'},{bars:16,tag:'',c:'#007F7F'}].map((o,i)=>({...o,L:o.bars*2,N:0,key:String(i+1),dub:'qwertyu'[i]})).map(o=>({...o,has:false,win:null,state:'empty',rs:0,re:0,muted:false,vol:.9,peaks:new Float32Array(BINS),lastCycle:-1}));
+const LOOPS=[{bars:4,tag:'A',c:'#F1E8EA'},{bars:4,tag:'B',c:'#E8789A'},{bars:4,tag:'C',c:'#9A7F88'},{bars:4,tag:'D',c:'#EFA3BB'},{bars:8,tag:'A',c:'#DC5C7E'},{bars:8,tag:'B',c:'#D98AA2'},{bars:16,tag:'',c:'#8E3A55'}].map((o,i)=>({...o,L:o.bars*2,N:0,key:String(i+1),dub:'qwertyu'[i]})).map(o=>({...o,has:false,win:null,state:'empty',rs:0,re:0,muted:false,vol:.9,peaks:new Float32Array(BINS),lastCycle:-1}));
 
 let ctx=null,master=null,clickBus=null,inMix=null,monG=null,proc=null,live=null,split=null,stream=null,sr=48000;
 let ciEnd=0,running=false,t0=0,nextTick=0,level=0,BEAT=60/90,BPB=4,BAR=BEAT*4;
@@ -455,17 +455,17 @@ function drawLine(now,el){
   const c=$('#line'),[W,H,d]=size(c),x=c.getContext('2d'),pad=10*d,lab=44*d,rowH=(H-pad*2)/3,lm=lineMode(),S16=16*BAR;
   if(W<4)return;x.clearRect(0,0,W,H);x.font=`500 ${11*d}px 'Terminal Grotesque',Futura,Jost,sans-serif`;x.textBaseline='middle';
   const bw=(W-lab-pad)/16;
-  for(let b=0;b<=16;b++){x.fillStyle=b%4?'rgba(18,191,191,.12)':'rgba(18,191,191,.35)';x.fillRect(lab+b*bw,pad,1,H-2*pad)}
+  for(let b=0;b<=16;b++){x.fillStyle=b%4?'rgba(241,232,234,.12)':'rgba(241,232,234,.35)';x.fillRect(lab+b*bw,pad,1,H-2*pad)}
   [[4,0],[8,1],[16,2]].forEach(([bars,r])=>{const grp=LOOPS.filter(l=>l.bars===bars),y=pad+r*rowH+3*d,h=rowH-6*d;
-    x.fillStyle='#099F9F';x.fillText(bars+' bars',4*d,y+h/2);
+    x.fillStyle='#C9B9BE';x.fillText(bars+' bars',4*d,y+h/2);
     const blocks=16/bars;
     for(let k=0;k<blocks;k++){const lp=lm?grp[k%grp.length]:grp.find(l=>l.has)||grp[0],x0=lab+k*bars*bw+2*d,w=bars*bw-4*d;
       const rec=lp.state==='rec'||lp.state==='dub'||lp.state==='armed';
-      x.fillStyle=lp.has?rgba(lp.muted?'#3D0000':lp.c,.22):'rgba(18,191,191,.04)';x.fillRect(x0,y,w,h);
-      x.strokeStyle=rec?'#CD0B08':lp.has?rgba(lp.c,.7):'rgba(18,191,191,.25)';x.lineWidth=(rec?2:1)*d;if(!lp.has&&!rec)x.setLineDash([4*d,4*d]);x.strokeRect(x0,y,w,h);x.setLineDash([]);
-      if(lp.has){x.fillStyle=rgba(lp.muted?'#3D0000':lp.c,.9);const n=Math.max(8,Math.floor(w/(3*d)));for(let q=0;q<n;q++){const v=Math.min(1,Math.sqrt(lp.peaks[Math.floor(q/n*BINS)])*1.3)*h*.42;x.fillRect(x0+q/n*w,y+h/2-v,Math.max(1,d),v*2)}}
-      x.fillStyle=lp.has?'#000':'#4A8988';if(lm&&grp.length>1){x.fillText(lp.tag,x0+4*d,y+8*d)}}});
-  if(running&&now>=t0){const px=lab+((el%S16)/S16)*16*bw;x.fillStyle='#CD0B08';x.fillRect(px-d,pad-4*d,2*d,H-2*pad+8*d)}
+      x.fillStyle=lp.has?rgba(lp.muted?'#2A1219':lp.c,.22):'rgba(241,232,234,.04)';x.fillRect(x0,y,w,h);
+      x.strokeStyle=rec?'#DC5C7E':lp.has?rgba(lp.c,.7):'rgba(241,232,234,.25)';x.lineWidth=(rec?2:1)*d;if(!lp.has&&!rec)x.setLineDash([4*d,4*d]);x.strokeRect(x0,y,w,h);x.setLineDash([]);
+      if(lp.has){x.fillStyle=rgba(lp.muted?'#2A1219':lp.c,.9);const n=Math.max(8,Math.floor(w/(3*d)));for(let q=0;q<n;q++){const v=Math.min(1,Math.sqrt(lp.peaks[Math.floor(q/n*BINS)])*1.3)*h*.42;x.fillRect(x0+q/n*w,y+h/2-v,Math.max(1,d),v*2)}}
+      x.fillStyle=lp.has?'#000':'#9A7F88';if(lm&&grp.length>1){x.fillText(lp.tag,x0+4*d,y+8*d)}}});
+  if(running&&now>=t0){const px=lab+((el%S16)/S16)*16*bw;x.fillStyle='#DC5C7E';x.fillRect(px-d,pad-4*d,2*d,H-2*pad+8*d)}
 }
 function draw(){
   requestAnimationFrame(draw);
@@ -478,16 +478,16 @@ function draw(){
       const tt=el-f*L,lp=lm?grp[Math.floor((((tt%S16)+S16)%S16)/L)%grp.length]:grp[k%grp.length];
       const rec=lp.state==='rec'||lp.state==='dub',recFrac=lp.state==='rec'?Math.max(0,Math.min(1,(now-lp.rs)/lp.L)):lp.state==='dub'?1:0;
       const amp=lp.has?ampAt(lp,ph-f):0,fade=Math.min(1,(1-f)/.12)*Math.min(1,f/.06);
-      const red=rec&&f<recFrac;g.strokeStyle=red?'#CD0B08':lp.muted?'#3D0000':lp.c;
+      const red=rec&&f<recFrac;g.strokeStyle=red?'#DC5C7E':lp.muted?'#2A1219':lp.c;
       g.globalAlpha=fade*(lp.has?.6+.4*Math.min(1,amp*1.4):.22);g.lineWidth=(.8+Math.min(1,amp*1.2)*2.4)*d;
       // a chalk ring: a wobbly loop drawn twice, its wobble tied to the ring so it travels outward with it
       const id=Math.floor(k+ph*KK)%997,wob=t=>.035*Math.sin(t*3+id*1.7)+.02*Math.sin(t*7+id*.9),lw=g.lineWidth;
       for(let pass=0;pass<2;pass++){g.beginPath();for(let q=0;q<=48;q++){const t=q/48*Math.PI*2,rr=r*(1+wob(t)+(pass?.012:0));const x=cx+Math.cos(t)*rr,y=ccy+Math.sin(t)*rr*(1-.06*pass);q?g.lineTo(x,y):g.moveTo(x,y)}
         g.lineWidth=lw*(pass?.55:1);g.stroke()}}
     g.globalAlpha=1;
-    if(grp.some(l=>l.state==='armed')){g.setLineDash([5*d,7*d]);g.lineWidth=2*d;g.strokeStyle='#CD0B08';g.globalAlpha=reduce?1:.55+.45*Math.sin(tm/160);g.beginPath();g.arc(cx,ccy,R+4*d,0,Math.PI*2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+    if(grp.some(l=>l.state==='armed')){g.setLineDash([5*d,7*d]);g.lineWidth=2*d;g.strokeStyle='#DC5C7E';g.globalAlpha=reduce?1:.55+.45*Math.sin(tm/160);g.beginPath();g.arc(cx,ccy,R+4*d,0,Math.PI*2);g.stroke();g.setLineDash([]);g.globalAlpha=1}
     const rec=grp.some(l=>l.state==='rec'||l.state==='dub');
-    g.fillStyle=rec?'#CD0B08':grp[0].c;g.beginPath();g.arc(cx,ccy,(2.5+(running&&now>=t0?2*Math.sin(ph*Math.PI*bars*BPB):0)**2*.4)*d,0,Math.PI*2);g.fill();
+    g.fillStyle=rec?'#DC5C7E':grp[0].c;g.beginPath();g.arc(cx,ccy,(2.5+(running&&now>=t0?2*Math.sin(ph*Math.PI*bars*BPB):0)**2*.4)*d,0,Math.PI*2);g.fill();
     grp.forEach(lp=>{const i=LOOPS.indexOf(lp);drawTile(i,running&&lp.has&&!lp.muted?ampAt(lp,ph):0,tm)});
   });
   const beatsIn=running?(now-t0)/BEAT:0,bar16=Math.floor(el/BAR)%16+1,beat=Math.floor(beatsIn)%BPB+1;

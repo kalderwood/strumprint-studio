@@ -11,6 +11,7 @@ Strumprint Studio is a free, open-source web app. Plug your guitar into an audio
 - **Smart fingering**: phrases are placed the way a player would (one hand position, open strings near the nut), steerable by hand position or string, and it learns where you play notes
 - **Train & edit**: enter notes on a fretboard, fix wrong ones (the studio learns from your fixes), calibrate to your room and strings, and practice hitting target notes
 - **A looper** (`looper.html`): four 4-bar, two 8-bar and one 16-bar loop at your tempo, played in a line or all together, with a 3-2-1 count-in; audio runs on the browser's real-time audio thread for glitch-free recording
+- **A pedalboard** (`pedals.html`): 24 open-source effect pedals (gate, compressor, overdrives, distortions, fuzzes, a valve amp with a real tone stack, cabinet with impulse-response loading, EQ, wah, phaser, chorus, flanger, tremolo, ring mod, octave, delays and Freeverb reverb) plus a library of CC0 patches; save, export and import your own
 - **A cymatic title**: sand particles that form the name, shake into fingerprint patterns and follow your notes
 
 ## Use it online
@@ -37,7 +38,7 @@ No interface handy? Click **Try a demo**, or drop in a WAV recorded in Audacity.
 
 ## Status
 
-v0.15: players and instruments, smart fingering, glitch-free looper, precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
+v0.21: new look (pink noise: grain, torn cards, heatmap contours). v0.20: pedalboard and patch library. v0.15: players and instruments, smart fingering, glitch-free looper, precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
 
 ## Note detection
 
@@ -49,12 +50,17 @@ node tests/pitch-bench.js
 
 On synthetic plucked strings from D2 to E6 with noise and hum, it reads about 99% of frames and 97% of notes correctly (the earlier single detector: about 96% and 92%).
 
+## Pedals and credits
+
+Every pedal in `pedals.js` is written from scratch for this project from openly published designs and papers (Freeverb, Yeh & Smith's tone-stack equations, ElectroSmash circuit analyses and more). No outside code is copied in and nothing GPL is used. Each source and its license is listed in [CREDITS.md](CREDITS.md) and at the bottom of the Pedalboard page. Test the pedals and patches by opening `tests/pedal-test.html` in a browser.
+
 ## Contributing
 
-Chord shapes and chord recordings are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Chord shapes, chord recordings and patches are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 - Code: public domain under the Unlicense (see `LICENSE`)
-- Chord shapes and recordings: CC0 (no rights reserved)
+- Chord shapes, recordings and patches: CC0 (no rights reserved)
+- Pedal sources and their licenses: see `CREDITS.md`
 - Third-party fonts and credits: see `NOTICE`
