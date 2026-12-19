@@ -80,7 +80,7 @@ if(document.body.classList.contains('doc')){
     let cur=0,pos=0,max=0,mode='wait',hold=0,last=0,osdT=0;
     const SPEED={play:16,ff:150,rw:-170};
     const show=t=>{osdS.textContent=t;osdS.classList.add('vis');clearTimeout(osdT);if(!/PAUSE|END/.test(t))osdT=setTimeout(()=>osdS.classList.remove('vis'),2200)};
-    const measure=()=>{const ch=chans[cur].el;max=Math.max(0,ch.scrollHeight-view.clientHeight+24);main.classList.toggle('fits',max<=0)};
+    const measure=()=>{const ch=chans[cur].el;if(wall.classList.contains('alcove')){const pad=48;scr.style.height=Math.round(Math.max(280,Math.min(innerHeight*.66,ch.scrollHeight+pad)))+'px'}else scr.style.height='';max=Math.max(0,ch.scrollHeight-view.clientHeight+24);main.classList.toggle('fits',max<=0)};
     const place=()=>{pos=Math.max(0,Math.min(max,pos));cont.style.transform=`translateY(${-pos}px)`;const f=max?pos/max:0;bar.style.width=(f*100).toFixed(1)+'%';const sec=Math.round(pos/SPEED.play);ctr.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
     function tune(i,quiet){cur=(i+N)%N;chans.forEach((c,k)=>c.el.hidden=k!==cur);sel.value=cur;led.textContent='CH '+pad(cur+1);
       minis.forEach(m=>m.classList.toggle('air',+m.dataset.ch===cur));
@@ -113,9 +113,33 @@ if(document.body.classList.contains('doc')){
     /* pile the sets up like a heap of old TVs: a row stacked along the top, columns down both sides, a row in front of the legs */
     wall.prepend(main);
     const pr=rng(41),jit=minis.map(()=>[pr(),pr(),pr(),pr()]);
+    /* phones and tablets: a flush wall of monitors in a narrow alcove, rack strips, VCR decks, cables and a checkered floor */
+    const extra=[];
+    function alcove(on){
+      wall.classList.toggle('alcove',on);
+      if(on&&!extra.length){
+        const rack=n=>{const d=document.createElement('div');d.className='rack';d.setAttribute('aria-hidden','true');d.innerHTML=Array.from({length:n},(_,i)=>`<i class="r${i%3}"></i>`).join('')+'<b></b>';return d};
+        const deck=(k,t)=>{const d=document.createElement('div');d.className='deck '+k;d.setAttribute('aria-hidden','true');d.innerHTML=`<span class="slot"></span><span class="lbl">${t}</span><span class="btns"><i></i><i></i><i></i><i></i></span><span class="led"></span>`;return d};
+        const floor=document.createElement('div');floor.className='floor';floor.setAttribute('aria-hidden','true');
+        floor.innerHTML='<svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M20 0 C 40 60, 120 40, 150 120"/><path d="M60 0 C 70 80, 10 70, 30 120"/><path d="M330 0 C 300 70, 380 60, 360 120"/><path d="M250 0 C 240 50, 300 90, 260 120"/><path d="M180 0 C 200 40, 160 80, 210 120"/></svg>';
+        extra.push(rack(4),rack(3),deck('beige','STRUMPRINT A/V · HQ'),deck('black','VIDEO 2 · SP/LP'),floor);
+        extra.forEach(e=>wall.append(e));
+        // a couple of stickers on the cabinets, like gaffer-taped labels
+        [[2,'A/V ROOM'],[7,'CH ?'],[12,'SIGNAL LOST']].forEach(([i,t])=>{const m=minis[i];if(m&&!m.querySelector('.sticker')){const st=document.createElement('span');st.className='sticker';st.textContent=t;m.querySelector('.tv-body').append(st)}});
+      }
+      // order and size of every piece on the wall
+      const O=new Map();let o=0;const put=(el,span)=>{if(!el)return;el.style.order=on?o++:'';el.classList.toggle('sp2',on&&span===2);el.classList.toggle('sp3',on&&span===3)};
+      if(on){put(extra[0],6);minis.slice(0,3).forEach(m=>put(m,2));put(main,6);minis.slice(3,5).forEach(m=>put(m,3));put(extra[1],6);
+        minis.slice(5,8).forEach(m=>put(m,2));minis.slice(8,11).forEach(m=>put(m,2));minis.slice(11,13).forEach(m=>put(m,3));minis.slice(13,16).forEach(m=>put(m,2));
+        put(extra[2],6);put(extra[3],6);put(extra[4],6)}
+      else{[main,...minis,...extra].forEach(el=>{el.style.order='';el.classList.remove('sp2','sp3')})}
+      extra.forEach(e=>e.hidden=!on);
+    }
     function pileUp(){
       const C=wall.clientWidth;
-      if(C<900){wall.classList.remove('pile');wall.style.height='';wall.style.paddingTop='';minis.forEach(m=>['--ry','--rx','--d'].forEach(v=>m.style.removeProperty(v)));minis.forEach(m=>{m.style.left=m.style.top=m.style.width=m.style.zIndex=''});return}
+      if(C<900){wall.classList.remove('pile');wall.style.height='';wall.style.paddingTop='';minis.forEach(m=>['--ry','--rx','--d'].forEach(v=>m.style.removeProperty(v)));alcove(true);
+        minis.forEach(m=>{m.style.left=m.style.top=m.style.width=m.style.zIndex=''});return}
+      alcove(false);
       wall.classList.add('pile');wall.style.paddingTop='0px';
       const W=main.offsetWidth,H=main.offsetHeight,X=(C-W)/2,set=(m,x,w,z,rot)=>{const j=jit[minis.indexOf(m)],cx=(x+w/2-C/2)/(C/2);
         m.style.width=Math.round(w)+'px';m.style.left=Math.round(x)+'px';m.style.zIndex=z;m.style.setProperty('--rot',(rot*.45).toFixed(1)+'deg');
