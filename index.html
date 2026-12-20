@@ -131,6 +131,26 @@ details.calib summary::-webkit-details-marker{display:none}
 details.calib summary::after{content:'▾';margin-left:auto;color:var(--dim)}
 details.calib:not([open]) summary::after{content:'▸'}
 details.calib .steps2{margin:14px 0 4px}
+.tunercard{--dotc:var(--pink,#DC5C7E)}
+.tn{display:grid;gap:14px;margin:14px 0 4px;justify-items:center;text-align:center}
+.tn-strings{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tn-strings button{min-width:54px}
+.tn-strings button.on{border-color:#DC5C7E!important;color:#F1E8EA!important;background:rgba(220,92,126,.18)!important}
+.tn-strings button.hit:not(.on){color:#E8789A!important}
+.tn-read{width:min(520px,100%)}
+.tn-note{font:400 clamp(64px,12vw,110px)/1 var(--disp,inherit);color:rgba(241,232,234,.25);transition:color .15s}
+.tn-note.live{color:#F1E8EA}.tn-note.ok{color:#DC5C7E;text-shadow:0 0 28px rgba(220,92,126,.6)}
+.tn-hz{color:var(--dim);font-size:14px;min-height:20px;margin-top:4px}
+.tn-dial{position:relative;height:46px;margin:16px 6px 4px;border-bottom:2px solid rgba(241,232,234,.25)}
+.tn-zone{position:absolute;left:47%;width:6%;top:0;bottom:0;background:rgba(220,92,126,.22)}
+.tn-ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(241,232,234,.35) 0 1px,transparent 1px 10%);background-size:100% 40%;background-repeat:no-repeat;background-position:0 100%}
+.tn-ticks::before,.tn-ticks::after{position:absolute;bottom:-22px;font-size:12px;color:var(--dim)}
+.tn-ticks::before{content:'−50¢';left:0}.tn-ticks::after{content:'+50¢';right:0}
+.tn-dial b{position:absolute;bottom:0;left:50%;width:4px;height:46px;margin-left:-2px;background:#F1E8EA;border-radius:2px;transition:left .09s;opacity:.25}
+.tn-dial b.live{opacity:1}.tn-dial b.ok{background:#DC5C7E;box-shadow:0 0 16px #DC5C7E}
+.tn-say{font-size:18px;min-height:26px;margin-top:26px;letter-spacing:.04em}
+.tn-say.ok{color:#DC5C7E}
+.tn-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
 .badge{background:#DC5C7E;color:#000;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
 #tab .tcol.sel{background:rgba(220,92,126,.22)}
 .cell em.man{box-shadow:0 0 0 2px #F1E8EA}
@@ -227,6 +247,20 @@ details.calib{background:linear-gradient(135deg,rgba(42,18,25,.34),rgba(166,75,1
       <div><b>3 · Reference pitch</b><p class="hint l">440 Hz is standard. Change it if you tune to a recording or another instrument.</p><label class="inl">A4 <input id="a4" type="number" min="415" max="466" step=".1" value="440"> Hz</label><p><button class="alt" id="a4use" hidden></button></p></div>
     </div>
   
+</details>
+
+<details class="card calib tunercard" id="tunerCard">
+  <summary><span class="badge">Tuner</span> Tune your strings <span class="hint">· notes aren’t added to your tab while it’s open</span></summary>
+  <div class="tn">
+    <div class="tn-strings" id="tnStr" role="group" aria-label="String to tune"></div>
+    <div class="tn-read" aria-live="polite">
+      <div class="tn-note" id="tnNote">–</div>
+      <div class="tn-hz" id="tnHz">Play an open string</div>
+      <div class="tn-dial" aria-hidden="true"><i class="tn-zone"></i><span class="tn-ticks"></span><b id="tnNeedle"></b></div>
+      <div class="tn-say" id="tnSay">&nbsp;</div>
+    </div>
+    <div class="tn-foot"><button class="alt" id="tnHear" type="button">♪ Hear the note</button><span class="hint" id="tnRef"></span></div>
+  </div>
 </details>
 
 <div class="stage">
@@ -761,6 +795,35 @@ function teachFeed(res){
 $('#train').addEventListener('click',e=>{const t=e.target.closest('.tb');if(!t)return;
   document.querySelectorAll('#train .tb').forEach(b=>b.classList.toggle('on',b===t));
   ['edit','prac'].forEach(p=>$('#p-'+p).hidden=p!==t.dataset.p)});
+// tuner: picks the nearest string of your tuning (or the one you choose) and shows how far off it is
+const TUNER={on:false,pick:-1,cur:-1,c:0,heardAt:0,okSince:0};
+function tunerTargets(){const open=TUN[$('#tun').value],capo=+$('#capo').value||0;return open.map((o,i)=>({i,m:o+capo}))}
+function tunerStrings(){const T=tunerTargets();
+  $('#tnStr').innerHTML=`<button type="button" data-t="-1" class="${TUNER.pick<0?'on':''}">Auto</button>`+T.map(t=>`<button type="button" data-t="${t.i}" class="${TUNER.pick===t.i?'on':''}${TUNER.cur===t.i?' hit':''}" title="${strName(t.i)}">${noteName(t.m)}</button>`).join('');
+  $('#tnRef').textContent=`A4 = ${A4} Hz${+$('#capo').value?` · capo ${$('#capo').value}`:''}`}
+$('#tnStr').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;TUNER.pick=+b.dataset.t;TUNER.c=0;tunerStrings();
+  if(TUNER.pick>=0)playNote(tunerTargets()[TUNER.pick].m)});
+$('#tnHear').addEventListener('click',()=>{const T=tunerTargets(),i=TUNER.pick>=0?TUNER.pick:TUNER.cur>=0?TUNER.cur:0;playNote(T[i].m)});
+$('#tunerCard').addEventListener('toggle',async()=>{TUNER.on=$('#tunerCard').open;tunerStrings();if(TUNER.on&&!(active&&live)){$('#tnHz').textContent='Starting…';if(!await needInput())$('#tnHz').textContent='Click Start listening and allow the microphone.';else $('#tnHz').textContent='Play an open string'}});
+['#tun','#capo'].forEach(id=>$(id).addEventListener('change',()=>{TUNER.pick=-1;TUNER.cur=-1;if(TUNER.on)tunerStrings()}));
+function tunerFrame(r,loud){
+  const now=performance.now();
+  if(loud&&r.f){
+    const T=tunerTargets(),hz=m=>A4*2**((m-69)/12),cents=m=>1200*Math.log2(r.f/hz(m));
+    let i=TUNER.pick;if(i<0){let best=1e9;T.forEach(t=>{const d=Math.abs(cents(t.m));if(d<best){best=d;i=t.i}})}
+    const c=cents(T[i].m);
+    if(i!==TUNER.cur||now-TUNER.heardAt>400){TUNER.c=c;if(i!==TUNER.cur){TUNER.cur=i;tunerStrings()}}else TUNER.c=TUNER.c*.8+c*.2;
+    TUNER.heardAt=now;
+    const cc=Math.round(TUNER.c),ok=Math.abs(cc)<=3;if(ok){if(!TUNER.okSince)TUNER.okSince=now}else TUNER.okSince=0;const locked=ok&&now-TUNER.okSince>350;
+    const near=Math.abs(cc)<=600;
+    $('#tnNote').textContent=near?noteName(T[i].m).replace(/\d+$/,''):noteName(Math.round(69+12*Math.log2(r.f/A4))).replace(/\d+$/,'');
+    $('#tnNote').className='tn-note live'+(locked?' ok':'');
+    $('#tnHz').textContent=`${strName(i)} · ${r.f.toFixed(1)} Hz · ${cc>0?'+':''}${cc}¢`;
+    const n=$('#tnNeedle');n.style.left=(50+Math.max(-50,Math.min(50,cc)))+'%';n.className='live'+(locked?' ok':'');
+    const say=$('#tnSay');say.className='tn-say'+(locked?' ok':'');
+    say.textContent=!near?'Way off: is this the right string?':locked?'In tune ✓':Math.abs(cc)<=3?'Almost…':cc<0?'Too low: tighten ↑':'Too high: loosen ↓';
+  }else if(now-TUNER.heardAt>700){$('#tnNote').className='tn-note';$('#tnNeedle').className='';$('#tnSay').className='tn-say';TUNER.okSince=0;
+    if(now-TUNER.heardAt<900)$('#tnSay').textContent='Play an open string'}}
 // calibration
 const cal={noise:false,vals:[],str:false,i:0,samples:[],res:[],at:0};
 async function needInput(){if(!(active&&live))await startLive();return active&&!!live}
@@ -768,23 +831,35 @@ $('#calNoise').addEventListener('click',async()=>{if(!await needInput())return;c
   setTimeout(()=>{cal.noise=false;const v=cal.vals.sort((a,b)=>a-b),p90=v[Math.floor(v.length*.9)]||0;
     const nd=20*Math.log10(p90+1e-9),gv=Math.max(0,Math.min(100,Math.round((-30-(nd+10))/.6)));$('#gate').value=gv;$('#gAuto').checked=false;save();
     $('#noiseOut').textContent=`Room noise ${nd.toFixed(0)} dB, so the studio now listens from ${(nd+10).toFixed(0)} dB up. Tick Auto to let it follow the room instead.`},2000)});
-$('#calStr').addEventListener('click',async()=>{if(!await needInput())return;cal.str=true;cal.i=0;cal.samples=[];cal.res=[];cal.at=performance.now();$('#strTable').innerHTML='';$('#a4use').hidden=true;tracker.reset();calPrompt()});
-function calPrompt(){$('#strOut').textContent=`Play the open ${strName(cal.i)} and let it ring…`}
+// string check: one open string at a time. Each string moves on by itself once it's heard clearly,
+// or after 10 seconds (marked "not heard"), so it can never get stuck waiting.
+const CAL_NEED=24,CAL_WAIT=10000;
+$('#calStr').addEventListener('click',async()=>{
+  if(cal.str){cal.str=false;$('#calStr').textContent='Start string check';$('#strOut').textContent='String check stopped.';return}
+  $('#strOut').textContent='Starting…';
+  if(!await needInput()){$('#strOut').textContent='The studio can’t hear your input yet. Click Start listening and allow the microphone, then try again.';return}
+  cal.str=true;cal.i=0;cal.samples=[];cal.res=[];cal.at=performance.now();$('#strTable').innerHTML='';$('#a4use').hidden=true;tracker.reset();
+  $('#calStr').textContent='Stop string check';calPrompt()});
+function calPrompt(){const n=TUN[$('#tun').value].length;$('#strOut').textContent=`${cal.i+1} of ${n}: play the open ${strName(cal.i)} and let it ring…`}
+function calNext(){
+  const open=TUN[$('#tun').value],capo=+$('#capo').value||0,target=open[cal.i]+capo;
+  if(cal.samples.length>=8){const v=cal.samples.sort((a,b)=>a-b),med=v[v.length>>1];cal.res.push({s:cal.i,cents:Math.round((med-target)*100)})}
+  else cal.res.push({s:cal.i,cents:null});
+  cal.i++;cal.samples=[];cal.at=performance.now();tracker.reset();
+  if(cal.i<open.length)calPrompt();else{$('#calStr').textContent='Start string check';calDone()}}
 function calFeed(res){
   const open=TUN[$('#tun').value],capo=+$('#capo').value||0,target=open[cal.i]+capo;
-  if(Math.abs(res.midi-target)<.8)cal.samples.push(res.midi);
-  const late=performance.now()-cal.at>9000;
-  if(cal.samples.length>=40||late){
-    if(cal.samples.length>=10){const v=cal.samples.sort((a,b)=>a-b),med=v[v.length>>1];cal.res.push({s:cal.i,cents:Math.round((med-target)*100)})}
-    else cal.res.push({s:cal.i,cents:null});
-    cal.i++;cal.samples=[];cal.at=performance.now();
-    if(cal.i<TUN[$('#tun').value].length)calPrompt();else calDone();
-  }
-}
+  // a string heard an octave off still counts: only how far it is from the note matters
+  let m=res.midi;while(m-target>6)m-=12;while(target-m>6)m+=12;
+  if(Math.abs(m-target)<.8){cal.samples.push(m);
+    const n=TUN[$('#tun').value].length;$('#strOut').textContent=`${cal.i+1} of ${n}: hearing the open ${strName(cal.i)}… ${Math.min(100,Math.round(cal.samples.length/CAL_NEED*100))}%`}
+  if(cal.samples.length>=CAL_NEED)calNext()}
+// called every frame, so a string that isn't heard still moves on
+function calTick(){if(cal.str&&performance.now()-cal.at>CAL_WAIT)calNext()}
 function calDone(){
   cal.str=false;{const open=TUN[$('#tun').value],capo=+$('#capo').value||0;cal.res.forEach(r=>{if(r.cents!==null)LEARN.centers[open[r.s]+capo]=open[r.s]+capo+r.cents/100});saveLearn();updateLearnInfo();renderFb()}const got=cal.res.filter(r=>r.cents!==null),mean=got.length?got.reduce((a,r)=>a+r.cents,0)/got.length:0,spread=got.length?Math.max(...got.map(r=>r.cents))-Math.min(...got.map(r=>r.cents)):0;
   $('#strTable').innerHTML='<table class="stab">'+cal.res.map(r=>`<tr><td>${strName(r.s)}</td><td>${r.cents===null?'not heard':Math.abs(r.cents)<=5?'in tune':`${Math.abs(r.cents)}¢ ${r.cents>0?'sharp':'flat'}`}</td></tr>`).join('')+'</table>';
-  $('#strOut').textContent=got.length?(spread>15?'Some strings are out of tune with each other: tune them with the tuner above, then check again.':'Your strings agree with each other.'):'No strings heard. Check your input and try again.';
+  $('#strOut').textContent=got.length?(spread>15?'Some strings are out of tune with each other: tune them with the Tuner below, then check again.':'Your strings agree with each other.'):'No strings heard. Check your input and try again.';
   if(got.length>=4&&spread<=15&&Math.abs(mean)>4){const na=Math.round(A4*2**(mean/1200)*10)/10;const b=$('#a4use');b.hidden=false;b.textContent=`Use A4 = ${na} Hz (your guitar's overall tuning)`;b.onclick=()=>{setA4(na);b.hidden=true}}
   if(got.length){try{localStorage.setItem(PK('strumprint-calibrated'),'1')}catch(e){}$('#calState').textContent='· done ✓ (open to redo)'}
 }
@@ -822,13 +897,16 @@ function frame(t){
     if(fno%15===0){$('#gateVal').textContent=`${(20*Math.log10(gate)).toFixed(0)} dB${$('#gAuto').checked?' auto':''}`;
       if(live){const raw=20*Math.log10(inPeak+1e-9);status(`Listening · ${Math.max(-90,db-boostDb).toFixed(0)} dB in${boostDb>.5?` +${boostDb.toFixed(0)} boost`:''}${raw<-45?' · turn up your interface gain':rms<gate?' · too quiet':''}`)}}
     if(cal.noise)cal.vals.push(rms);
+    calTick();
     const res=tracker.step(r,gate,A4);
+    if(TUNER.on)tunerFrame(r,rms>gate);
     if(res&&r.f){
       const n=res.note,ct=Math.max(-50,Math.min(50,Math.round((res.midi-n)*100)));
       $('#note').textContent=NAMES[n%12];$('#note').classList.remove('idle');$('#note').style.color=glow(n%12);
       $('#oct').textContent=`${noteName(n)} · ${r.f.toFixed(1)} Hz`;
       $('#needle').style.left=(50+ct)+'%';$('#cents').textContent=`tuner · ${ct>0?'+':''}${ct}¢`;
       if(cal.str)calFeed(res);
+      else if(TUNER.on){}   // tuning: nothing goes into the tab
       else if(teach.target){if(performance.now()>quietUntil)teachFeed(res)}
       else if(res.event&&performance.now()>quietUntil){tuneFinish();onDetected(n,res.midi);tuneStart()}
       else if(tuneAcc&&!res.held&&res.note===tuneAcc.raw)tuneAcc.vals.push(res.midi);
