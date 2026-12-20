@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strumprint Studio · mobile view</title>
+<!-- Shows any Strumprint page in a phone-sized frame, for the "Mobile" view on a computer. Apache License 2.0. -->
+<style>
+html,body{margin:0;height:100%;background:#0F0E0F;color:#F1E8EA;font:12.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 0;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 30%,rgba(220,92,126,.18),transparent 60%),#0F0E0F}
+.phone{width:402px;height:min(860px,calc(100vh - 120px));border:3px solid #2a2527;border-radius:38px;padding:12px;background:#000;box-shadow:0 0 0 1px #DC5C7E44,0 30px 80px #000}
+iframe{width:100%;height:100%;border:0;border-radius:28px;background:#0F0E0F;display:block}
+.bar{display:flex;flex-direction:column;align-items:center;gap:8px;color:#9A7F88}
+.views a{color:#9A7F88;text-decoration:none;padding:2px 6px}.views a:hover{color:#DC5C7E}.views a.on{color:#F1E8EA;border-bottom:1px solid #DC5C7E}
+.views span{color:#5a4a50}
+</style></head><body>
+<div class="phone"><iframe id="f" title="Strumprint Studio, mobile view" allow="microphone; camera; autoplay; clipboard-write"></iframe></div>
+<div class="bar"><div id="copy"></div>
+<div class="views" role="group" aria-label="View"><a href="#" data-v="desktop">Desktop</a><span>|</span><a href="#" data-v="mobile" class="on" aria-current="true">Mobile</a></div></div>
+<script>
+const f=document.getElementById('f');
+let p=new URLSearchParams(location.search).get('p')||'index.html';
+if(!/^[\w.-]+\.html([?#].*)?$/.test(p))p='index.html';   // only Strumprint's own pages
+f.src=p;
+const y=new Date().getFullYear();document.getElementById('copy').textContent='© '+(y>2026?'2026–'+y:'2026')+' Deadbeat Design';
+// keep this page's address in step with the page shown in the frame
+f.addEventListener('load',()=>{try{const l=f.contentWindow.location;const q=(l.pathname.split('/').pop()||'index.html')+l.search+l.hash;
+  history.replaceState(null,'','phone.html?p='+encodeURIComponent(q));document.title=f.contentDocument.title+' · mobile view'}catch(e){}});
+document.querySelector('[data-v=desktop]').addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem('strumprint-view','desktop')}catch(x){}
+  let q=p;try{const l=f.contentWindow.location;q=(l.pathname.split('/').pop()||'index.html')+l.search+l.hash}catch(x){}location.href=q});
+document.querySelector('[data-v=mobile]').addEventListener('click',e=>e.preventDefault());
+</script>
+</body></html>
