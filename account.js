@@ -115,7 +115,7 @@ function render(){
       <p>Shared together, those lessons become a public library that everyone builds on. <b>That is what Strumprint is all about, and it can’t really get better without players like you.</b></p>
       <div class="acct-box"><b>What’s shared:</b> notes you corrected and what they really were, fret and string positions, chord shapes, and your instrument and tuning.<br>
       <b>Never shared:</b> audio, camera video, your email or your name.<br>
-      <b>Licence:</b> public domain (CC0), so anyone can use it to build better tools.<br>You can stop sharing, or delete what you’ve shared, at any time in this panel.</div>
+      <b>Licence:</b> public domain (CC0), so anyone can use it to build better tools. A copy is saved to the project’s GitHub once a month so the library is never lost.<br>You can stop sharing, or delete what you’ve shared, at any time in this panel. Deleted samples leave the next monthly copy; earlier copies stay in the project’s history.</div>
       <div class="acct-row"><button class="hot" data-a="yes" type="button">Yes, add my playing to the library</button><button data-a="no" type="button" class="acct-quiet">Not now</button></div>`;
   }else if(status==='off'){
     h+=`<h2>Accounts aren’t switched on here yet</h2><p>Everything you play, teach and save is kept in this browser on this computer, so nothing is lost.</p>
@@ -154,7 +154,7 @@ dlg.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
   else if(a==='save'){await push(true)}
   else if(a==='load'||a==='pull'){const {data}=await c.from('profiles').select('data,data_updated_at').eq('id',user.id).maybeSingle();if(data&&data.data&&data.data.keys){applySnapshot(data.data);setSync({at:data.data_updated_at,hash:hash(data.data),uid:user.id});note='Loaded from your account. Reloading…';render();setTimeout(()=>location.reload(),700)}}
   else if(a==='keep'){conflict=null;await push(true)}
-  else if(a==='unshare'){if(confirm('Delete every correction, position and chord shape you have shared with the library?')){const {error}=await c.from('training_samples').delete().eq('user_id',user.id);note=error?'Could not delete just now.':'Your shared data was deleted.';try{localStorage.removeItem(sentKey())}catch(e){}render()}}
+  else if(a==='unshare'){if(confirm('Delete every correction, position and chord shape you have shared with the library? They will also leave the next monthly copy on GitHub; earlier monthly copies stay in the project history (they never include your name, email or account).')){const {error}=await c.from('training_samples').delete().eq('user_id',user.id);note=error?'Could not delete just now.':'Your shared data was deleted.';try{localStorage.removeItem(sentKey())}catch(e){}render()}}
   else if(a==='export'){const {data:p}=await c.from('profiles').select('*').eq('id',user.id).maybeSingle();const {data:t}=await c.from('training_samples').select('*').eq('user_id',user.id);
     const blob=new Blob([JSON.stringify({account:{email:user.email,id:user.id},profile:p,shared:t||[]},null,1)],{type:'application/json'}),u=document.createElement('a');u.href=URL.createObjectURL(blob);u.download='strumprint-my-data.json';document.body.append(u);u.click();u.remove()}
   else if(a==='out'){await c.auth.signOut();note='Signed out. Your settings stay in this browser.';setUser(null)}

@@ -1,0 +1,47 @@
+# Move this file to .github/workflows/library-backup.yml to switch the monthly backup on (see docs/supabase-setup.md).
+# Strumprint Studio · monthly copy of the shared training library
+# On the 1st of every month this copies the public, CC0 training library out of the Supabase project and
+# into training/library/ in this repo, so the library survives even if the free Supabase project is paused
+# too long or lost. It reads only the public view (library_samples, no account ids) with the public anon key.
+# Run it any time from the Actions tab: "Back up the training library" -> "Run workflow".
+name: Back up the training library
+
+on:
+  schedule:
+    - cron: '17 6 1 * *'   # 06:17 UTC on the 1st of each month
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Copy the library out of Supabase
+        env:
+          # optional: set these under Settings -> Secrets and variables -> Actions;
+          # if they are not set, the script reads the same two public values from config.js
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: node tools/export-library.mjs
+      - name: Save it to the repo
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add training
+          if git diff --cached --quiet; then
+            echo "The library has not changed since the last copy."
+          else
+            git commit -m "Training library backup $(date -u +%Y-%m-%d)"
+            git push
+          fi

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="view.js"></script>
 <title>How to use Strumprint Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Rubik+Moonrocks&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@ ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
 ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid rgba(241,232,234,.12)}
 ol.steps li:last-child{border:0}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#000000;background:var(--c,#F1E8EA)}
-ol.steps li:nth-child(2){--c:#C9B9BE}ol.steps li:nth-child(3){--c:#8E3A55;color:inherit}ol.steps li:nth-child(4){--c:#5A1F31}ol.steps li:nth-child(5){--c:#DC5C7E}ol.steps li:nth-child(6){--c:#DC5C7E}ol.steps li:nth-child(n+7){--c:#DC5C7E}
+ol.steps li:nth-child(1){--c:#F1E8EA}ol.steps li:nth-child(2){--c:#C9B9BE}ol.steps li:nth-child(3){--c:#8E3A55;color:inherit}ol.steps li:nth-child(4){--c:#5A1F31}ol.steps li:nth-child(5){--c:#DC5C7E}ol.steps li:nth-child(6){--c:#DC5C7E}ol.steps li:nth-child(n+7){--c:#DC5C7E}
 ol.steps li::before{color:#000}
 b{font-weight:600}
 dl{margin:0}dt{font-weight:600;margin-top:16px}dd{margin:2px 0 0;color:var(--dim)}
@@ -48,125 +48,80 @@ h2:nth-of-type(6n+2){color:#E0668A}h2:nth-of-type(6n+3){color:#9A7F88}h2:nth-of-
 </style><link rel="stylesheet" href="sketch.css">
 </head><body><main><nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html">Looper</a><a href="pedals.html">Pedals</a><a href="instructions.html" aria-current="page">Instructions</a><a href="about.html">About</a></nav>
 <p class="name">Instructions</p>
-<p class="lead">Five minutes from plugging in to seeing your playing as notes and tab.</p>
+<p class="lead">Plug in, play, and watch it turn into notes and tab.</p>
 
-<h2>What you need</h2>
-<div class="card"><ul>
-<li>A guitar, plugged into an audio interface with a cable, or played into a microphone</li>
-<li>Chrome on a computer (Safari often blocks audio inputs)</li>
-<li>The <code>index.html</code> file from the project folder, opened on your computer, not the preview on claude.ai</li>
-</ul></div>
-
-<h2>Players and instruments</h2>
-<div class="card"><dl>
-<dt>Your own profile, no login</dt><dd>Click <b>Player</b> at the top right of the studio. Each player keeps their own instrument, tuning, capo, calibration, settings and everything the studio has learned from them. It's all saved in this browser on this computer.</dd>
-<dt>Instruments</dt><dd>6- and 7-string guitar, 4- and 5-string bass, and ukulele. Pick one when you add a player; tab, fretboard and tuning follow it.</dd>
-<dt>Take a player to another computer</dt><dd><b>Export current</b> saves the player as a file; <b>Import player</b> on the other computer brings them back with everything they've taught the studio.</dd>
-</dl></div>
-
-<h2>Play live</h2>
+<h2>Start</h2>
 <div class="card"><ol class="steps">
-<li><b>Open the studio.</b> Open <code>index.html</code> in Chrome.</li>
-<li><b>Start listening.</b> Click <b>Start listening</b> and choose <b>Allow</b> when Chrome asks for the microphone.</li>
-<li><b>Pick your input.</b> Choose your interface from <b>Input</b>. Leave <b>Channel</b> on <b>Both inputs</b> unless you know your guitar is on Input 1 or 2.</li>
-<li><b>Check your level.</b> Strum and watch the meter. Leave <b>Input boost</b> and <b>Sensitivity</b> on <b>Auto</b>: quiet interfaces like a Focusrite are lifted automatically. If it says <b>turn up your interface gain</b>, turn the Gain knob on your interface until its ring flashes green when you play hard.</li>
-<li><b>Calibrate first.</b> Open <b>Step 1</b> at the top: measure your room noise, then play each open string when asked. The studio learns how your guitar is tuned and folds this step away when it's done.</li>
-<li><b>Play single notes.</b> Each note appears as tab on the easiest string and fret, and as a colored dot in the trail. Chords come in a later version.</li>
-<li><b>Read the circle.</b> After six or more notes, the circle of fifths lights up your likely key, and the chips below show the chords that fit it.</li>
-</ol></div>
+<li>Plug your guitar into your audio interface, or play near a mic. Use Chrome.</li>
+<li>Click <b>Start listening</b> and allow the microphone.</li>
+<li>Pick your <b>Input</b>, set <b>Tuning</b> and <b>Capo</b>, and strum. The meter should move.</li>
+<li>Do <b>Step 1</b>: play each open string when asked.</li>
+<li>Play one note at a time. Each note shows up as tab.</li>
+</ol>
+<p>No guitar? Click <b>Try a demo</b>, or drop in a WAV file.</p></div>
 
-<h2>Other ways in</h2>
-<div class="card"><dl>
-<dt>Try a demo</dt><dd>Plays a short built-in melody so you can see everything work without a guitar.</dd>
-<dt>Play a recording</dt><dd>Drop a WAV from Audacity on the box at the bottom, or click <b>Choose an audio file</b>. It plays out loud and transcribes as if you were playing live.</dd>
-</dl></div>
+<h2>Players</h2>
+<div class="card"><p>Click <b>Player</b> (top right) to add yourself and your instrument: guitar, bass or ukulele. The studio learns each player separately.</p></div>
 
 <h2>Your tab</h2>
 <div class="card"><dl>
-<dt>Where your fingers are</dt><dd>Most notes can be played in several places on the neck. The studio places each phrase the way a player would, keeping your hand in one position and favouring open strings near the nut. To steer it, set <b>Hand position</b> (for example 5th fret) or <b>Only string</b>. If a note still lands on the wrong string, click it in the tab: its other positions are outlined on the fretboard. Click the one you played, and the studio will prefer that spot from then on. The fretboard lights up each note's position as you play, with your current hand position shaded.</dd>
-<dt>Play it back</dt><dd><b>▶ Play</b> plays the tab with the timing you played it in, highlighting each note as it goes.</dd>
-<dt>Print or download</dt><dd><b>Print</b> gives a clean black-and-white tab sheet. <b>Download tab</b> saves it as text; <b>Download MIDI</b> saves a file that opens in MuseScore Studio, Audacity or any music app.</dd>
-<dt>Following along</dt><dd>When the tab fills up, it slides so the newest note sits a quarter of the way in, with plenty of room ahead.</dd>
+<dt>Wrong string or fret?</dt><dd>Click the note, then click the fret you played. It learns from every fix.</dd>
+<dt>Steer it</dt><dd>Set <b>Hand position</b> or <b>Only string</b>.</dd>
+<dt>Keep it</dt><dd><b>▶ Play</b>, <b>Print</b>, <b>Download tab</b> or <b>Download MIDI</b>.</dd>
 </dl></div>
 
-<h2>Train &amp; edit</h2>
+<h2>Train</h2>
 <div class="card"><dl>
-<dt>Enter notes by hand</dt><dd>In <b>Notes</b>, click any fret on the fretboard. You hear it and it's added to the tab with an aqua outline.</dd>
-<dt>Fix a wrong note</dt><dd>Click the note in the tab (it turns red), then click the fret you really played. Once the same mistake has been fixed at least twice, the studio corrects it by itself; those notes get a red outline.</dd>
-<dt>Teach a note</dt><dd>Switch on <b>Teach</b>, click a fret and play it. The studio records exactly how your guitar sounds there (a small dot marks taught frets) and recognises it more reliably from then on. If it hears a completely different note, it asks you to try again instead of learning it.</dd>
-<dt>Practice</dt><dd>Click <b>New note</b> and play the red fret. You score a point for each correct note.</dd>
-<dt>Share your training</dt><dd><b>Export training data</b> saves your fixes as a file (CC0) you can add to the project, so future versions get better for everyone.</dd>
+<dt>Add notes</dt><dd>Click a fret in <b>Notes</b>.</dd>
+<dt>Teach a note</dt><dd>Turn on <b>Teach</b>, click a fret, play it.</dd>
+<dt>Practice</dt><dd>Click <b>New note</b> and play the red fret.</dd>
+</dl></div>
+
+<h2>Camera</h2>
+<div class="card"><dl>
+<dt>Private</dt><dd>The video never leaves your computer. Nothing is recorded or sent.</dd>
+<dt>Set up</dt><dd>Click <b>Turn on camera</b>, then <b>Mark the neck</b>: tap the nut and the 12th fret on the lowest and highest strings.</dd>
+<dt>Blur</dt><dd>On by default: only the guitar stays sharp.</dd>
+<dt>Without it</dt><dd>Everything works, but string and fret are best guesses.</dd>
 </dl></div>
 
 <h2>Looper</h2>
 <div class="card"><dl>
-<dt>Seven loops, three time scales</dt><dd>Four 4-bar loops (A–D), two 8-bar loops (A–B) and one 16-bar loop, all locked to one tempo and one 16-bar section.</dd>
-<dt>In a line or all together</dt><dd><b>In a line</b> plays the 4-bar loops one after another (A in bars 1–4, B in 5–8, C in 9–12, D in 13–16) and the 8-bar loops A then B, while the 16-bar loop spans the section, which then repeats. <b>All together</b> repeats every loop on top of the others. The timeline above the rings shows which loop plays where, with a moving playhead.</dd>
-<dt>Set the tempo first</dt><dd>Type a <b>Tempo</b> or tap the <b>Tap</b> button in time, and pick <b>Beats per bar</b>. Tempo locks once a loop has sound in it; clear all loops to change it.</dd>
-<dt>Record</dt><dd>Click <b>Record</b> or press <kbd>1</kbd>–<kbd>7</kbd>. A big <b>3 · 2 · 1 · Start</b> counts you in. In a line, each loop records when its own bars come round; all together, it starts at the next bar.</dd>
-<dt>Play through your pedals</dt><dd>In the <b>Pedals</b> panel, pick your current board, one of your 8 saved boards or a patch from <b>Play through</b>. Loops record what you hear, pedals included. Click a pedal's name to switch it off or on. <b>Credits for these pedals</b> opens to show where each one comes from. Edit boards on the Pedalboard page.</dd>
-<dt>Overdub</dt><dd>Adds a layer while the loop keeps playing (<kbd>Q</kbd>–<kbd>U</kbd>). Click again to stop.</dd>
-<dt>Start over</dt><dd>Messed up a take? Click <b>↺ Start over</b> (or press <kbd>Backspace</kbd>). It throws away the take in progress (the loop keeps whatever it had before), stops everything, and restarts at the beginning of that loop, its own bars when loops play in a line, with a count-in and 3 · 2 · 1, ready to record it again. With nothing recording, it restarts the section from bar 1.</dd>
-<dt>Arrange</dt><dd><b>Mute</b> waits for the next bar line, so you can drop parts in and out in time.</dd>
-<dt>Clean, steady audio</dt><dd>Recording and playback run on the browser's real-time audio thread, so a busy computer can't cause clicks, gaps or skips. Loops repeat seamlessly, and loud overdubs are softly limited instead of crackling. Use headphones if you switch on <b>Hear input</b>, so the speakers don't feed back into your mic.</dd>
-<dt>Timing sounds late?</dt><dd>Raise <b>Latency fix</b> a little until overdubs land on the beat.</dd>
-<dt>Load and Save</dt><dd>Load any audio file into a loop, or save a loop as a WAV to open in Audacity.</dd>
-<dt>Export your song</dt><dd><b>Export mix</b> saves the whole 16-bar section (or 32 or 64 bars) as one WAV, mixed the way you hear it. <b>Export stems</b> saves one WAV per loop, each the full length with the loop in its place, so they line up from the first beat in Audacity, GarageBand or any DAW. If Chrome asks, allow multiple downloads.</dd>
+<dt>Record</dt><dd>Set the <b>Tempo</b>, then click <b>Record</b> (or press <kbd>1</kbd>–<kbd>7</kbd>). It counts you in.</dd>
+<dt>Layer</dt><dd><b>Overdub</b> adds on top. <b>Mute</b> drops a loop in or out on the next bar.</dd>
+<dt>Retry</dt><dd><b>↺ Start over</b> throws away the take and counts you in again.</dd>
+<dt>Pedals</dt><dd>Pick a board under <b>Pedals</b>. Loops record what you hear.</dd>
+<dt>Save</dt><dd><b>Export mix</b> or <b>Export stems</b> as WAV files.</dd>
+<dt>Sounds late?</dt><dd>Raise <b>Latency fix</b>.</dd>
 </dl></div>
 
 <h2>Pedalboard</h2>
 <div class="card"><dl>
-<dt>Plug in</dt><dd>Open <b>Pedals</b>, click <b>▶ Plug in</b> and pick your interface and input, the same way as in the studio. Leave <b>Hear it</b> on to hear yourself through the board. Use headphones if you play through a microphone, or the speakers will feed back.</dd>
-<dt>No guitar handy?</dt><dd>Click <b>♪ Demo riff</b> (or press <kbd>Space</kbd>) to loop a short plucked riff through the board. It matches your player's instrument: guitar, bass or ukulele.</dd>
-<dt>Patches</dt><dd>The <b>Patches</b> tab has ready-made tones, from glassy cleans to fuzz walls, ambient swells and bass grind. Click <b>Load</b> to put that whole chain on the board. The <b>for your guitar</b> (or bass, or ukulele) button shows the ones made for your instrument.</dd>
-<dt>Build your own</dt><dd>In the <b>Pedals</b> tab, <b>+ Add</b> drops a pedal where it usually belongs in a chain (dynamics, then drive, amp and cabinet, filters, modulation, pitch, and delay and reverb last). Use ◀ ▶ to reorder and ✕ to remove. Drag a knob up or down (hold Shift for fine moves), use the arrow keys, or double-click to reset it. The footswitch turns a pedal on or bypasses it.</dd>
-<dt>Your own speaker sound</dt><dd>The <b>Box</b> cabinet pedal can load any impulse response (.wav). Soundwoofer offers free cabinet impulse responses; the credits at the bottom of the page link to it.</dd>
-<dt>Saved boards</dt><dd>Under your board are 8 <b>Saved boards</b> slots. Click an empty slot to save the board there (you'll be asked for a name), and click a saved slot to load it again. <b>↓</b> saves over a slot, <b>×</b> empties it. Saved boards show up on the Looper too.</dd>
-<dt>Save and share</dt><dd>In <b>My patches</b>, name the board and click <b>Save board</b>. Patches are saved for the current player in this browser. <b>Export</b> gives a small .json file to share; <b>Import .json</b> loads one. Your last board comes back next time you open the page.</dd>
-<dt>Too loud or too quiet?</dt><dd>Use <b>Output</b> for the overall level and <b>Input boost</b> if your interface sends a quiet signal. A safety limiter at the end of the board stops sudden jumps, such as a runaway delay.</dd>
-<dt>Where the pedals come from</dt><dd>Every pedal is written for Strumprint Studio from openly published designs, papers and circuit analyses, and the <b>Credits</b> pull-down at the bottom of the page lists each source and its license.</dd>
-</dl></div>
-
-<h2>Camera finger tracking</h2>
-<div class="card"><dl>
-<dt>Your camera stays on this computer</dt><dd>The video is never recorded, saved, uploaded or shared, even when you're signed in. The studio only uses where your fingertips are at that moment.</dd>
-<dt>Turn it on</dt><dd>In the studio, find <b>Camera finger tracking</b> and click <b>Turn on camera</b>. Point the camera so it sees the whole neck. The first time, it downloads the hand tracker (about 10 MB).</dd>
-<dt>Mark the neck</dt><dd>Click <b>Mark the neck</b>, then tap four points on the picture: the nut on the lowest string, the nut on the highest string, the 12th fret on the highest string and the 12th fret on the lowest string. Do it again if you move the camera.</dd>
-<dt>Blur everything but the guitar</dt><dd>On by default. Everything outside the neck and body is blurred (and before you mark the neck, the whole picture is). Untick it to see the full picture.</dd>
-<dt>What it does</dt><dd>Your fingers show as white outlines on the fretboard. The tab uses the string and fret under your fingers, octave mix-ups get fixed, and the <b>Chord</b> readout names the shape you hold. <b>Save chord</b> adds it to your chords.</dd>
-<dt>Without the camera</dt><dd>Everything still works, but it's a lot less accurate: the same note can be played in up to five places, so the studio has to guess the string and fret from sound alone.</dd>
-</dl></div>
-
-<h2>Account (optional)</h2>
-<div class="card"><dl>
-<dt>Sign in</dt><dd>Click <b>Sign in</b> at the top right and enter your email. You'll get a link that signs you in, with no password. Without an account everything still works and stays in your browser.</dd>
-<dt>Your persona follows you</dt><dd>Your preferences, taught notes, corrections, chords, patches and loop settings save to your account by themselves and come back on any computer.</dd>
-<dt>The shared library</dt><dd>The first time you sign in, you're asked whether to add your playing to the library. Your corrections, positions and chord shapes are what Strumprint learns from, shared as public domain for everyone to build on. You can never share audio, video, your email or your name. You can change your answer, delete what you've shared or delete your account in the same panel.</dd>
-<dt>"The accounts server is asleep"</dt><dd>Free Supabase projects nap after about a week without use. Nothing is lost, and you can keep playing: your work saves in your browser. Accounts come back when the site's owner clicks <b>Restore project</b> in the Supabase dashboard.</dd>
+<dt>Start</dt><dd>Click <b>▶ Plug in</b>, or <b>♪ Demo riff</b> to hear it without a guitar.</dd>
+<dt>Sounds</dt><dd>Load a <b>Patch</b>, or <b>+ Add</b> pedals. Drag knobs up or down.</dd>
+<dt>Save</dt><dd>Keep up to 8 boards under <b>Saved boards</b>. They show up on the Looper too.</dd>
+<dt>Using a mic?</dt><dd>Wear headphones, or it will feed back.</dd>
 </dl></div>
 
 <h2>Play together</h2>
 <div class="card"><dl>
-<dt>Loop-synced (default)</dt><dd>On the looper, sign in, choose a loop length and click <b>Start a room</b>, then send the invite link. Everyone plays to the starter's tempo. What you play reaches the others one loop later, so the internet's delay always lands on the beat. It works anywhere in the world.</dd>
-<dt>Save and send</dt><dd>Record your loops, name the song and click <b>Save my loops and get a link</b>. The next player opens the link, hears your loops, records in the empty slots and clicks <b>Send my loops back</b>.</dd>
-<dt>Live</dt><dd>Hear each other straight away. It only feels tight for players close by, on wired internet, with headphones on so you don't feed back through the microphone.</dd>
+<dt>Loop-synced</dt><dd>On the Looper, click <b>Start a room</b> and send the link. You hear each other one loop later, right on the beat.</dd>
+<dt>Save and send</dt><dd>Save your loops, send the link, and they add theirs.</dd>
+<dt>Live</dt><dd>For players nearby. Wear headphones.</dd>
 </dl></div>
 
-<h2>Settings</h2>
+<h2>Account</h2>
 <div class="card"><dl>
-<dt>Tuning</dt><dd>Standard, Drop D, half step down, Open G or DADGAD. The tab's string names follow it.</dd>
-<dt>Capo</dt><dd>The fret your capo is on. Tab numbers count from the capo.</dd>
-<dt>Input boost and Sensitivity</dt><dd>Auto works for most setups. Input boost lifts quiet inputs by up to 36 dB. Moving the Sensitivity slider switches it to manual: right picks up quieter playing, left ignores more noise.</dd>
-<dt>Copy tab / Clear</dt><dd>Copy the tab as text to paste anywhere, or start fresh.</dd>
-<dt>The title</dt><dd>Click it to move the sand to its next stage. While you play, it follows your notes.</dd>
+<dt>Optional</dt><dd>Click <b>Sign in</b> and enter your email. No password. Your settings, chords and boards follow you to any computer.</dd>
+<dt>The library</dt><dd>Say yes to share your fixes and chord shapes so Strumprint gets better for everyone. Never audio, video, your name or email. Change it any time.</dd>
+<dt>"Server asleep"?</dt><dd>Keep playing. Your work still saves on this computer.</dd>
 </dl></div>
 
-<h2>If something's wrong</h2>
+<h2>Help</h2>
 <div class="card"><dl>
-<dt>Nothing happens when I click Start listening</dt><dd>Click the icon at the left of Chrome's address bar and allow the microphone. On a Mac, also open System Settings → Privacy &amp; Security → Microphone and switch on Google Chrome, then restart Chrome.</dd>
-<dt>The meter moves but no notes appear</dt><dd>Play one note at a time and let it ring. Use a clean sound: distortion, reverb and delay confuse note detection.</dd>
-<dt>Chrome still won't use my interface</dt><dd>In Terminal, go to the project folder and run <code>python3 -m http.server 8000</code>, then open <code>http://localhost:8000</code> in Chrome.</dd>
-<dt>It feels slow</dt><dd>Close other heavy tabs. A smaller window also helps on very large screens.</dd>
+<dt>Nothing happens</dt><dd>Allow the microphone in Chrome. On a Mac, also turn on Chrome in System Settings → Privacy &amp; Security → Microphone.</dd>
+<dt>No notes</dt><dd>Play one clean note at a time and let it ring.</dd>
+<dt>Too quiet</dt><dd>Turn up the gain on your interface.</dd>
 </dl></div>
 
 <a class="go" href="index.html">Open the studio</a>

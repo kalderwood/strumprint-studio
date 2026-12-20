@@ -31,7 +31,8 @@ As of December 19, 2026: steps 0, 1, 3 and 4 are done, and the app has grown pas
 3. Open **Authentication → URL Configuration**. Set **Site URL** to the GitHub Pages address (for example `https://YOURNAME.github.io/strumprint-studio/`). Under **Redirect URLs**, add that address followed by `**`, and `http://localhost:8000/**` for testing.
 4. Open **Project Settings → API**. Copy the **Project URL** and the **anon / publishable key** into `config.js`. Never paste the `service_role` (secret) key anywhere in the site.
 5. Commit and push in GitHub Desktop. Open the site, click **Sign in**, open the email link and answer the library question.
-6. Once a month, download a backup (**Database → Backups**). The free plan keeps none, and it pauses after about a week without use; **Restore project** in the dashboard brings everything back.
+6. Switch on the monthly library backup: move `tools/library-backup.yml` into `.github/workflows/` (one Terminal line in `docs/supabase-setup.md`), commit and push. Then on GitHub, open **Actions → Back up the training library → Run workflow** once to check it works. After that it copies the shared library into `training/library/` on the 1st of every month by itself.
+7. Now and then, also download a full backup (**Database → Backups**) for personas and songs. The free plan keeps none, and it pauses after about a week without use; **Restore project** in the dashboard brings everything back.
 
 ## Added along the way
 

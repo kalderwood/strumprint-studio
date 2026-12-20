@@ -32,8 +32,23 @@ On the free plan, Supabase pauses a project after about a week with too little a
 - **Players can keep playing.** The studio, looper and pedals keep working, and everything still saves in each player's browser. The Sign in panel says the accounts server is asleep. Sign-in, syncing, songs and jams wait until you restore it.
 - **To restore it:** open the Supabase dashboard, click the paused project, then **Resume / Restore project**, and confirm. It takes a few minutes. Everything comes back exactly as it was, with the same data and settings, and the site reconnects by itself. Players don't need to do anything.
 - **How long you have.** Supabase's current docs give a restore window of up to a year; it used to be 90 days, so check the notice on your dashboard. After that window you can't resume the project, but you can still download its backup and load it into a new project.
-- **The free plan keeps no backups of its own.** Once in a while, use **Database → Backups**, or download your data from the SQL Editor, so you have a copy. Players can also click **Download my data** in their account panel at any time.
+- **The free plan keeps no backups of its own.** The shared library is copied to GitHub every month (next section). Once in a while, use **Database → Backups**, or download your data from the SQL Editor, so you have a copy. Players can also click **Download my data** in their account panel at any time.
 - **To stop it pausing:** normal use keeps it awake, and any sign-in or sync counts as activity. Paid plans never pause.
+
+## Monthly copy of the library to GitHub
+
+The shared training library is the one thing worth keeping safe beyond Supabase. The workflow `.github/workflows/library-backup.yml` copies it into `training/library/` in this repo on the 1st of every month, so it survives even if the free project is paused too long or lost.
+
+- **Switch it on (once).** GitHub only runs workflows from the hidden `.github/workflows/` folder, so move the ready-made file there. In Terminal:
+  `cd ~/Documents/GitHub/strumprint-studio && mkdir -p .github/workflows && mv tools/library-backup.yml .github/workflows/`
+  Then commit and push in GitHub Desktop. (Or, on github.com: **Add file → Create new file**, name it `.github/workflows/library-backup.yml`, paste the file's contents, commit, then **Fetch origin** in GitHub Desktop.)
+- **Keys:** once `config.js` has your project's address and public key, the workflow reads them from there. If you'd rather keep them out of the workflow, add repository secrets named `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Settings → Secrets and variables → Actions); those win.
+- **Check it works:** on GitHub, open **Actions → Back up the training library → Run workflow**. A commit called "Training library backup …" appears if there's anything to copy.
+- **It reads only the public library** (the `library_samples` view: no account ids, no emails), so it never needs the secret service key.
+- **If Supabase is asleep** the run fails with a message saying so. Restore the project, then run it again by hand.
+- **GitHub pauses scheduled workflows** in a repository with no activity for 60 days. If that happens, GitHub emails you; click **Enable workflow** on the Actions tab.
+- **Deleted samples** leave the next copy, but earlier copies stay in the repo's history.
+- **This is the library only.** Players' personas (settings, chords, patches) and songs stay in Supabase; for a full copy, also download a backup from **Database → Backups** now and then.
 
 ## What is stored, and where
 
