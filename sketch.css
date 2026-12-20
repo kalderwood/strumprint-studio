@@ -2,7 +2,7 @@
    One hot pink on near-black, film grain, hand-cut display capitals, torn-edged cards, pink tiles,
    redaction-block headlines and a footer with a giant grainy wordmark. Shared by every page.
    Fonts (both SIL Open Font License 1.1, loaded from jsDelivr / Fontsource):
-   Underdog by Sergey Steblina & Jovanny Lemonad; Rubik Mono One by Hubert & Fischer. Public domain (Unlicense). */
+   Underdog by Sergey Steblina & Jovanny Lemonad; Rubik Mono One by Hubert & Fischer. Apache License 2.0. */
 @font-face{font-family:'Underdog';font-display:swap;src:url(fonts/underdog.woff2) format('woff2'),url(https://cdn.jsdelivr.net/fontsource/fonts/underdog@5.3.0/latin-400-normal.woff2) format('woff2'),url(https://cdn.jsdelivr.net/fontsource/fonts/underdog@5.3.0/latin-400-normal.woff) format('woff')}
 @font-face{font-family:'Rubik Mono One';font-display:swap;src:url(fonts/rubik-mono-one.woff2) format('woff2'),url(https://cdn.jsdelivr.net/fontsource/fonts/rubik-mono-one@latest/latin-400-normal.woff2) format('woff2')}
 :root{
@@ -431,3 +431,18 @@ dialog.acct a{color:var(--pink2)}
 #jamTitle{width:22ch}.jam-code b{color:var(--pink2);letter-spacing:.12em}.jam-or{color:var(--dim)}
 .jam-p{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(241,232,234,.12)}.jam-p i{color:var(--pink2);font-style:normal}
 .jam-st{color:var(--dim);font-size:13px}
+
+/* ---------- pedals on the looper (fxlink.js) ---------- */
+.fxcard{margin-top:18px}
+.fx-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.fx-row label:not(.chk){display:flex;flex-direction:column;gap:4px}
+.fx-row select{min-width:260px}
+.fx-edit{color:var(--pink2);font:500 12.5px var(--body);text-transform:uppercase;letter-spacing:.06em;margin-left:auto}
+.fx-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 6px}
+.fx-chain .fx-ped{position:relative;opacity:.5;padding-left:18px!important}
+.fx-chain .fx-ped::before{content:'';position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--pc)}
+.fx-chain .fx-ped.on{opacity:1}
+.fx-arrow{color:var(--mauve)}.fx-dry{color:var(--dim);font-size:14px}
+.fx-credits summary{cursor:pointer;font:500 12.5px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--bone);margin-top:6px}
+.fx-credits dl{margin:10px 0 0}.fx-credits dt{color:var(--bone);margin-top:6px}.fx-credits dt small{color:var(--dim)}
+.fx-credits dd{margin:0;color:var(--dim);font-size:13.5px}.fx-credits p{color:var(--dim);font-size:13px}.fx-credits a{color:var(--pink2)}

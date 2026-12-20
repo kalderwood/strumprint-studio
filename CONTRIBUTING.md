@@ -38,4 +38,4 @@ Pedals go in `pedals.js`. Write your own code from published designs, papers or 
 
 ## Sign-off
 
-By opening a pull request you confirm: **"I made this and release it under CC0."** (code contributions are released under the Unlicense, like the rest of the code). Recordings must be guitar only: no voices and no songs by other artists.
+By opening a pull request you confirm: **"I made this and release it under CC0."** (code contributions are released under the Apache License 2.0, like the rest of the code). Recordings must be guitar only: no voices and no songs by other artists.

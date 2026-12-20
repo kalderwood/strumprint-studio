@@ -4,7 +4,7 @@
    recorded, saved or sent anywhere, even when you are signed in.
    Hand tracking: MediaPipe Hand Landmarker by Google (Apache License 2.0), library from jsDelivr and model
    from Google's model storage, both downloaded once and run inside your browser.
-   Public domain (Unlicense). */
+   Apache License 2.0. */
 (()=>{
 const $=s=>document.querySelector(s);
 const S=window.SPStudio;if(!S)return;

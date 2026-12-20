@@ -1,6 +1,6 @@
 # Credits
 
-Strumprint Studio is public domain (Unlicense). Its pedal library (pedals.js) is written from scratch for this project: **no outside code is copied in**. Each pedal was built from the openly published designs, papers and circuit analyses below. The built-in patches (patches.js) are CC0 1.0.
+Strumprint Studio's code is released under the Apache License 2.0. Its pedal library (pedals.js) is written from scratch for this project: **no outside code is copied in**. Each pedal was built from the openly published designs, papers and circuit analyses below. The built-in patches (patches.js) are CC0 1.0.
 
 Pedal names are our own. Circuit families (TS808, Big Muff, Fuzz Face and others) are named only to describe a sound; those names belong to their owners and this project is not affiliated with them.
 
@@ -103,6 +103,6 @@ Shared training data from players who opt in is released under CC0 1.0.
 
 ## Rules for contributors
 
-- Only add code you wrote yourself, or code under a license that allows public-domain redistribution without conditions you cannot meet (public domain, CC0, MIT, BSD, Unlicense). Credit it here.
+- Only add code you wrote yourself, or code under a license that is compatible with Apache 2.0 and adds no conditions you cannot meet (public domain, CC0, MIT, BSD, ISC, Unlicense or Apache 2.0). Credit it here.
 - Do not copy GPL or LGPL code (for example Guitarix, the LGPL DaisySP modules, or the GPL tone-stack code in CAPS); it would change this project’s license. Learning from a published paper or circuit analysis and writing your own code is fine, and should be credited.
 - Patches you send in are released as CC0. Name them after a sound, not a product or an artist.

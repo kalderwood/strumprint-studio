@@ -2,7 +2,7 @@
 -- Run this once in your Supabase project: Dashboard -> SQL Editor -> New query -> paste -> Run.
 -- It creates the tables, the storage bucket for shared loops, and Row Level Security rules so every player
 -- can only read and change their own data (plus songs they were invited to).
--- Public domain (Unlicense). See docs/supabase-setup.md for the full walkthrough.
+-- Apache License 2.0. See docs/supabase-setup.md for the full walkthrough.
 
 create extension if not exists pgcrypto;
 

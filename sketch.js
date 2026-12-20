@@ -1,4 +1,4 @@
-// Strumprint Studio skin: pink noise, shared by every page. Public domain (Unlicense).
+// Strumprint Studio skin: pink noise, shared by every page. Apache License 2.0.
 // Everything here is drawn by code (no photos): film grain, a faint thermal heatmap with topographic
 // contour lines, eroded pink splatter bands with connector lines, line-art weeds, a smoky stage for the
 // footer, redaction-block headlines and the big footer wordmark.
@@ -196,10 +196,10 @@ if(main&&!$('.skinfoot')){
   const links=[...document.querySelectorAll('nav[aria-label=Pages] a')].map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
   const home=/^(index\.html)?$/.test(cur)||cur==='index.html';
   const f=document.createElement('footer');f.className='skinfoot';
-  f.innerHTML=`<div class="sf-stage"><div><h3>Every strum leaves a print.</h3><p>Play live and watch it become notes, tab, loops and tone. Free, open source and public domain.</p>${home?'<a class="go" href="instructions.html">Read the instructions</a>':'<a class="go" href="index.html">Open the studio</a>'}</div></div>
+  f.innerHTML=`<div class="sf-stage"><div><h3>Every strum leaves a print.</h3><p>Play live and watch it become notes, tab, loops and tone. Free and open source.</p>${home?'<a class="go" href="instructions.html">Read the instructions</a>':'<a class="go" href="index.html">Open the studio</a>'}</div></div>
     <div class="row"><div class="cap">A free, open-source<br>guitar studio</div><nav aria-label="Footer">${links}</nav><div class="cap">Built from sound, sand<br>and open code.</div></div>
     <div class="mark" aria-hidden="true"><i>Strumprint</i><b>Strumprint</b></div>
-    <div class="legal"><span><a href="LICENSE">Public domain (Unlicense)</a><a href="pedals.html#credits">Credits</a><a href="about.html">About</a></span><span>Strumprint Studio · ${new Date().getFullYear()}</span></div>`;
+    <div class="legal"><span><a href="LICENSE">Apache License 2.0</a><a href="pedals.html#credits">Credits</a><a href="about.html">About</a></span><span>Strumprint Studio · ${new Date().getFullYear()}</span></div>`;
   main.after(f);
   setTimeout(()=>{try{document.documentElement.style.setProperty('--smoke',`url(${smoke()})`)}catch(e){}},30);
   const fit=()=>{const m=f.querySelector('.mark'),b=m.querySelector('b'),w=m.clientWidth-parseFloat(getComputedStyle(m).paddingLeft)*2;b.style.setProperty('--msize','100px');m.style.setProperty('--msize','100px');

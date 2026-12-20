@@ -1,5 +1,7 @@
 Strumprint Studio
-Released into the public domain under the Unlicense (see LICENSE).
+Copyright 2026 the Strumprint Studio contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE). You may not use these files except in
+compliance with the License. Chord shapes, recordings, patches and shared training data are CC0 1.0.
 
 The app bundles no third-party code. Optional features load these libraries at runtime; they are not included in this repository:
 - supabase-js (accounts, syncing, playing together), MIT License, Copyright (c) Supabase, from jsDelivr: https://github.com/supabase/supabase-js

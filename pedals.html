@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedalboard · Strumprint Studio</title>
-<!-- Strumprint Studio · Pedalboard. Public domain (Unlicense). Every pedal is our own clean-room code; credits at the bottom of the page and in CREDITS.md. -->
+<!-- Strumprint Studio · Pedalboard. Apache License 2.0. Every pedal is our own clean-room code; credits at the bottom of the page and in CREDITS.md. -->
 <style>
 @font-face{font-family:'Terminal Grotesque';src:url(fonts/terminal-grotesque.woff2) format('woff2'),url(fonts/terminal-grotesque.otf) format('opentype'),url(fonts/terminal-grotesque_open.otf) format('opentype');font-display:swap}
 :root{--bg:#000000;--panel:rgba(28,23,25,.28);--line:rgba(154,127,136,.42);--ink:#F4EDEE;--dim:#B7A2A9;
@@ -91,6 +91,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
 .mine-row input{flex:1 1 140px;height:38px}
 .mine-row button,.mine-row .filebtn{height:38px;font-size:13px;padding:0 12px}
 .credits{margin-top:18px}
+.credits summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font:500 13px/1.3 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--bone);padding:4px 0}
+.credits summary::-webkit-details-marker{display:none}
+.credits summary span::before{content:'▸ ';color:var(--pink)}.credits details[open] summary span::before{content:'▾ '}
+.credits summary small{color:var(--dim);font-size:12px}
+.credits details[open] summary{margin-bottom:14px}
+.slots{margin:12px 0 4px;border-top:1px dashed rgba(154,127,136,.35);padding-top:10px}
+.slots-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.slots-head b{font:500 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--bone)}
+.slots-head small{color:var(--dim);font-size:12.5px}
+.slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.slot{display:flex;min-width:0}
+.slot>button:first-child{flex:1;min-width:0;height:40px;padding:0 10px;justify-content:flex-start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;text-align:left}
+.slot>button:first-child em{font-style:normal;color:var(--pink2);margin-right:6px}
+.slot.free>button:first-child{opacity:.6;border-style:dashed!important}
+.slot.on>button:first-child{border-color:var(--pink)!important;color:var(--pink2)!important}
+.slot .sx{width:34px;height:40px;padding:0;flex:none;justify-content:center;margin-left:-1px}
+@media(max-width:620px){.slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.foot{font:500 10.5px/1 var(--body)!important;text-transform:uppercase;letter-spacing:.06em}
 .credits dl{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:10px 18px;margin:0}
 .credits dt{color:#fff}
 .credits dt small{display:block;color:var(--dim);font-size:12.5px}
@@ -126,6 +144,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
       <div class="name" id="pname">Untitled board<small id="pnotes">Add pedals from the library, or load a patch.</small></div>
       <div class="acts"><button id="allon" title="Switch every pedal on">All on</button><button id="alloff" title="Bypass every pedal">All off</button><button id="clear">Clear board</button></div>
     </div>
+    <div class="slots" aria-label="Saved boards">
+      <div class="slots-head"><b>Saved boards</b><small id="slotMsg">Up to 8. Click an empty slot to save this board there; click a saved one to load it. They also show up on the Looper.</small></div>
+      <div class="slot-grid" id="slots"></div>
+    </div>
     <div class="chain" id="chain" aria-live="polite"></div>
     <p class="keys">Drag a knob up or down (or use the arrow keys). Double-click a knob to reset it. Click the footswitch to switch a pedal on or off. <kbd>Space</kbd> plays or stops the demo riff.</p>
   </section>
@@ -149,13 +171,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
 </div>
 
 <section class="card credits" aria-label="Credits">
-  <h2>Credits: where these pedals come from</h2>
-  <p class="src" style="font-size:14px;margin-top:0">All pedal code is written for Strumprint Studio and released into the public domain. No outside code is copied in; each pedal was built from the open designs, papers and circuit analyses below, and lists them under its knobs. Pedal names are our own. Circuit families (TS808, Big Muff and so on) are named only to describe a sound; those names belong to their owners, and this project is not affiliated with them. The built-in patches are CC0.</p>
+  <details id="creditbox"><summary><span>Credits: where these pedals come from</span><small>24 pedals · sources and licenses</small></summary>
+  <p class="src" style="font-size:14px;margin-top:0">All pedal code is written for Strumprint Studio and released under the Apache License 2.0. No outside code is copied in; each pedal was built from the open designs, papers and circuit analyses below, and lists them under its knobs. Pedal names are our own. Circuit families (TS808, Big Muff and so on) are named only to describe a sound; those names belong to their owners, and this project is not affiliated with them. The built-in patches are CC0.</p>
   <dl id="credits"></dl>
   <h2 style="margin-top:22px">More open resources</h2>
   <dl id="more"></dl>
+  </details>
 </section>
-<p class="footer">Strumprint Studio · free and open source · public domain (Unlicense)</p>
+<p class="footer">Strumprint Studio · free and open source · Apache License 2.0</p>
 </main>
 <script src="pedals.js"></script>
 <script src="patches.js"></script>
@@ -328,7 +351,28 @@ renderMine();
 
 $$('.tabs [role=tab]').forEach(t=>t.onclick=()=>{$$('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));['pedals','patches','mine'].forEach(n=>$('#t-'+n).hidden=n!==t.dataset.tab)});
 
-/* ---------- credits ---------- */
+/* ---------- saved boards: 8 slots per player ---------- */
+const SLOTS=8;let slots=store.get('pedals-slots',[]);slots.length=SLOTS;slots=Array.from(slots,x=>x||null);let slotOn=-1;
+const slotMsg=t=>$('#slotMsg').textContent=t;
+function renderSlots(){$('#slots').innerHTML=slots.map((b,i)=>b?
+  `<div class="slot${i===slotOn?' on':''}"><button data-slot="${i}" title="Load ${esc(b.name)}"><em>${i+1}</em>${esc(b.name)}</button><button class="sx" data-over="${i}" title="Save this board over slot ${i+1}" aria-label="Save over slot ${i+1}">↓</button><button class="sx" data-del="${i}" title="Empty slot ${i+1}" aria-label="Empty slot ${i+1}">×</button></div>`:
+  `<div class="slot free"><button data-slot="${i}" title="Save this board in slot ${i+1}"><em>${i+1}</em>Empty · save here</button></div>`).join('')}
+function putSlot(i){if(!board.pedals.length){slotMsg('Add a pedal or load a patch first.');return}
+  slots[i]={...board.toPatch(current.name),notes:current.notes,saved:new Date().toISOString()};store.set('pedals-slots',slots);slotOn=i;renderSlots();
+  slotMsg(`Saved “${current.name}” in slot ${i+1}.`)}
+$('#slots').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;await ready;
+  if(b.dataset.over){const i=+b.dataset.over;if(confirm(`Replace “${slots[i].name}” in slot ${i+1} with this board?`))putSlot(i);return}
+  if(b.dataset.del){const i=+b.dataset.del;if(confirm(`Empty slot ${i+1} (“${slots[i].name}”)?`)){slots[i]=null;store.set('pedals-slots',slots);if(slotOn===i)slotOn=-1;renderSlots();slotMsg(`Slot ${i+1} is empty.`)}return}
+  const i=+b.dataset.slot;
+  if(slots[i]){loadPatch(slots[i]);slotOn=i;renderSlots();slotMsg(`Loaded slot ${i+1}: “${slots[i].name}”.`)}
+  else{const nm=prompt('Name this board',current.name&&current.name!=='Untitled board'?current.name:'Board '+(i+1));if(nm===null)return;current.name=nm.trim().slice(0,40)||'Board '+(i+1);render();putSlot(i)}});
+renderSlots();
+
+/* ---------- credits (in a pull-down) ---------- */
+// links to a source ("Based on: …") or to #credits open the pull-down first
+function openCredits(){const d=$('#creditbox');if(d&&!d.open)d.open=true}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#src-"],a[href$="#credits"]');if(a)openCredits()},true);
+if(/^#(src-|credits)/.test(location.hash))openCredits();
 $('#credits').innerHTML=Object.entries(SP.SOURCES).map(([id,s])=>{const used=SP.DEFS.filter(d=>d.src.includes(id)).map(d=>d.name);
   return `<dt id="src-${id}"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${esc(s.who)}</small><small>License: ${esc(s.license)}</small></dt><dd>${esc(s.used)}${used.length?`<br><b>Used in:</b> ${used.map(esc).join(', ')}`:''}</dd>`}).join('');
 $('#more').innerHTML=SP.RESOURCES.map(r=>`<dt><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></dt><dd>${esc(r.note)}</dd>`).join('');

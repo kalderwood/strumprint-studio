@@ -42,6 +42,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
 .orb{display:grid;place-items:center;min-height:420px;overflow:hidden}
 #orbc{position:absolute;inset:0;width:100%;height:100%}
 .orbtxt{position:relative;text-align:center}
+#note.idle{color:rgba(241,232,234,.22)!important;text-shadow:none;font-weight:400}
 #note{font:700 clamp(96px,15vw,160px)/1 'Terminal Grotesque',Futura,'Futura PT',Jost,'Century Gothic',sans-serif;transition:color .2s;text-shadow:0 0 40px currentColor}
 #oct{font-size:17px;color:var(--dim)}
 .tuner{width:min(300px,70vw);height:12px;border-radius:9px;margin:16px auto 6px;background:linear-gradient(90deg,#5A1F31,#DC5C7E 20%,#DC5C7E 38%,#F1E8EA 50%,#DC5C7E 62%,#DC5C7E 80%,#5A1F31);position:relative;opacity:.85}
@@ -232,7 +233,7 @@ details.calib{background:linear-gradient(135deg,rgba(42,18,25,.34),rgba(166,75,1
   <section class="card orb" aria-label="Current note">
     <canvas id="orbc"></canvas>
     <div class="orbtxt">
-      <div id="note">?</div>
+      <div id="note" class="idle">?</div>
       <div id="oct">Play a single note</div>
       <div class="tuner"><b id="needle"></b></div>
       <div id="cents">tuner · 0¢</div>
@@ -271,7 +272,7 @@ details.calib{background:linear-gradient(135deg,rgba(42,18,25,.34),rgba(166,75,1
   <label class="filebtn">Choose an audio file<input id="file" type="file" accept="audio/*"></label>
   <p class="hint" style="margin:10px 0 0" id="fileinfo">It plays out loud and transcribes as if you were playing live.</p>
 </div>
-<p class="foot">Strumprint Studio v0.16 · open source, public domain (Unlicense) · single notes for now, chords come next · works best with a clean direct-input signal</p>
+<p class="foot">Strumprint Studio v0.16 · open source under the Apache License 2.0 · single notes for now, chords come next · works best with a clean direct-input signal</p>
 </main>
 <div id="printArea" aria-hidden="true"></div>
 <div id="toast" role="status" hidden><span id="toastMsg"></span><button class="alt" id="toastGo">Check tuning</button><button class="alt" id="toastX" aria-label="Dismiss">×</button></div>
@@ -824,7 +825,7 @@ function frame(t){
     const res=tracker.step(r,gate,A4);
     if(res&&r.f){
       const n=res.note,ct=Math.max(-50,Math.min(50,Math.round((res.midi-n)*100)));
-      $('#note').textContent=NAMES[n%12];$('#note').style.color=glow(n%12);
+      $('#note').textContent=NAMES[n%12];$('#note').classList.remove('idle');$('#note').style.color=glow(n%12);
       $('#oct').textContent=`${noteName(n)} · ${r.f.toFixed(1)} Hz`;
       $('#needle').style.left=(50+ct)+'%';$('#cents').textContent=`tuner · ${ct>0?'+':''}${ct}¢`;
       if(cal.str)calFeed(res);
@@ -931,7 +932,7 @@ try{const v=JSON.parse(localStorage.getItem(PK('strumprint-hand'))||'null');if(v
 $('#gate').addEventListener('input',()=>{$('#gAuto').checked=false});$('#gate').addEventListener('change',save);['#gAuto','#boost'].forEach(q=>$(q).addEventListener('change',save));
 $('#clear').addEventListener('click',()=>{tuneAcc=null;cols=[];sel=-1;tracker.reset();hist.fill(0);recent=[];count=0;curPc=-1;hand=3;$('#trail').innerHTML='';
   $('#chips').innerHTML='<span class="hint">Play 6+ notes and I\'ll guess your key and the chords that fit</span>';$('#hubKey').textContent='Play 6+ notes';$('#hubSub').textContent='to find your key';
-  $('#note').textContent='?';$('#note').style.color='';$('#oct').textContent='Play a single note';renderTab(false);updateCircle()});
+  $('#note').textContent='?';$('#note').classList.add('idle');$('#note').style.color='';$('#oct').textContent='Play a single note';renderTab(false);updateCircle()});
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(tabText());b.textContent='Copied!'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy tab',1500)});
 $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)playFile(f);e.target.value=''});
 const dock=$('#dock');

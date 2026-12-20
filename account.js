@@ -2,7 +2,7 @@
    Sign in with an email link to keep a player's persona (preferences, taught notes, corrections, chords,
    patches, loop settings) on any computer, to share corrections with the public training library if they
    choose to, and to play together on the looper. Runs on Supabase (supabase-js, MIT licence) when config.js
-   is filled in; without it, everything stays in the browser as before. Public domain (Unlicense). */
+   is filled in; without it, everything stays in the browser as before. Apache License 2.0. */
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CFG=window.SP_CONFIG||{},TEST=window.SP_TEST_CLIENT||null;

@@ -2,7 +2,7 @@
    Every pedal here is a clean-room implementation written for this project from openly published
    designs, papers and circuit analyses. No outside code is copied in; each pedal lists the sources
    it learned from (see SOURCES below, the Pedalboard page and CREDITS.md).
-   This file is public domain (Unlicense). */
+   This file is released under the Apache License 2.0. */
 (function(root){
 'use strict';
 

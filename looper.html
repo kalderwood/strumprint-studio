@@ -143,7 +143,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   </div>
 </section>
 <p class="keys"><kbd>Space</kbd> start or stop the clock · <kbd>Backspace</kbd> start over · <kbd>1</kbd>–<kbd>4</kbd> record the 4-bar loops, <kbd>5</kbd> <kbd>6</kbd> the 8-bar loops, <kbd>7</kbd> the 16-bar loop · <kbd>Q</kbd>–<kbd>U</kbd> overdub them</p>
-<p class="foot">Strumprint Studio · free and open source · public domain (Unlicense)</p>
+<p class="foot">Strumprint Studio · free and open source · Apache License 2.0</p>
 </main>
 <script>
 {
@@ -155,7 +155,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // inner to outer: each loop is twice the one inside it
 const LOOPS=[{bars:4,tag:'A',c:'#F1E8EA'},{bars:4,tag:'B',c:'#E8789A'},{bars:4,tag:'C',c:'#9A7F88'},{bars:4,tag:'D',c:'#EFA3BB'},{bars:8,tag:'A',c:'#DC5C7E'},{bars:8,tag:'B',c:'#D98AA2'},{bars:16,tag:'',c:'#8E3A55'}].map((o,i)=>({...o,L:o.bars*2,N:0,key:String(i+1),dub:'qwertyu'[i]})).map(o=>({...o,has:false,win:null,state:'empty',rs:0,re:0,muted:false,vol:.9,peaks:new Float32Array(BINS),lastCycle:-1}));
 
-let ctx=null,master=null,clickBus=null,inMix=null,monG=null,proc=null,live=null,split=null,stream=null,sr=48000;
+let ctx=null,master=null,clickBus=null,inMix=null,post=null,fx=null,monG=null,proc=null,live=null,split=null,stream=null,sr=48000;
 let ciEnd=0,running=false,t0=0,nextTick=0,level=0,BEAT=60/90,BPB=4,BAR=BEAT*4;
 // tempo sets every loop's length; the 8 and 16 bar loops are exact multiples of the 4 bar loop in samples, so they never drift
 function setTempo(){
@@ -257,7 +257,7 @@ function ensureCtx(){
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});sr=ctx.sampleRate;
     master=ctx.createGain();master.connect(ctx.destination);
     clickBus=ctx.createGain();clickBus.gain.value=.35;clickBus.connect(ctx.destination);
-    inMix=ctx.createGain();inMix.gain.value=Math.pow(10,(+$('#boost').value||0)/20);monG=ctx.createGain();monG.gain.value=0;inMix.connect(monG);monG.connect(ctx.destination);
+    inMix=ctx.createGain();inMix.gain.value=Math.pow(10,(+$('#boost').value||0)/20);post=ctx.createGain();inMix.connect(post);monG=ctx.createGain();monG.gain.value=0;post.connect(monG);monG.connect(ctx.destination);   // input -> (pedals) -> post -> loops and monitor
     const auto=Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0))*1000)+10;
     if(auto>0&&auto<400)$('#lat').value=Math.max(10,Math.round(auto/5)*5);
     loadNode();
@@ -270,7 +270,7 @@ function loadNode(){
   nodeP=(async()=>{try{
     await ctx.audioWorklet.addModule('data:text/javascript;base64,'+btoa(WORKLET));
     node=new AudioWorkletNode(ctx,'strumprint-looper',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'});
-    inMix.connect(node);node.connect(master);
+    post.connect(node);node.connect(master);
     node.port.onmessage=e=>{const m=e.data;
       if(m.t==='stat'){m.st.forEach((st,i)=>{const lp=LOOPS[i];lp.state=st;lp.has=m.has[i];lp.peaks.set(m.pk[i])});level=Math.max(level,m.lvl)}
       else if(m.t==='buf'&&bufWait){bufWait(m.data);bufWait=null}};
@@ -517,7 +517,10 @@ let taps=[];$('#tap').addEventListener('click',()=>{const t=performance.now();ta
 setInterval(tempoLock,300);setTempo();
 $('#clock').addEventListener('click',()=>{ensureCtx();running?stopClock():startClock()});
 // a small API for the Play together panel (jam.js); the looper's own code stays in this block
-window.SPLooper={get ctx(){return ctx},get inMix(){return inMix},get master(){return master},get sr(){return sr},get running(){return running},get t0(){return t0},
+// put a pedalboard (from pedals.js) between the input and the loops, or take it out again (null)
+function setFx(b){if(!inMix)return;try{inMix.disconnect(fx?fx.input:post)}catch(e){}if(fx)try{fx.master.disconnect(post)}catch(e){}
+  fx=b;if(fx){inMix.connect(fx.input);fx.master.connect(post)}else inMix.connect(post)}
+window.SPLooper={get ctx(){return ctx},get inMix(){return post},get input(){return inMix},setFx,hearInput(on){ensureCtx();$('#mon').checked=on;monG.gain.setTargetAtTime(on?1:0,ctx.currentTime,.02)},get master(){return master},get sr(){return sr},get running(){return running},get t0(){return t0},
   get BAR(){return BAR},get BPB(){return BPB},get BEAT(){return BEAT},get stream(){return stream},LOOPS,send,getBuf,setTempo,ensureCtx,loadNode,connectInput,wavBlob,stopClock,
   // start the clock so bar 1 lands exactly on a given AudioContext time (used to line up with a jam room)
   // start the clock so bar 1 sits at AudioContext time `at` (which may be in the past: the song is already going)
@@ -550,5 +553,8 @@ setInterval(render,250);
 <script src="sketch.js"></script>
 <script src="config.js"></script>
 <script src="account.js"></script>
+<script src="pedals.js"></script>
+<script src="patches.js"></script>
+<script src="fxlink.js"></script>
 <script src="jam.js"></script>
 </body></html>

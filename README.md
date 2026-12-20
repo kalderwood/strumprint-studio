@@ -60,7 +60,7 @@ Chord shapes, chord recordings and patches are welcome. See [CONTRIBUTING.md](CO
 
 ## License
 
-- Code: public domain under the Unlicense (see `LICENSE`)
+- Code: Apache License 2.0 (see `LICENSE` and `NOTICE`)
 - Chord shapes, recordings and patches: CC0 (no rights reserved)
 - Pedal sources and their licenses: see `CREDITS.md`
 - Third-party fonts and credits: see `NOTICE`

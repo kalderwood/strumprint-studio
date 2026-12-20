@@ -2,11 +2,11 @@
    Three ways to build a song with other players, all needing a free account (see account.js):
    1. Loop-synced (default): everyone plays along with the same clock; each player's last few bars reach the
       others exactly one loop later, so the delay of the internet lands on the beat. The idea comes from
-      NINJAM's interval jamming (Cockos, 2005); this is a fresh, public-domain implementation that shares no code.
+      NINJAM's interval jamming (Cockos, 2005); this is a fresh implementation that shares no code.
    2. Save and send: save your loops to a song, send the link, the next player adds loops and sends it back.
    3. Live: low-latency audio straight between players (WebRTC). Only feels right for players close together.
    Messages travel over Supabase Realtime; live audio goes peer to peer, using Google's public STUN server
-   to find a route. Public domain (Unlicense). */
+   to find a route. Apache License 2.0. */
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const L=window.SPLooper,A=window.SPAccount;if(!L||!A)return;
