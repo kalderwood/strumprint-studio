@@ -425,7 +425,7 @@ function candidates(m){
 }
 function prefBonus(m,p){const pr=LEARN.pos&&LEARN.pos[m];if(!pr)return 0;const n=pr[p.s+','+p.f]||0,tot=Object.values(pr).reduce((a,b)=>a+b,0);return n?-2*Math.min(1,n/2)*(n/tot):0}
 function fit(p,h){if(p.f===0)return h<=4?-.12:.5;if(p.f>=h&&p.f<=h+3)return 0;if(p.f===h+4||p.f===h-1)return .9;return Infinity}
-function noteCost(m,c,h,fixed){let best=Infinity,bi=-1;c.forEach((p,i)=>{const v=fit(p,h)+(fixed?0:prefBonus(m,p))+(p.f>12?(p.f-12)*.15:0)+.01*p.s;if(v<best){best=v;bi=i}});return[best,bi]}
+function noteCost(m,c,h,fixed){let best=Infinity,bi=-1;const cam=!fixed&&window.SPCam&&SPCam.cost;c.forEach((p,i)=>{const v=fit(p,h)+(fixed?0:prefBonus(m,p))+(p.f>12?(p.f-12)*.15:0)+.01*p.s+(cam?SPCam.cost(p):0);if(v<best){best=v;bi=i}});return[best,bi]}
 function placePhrase(){
   let e=cols.length-1;if(e<0)return;let st=e;
   while(st>0&&e-st<15&&cols[st].t&&cols[st-1].t&&cols[st].t-cols[st-1].t<1600)st--;
@@ -433,6 +433,7 @@ function placePhrase(){
   const seg=cols.slice(st),zh=zoneH(),H=zh?[zh]:Array.from({length:15},(_,i)=>i+1);
   const C=seg.map(c=>c.man?[{s:c.s,f:c.f}]:candidates(c.m));
   let h0=anchor;for(let k=st-1;k>=0;k--){if(cols[k].h){h0=cols[k].h;break}}
+  if(window.SPCam&&SPCam.handFret){const cf=SPCam.handFret();if(cf!=null)h0=cf}   // the camera sees where the hand is
   let D=H.map(h=>noteCost(seg[0].m,C[0],h,seg[0].man)[0]+Math.abs(h-h0)*.35+h*.03),B=[];
   for(let k=1;k<seg.length;k++){const nd=[],nb=[];
     H.forEach(h=>{let best=Infinity,bi=0;H.forEach((h2,j)=>{const v=D[j]+(h===h2?0:.8+Math.abs(h-h2)*.6);if(v<best){best=v;bi=j}});
@@ -623,6 +624,7 @@ updateLearnInfo();
 function snap(n,mf){let best=n,bd=Math.abs(mf-n)+.12;for(const k of [n-1,n,n+1]){const c=LEARN.centers[k];if(c!==undefined){const d=Math.abs(mf-c);if(d<.6&&d<bd){bd=d;best=k}}}return best}
 function onDetected(n,mf){
   if(mf!==undefined)n=snap(n,mf);
+  if(window.SPCam&&SPCam.octave)n=SPCam.octave(n);   // fingers on the neck can settle an octave mix-up
   LEARN.seen[n]=(LEARN.seen[n]||0)+1;if(Object.values(LEARN.seen).reduce((a,b)=>a+b,0)%20===0)saveLearn();
   const fix=learned(n),m=fix===null?n:fix;
   if(prac.target)practiceCheck(m);
@@ -936,7 +938,11 @@ const dock=$('#dock');
 dock.addEventListener('dragover',e=>{e.preventDefault();dock.classList.add('over')});
 dock.addEventListener('dragleave',()=>dock.classList.remove('over'));
 dock.addEventListener('drop',e=>{e.preventDefault();dock.classList.remove('over');ensureCtx();const f=e.dataTransfer.files[0];if(f)playFile(f)});
+window.SPStudio={candidates,tuning:()=>TUN[$('#tun').value],capo:()=>+$('#capo').value||0,profileId:()=>PROF.current,profile:()=>ME,noteName,strName,renderFb};
 }
 </script>
 <script src="sketch.js"></script>
+<script src="config.js"></script>
+<script src="account.js"></script>
+<script src="camera.js"></script>
 </body></html>

@@ -516,6 +516,14 @@ let taps=[];$('#tap').addEventListener('click',()=>{const t=performance.now();ta
   if(taps.length>=3){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);$('#bpm').value=Math.round(60000/iv);if(!anyContent()){const was=running;if(was)stopClock();setTempo();if(was)startClock()}}});
 setInterval(tempoLock,300);setTempo();
 $('#clock').addEventListener('click',()=>{ensureCtx();running?stopClock():startClock()});
+// a small API for the Play together panel (jam.js); the looper's own code stays in this block
+window.SPLooper={get ctx(){return ctx},get inMix(){return inMix},get master(){return master},get sr(){return sr},get running(){return running},get t0(){return t0},
+  get BAR(){return BAR},get BPB(){return BPB},get BEAT(){return BEAT},get stream(){return stream},LOOPS,send,getBuf,setTempo,ensureCtx,loadNode,connectInput,wavBlob,stopClock,
+  // start the clock so bar 1 lands exactly on a given AudioContext time (used to line up with a jam room)
+  // start the clock so bar 1 sits at AudioContext time `at` (which may be in the past: the song is already going)
+  async alignStart(at){ensureCtx();await loadNode();if(running){running=false;send({t:'clock',run:false})}setTempo();t0=at;running=true;
+    nextTick=t0+Math.max(0,Math.ceil((ctx.currentTime+.05-t0)/BEAT))*BEAT;ciEnd=0;send({t:'clock',run:true,t0F:Math.round(t0*sr)});$('#clock').textContent='\u25a0 Stop clock'},
+  loadInto(i,blob){return loadFile(LOOPS[i],blob)},render:()=>render()};
 $('#connect').addEventListener('click',connectInput);
 $('#chan').addEventListener('change',route);
 $('#over').addEventListener('click',startOver);
@@ -540,4 +548,7 @@ setInterval(render,250);
 }
 </script>
 <script src="sketch.js"></script>
+<script src="config.js"></script>
+<script src="account.js"></script>
+<script src="jam.js"></script>
 </body></html>

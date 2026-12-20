@@ -1,7 +1,11 @@
 Strumprint Studio
 Released into the public domain under the Unlicense (see LICENSE).
 
-The app bundles no third-party code. It uses Terminal Grotesque by Raphaël Bastide and Jérémy Landes (Velvetyne), SIL Open Font License 1.1, from the fonts/ folder.
+The app bundles no third-party code. Optional features load these libraries at runtime; they are not included in this repository:
+- supabase-js (accounts, syncing, playing together), MIT License, Copyright (c) Supabase, from jsDelivr: https://github.com/supabase/supabase-js
+- MediaPipe Tasks Vision and the Hand Landmarker model (camera finger tracking), Apache License 2.0, Copyright Google LLC, from jsDelivr and storage.googleapis.com: https://github.com/google-ai-edge/mediapipe
+Live jams use Google's public STUN server (stun.l.google.com) to connect players. Loop-synced jamming follows the interval idea of NINJAM (Cockos, 2005); no NINJAM code (GPL) is used.
+ It uses Terminal Grotesque by Raphaël Bastide and Jérémy Landes (Velvetyne), SIL Open Font License 1.1, from the fonts/ folder.
 Display fonts, loaded at runtime from jsDelivr (Fontsource):
 - Underdog by Sergey Steblina and Jovanny Lemonad, SIL Open Font License 1.1
 - Rubik Mono One, SIL Open Font License 1.1

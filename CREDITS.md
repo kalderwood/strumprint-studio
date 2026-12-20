@@ -85,6 +85,22 @@ Pedal names are our own. Circuit families (TS808, Big Muff, Fuzz Face and others
 - [TONE3000](https://www.tone3000.com): Community amp and pedal captures for Neural Amp Modeler; each capture has its own terms.
 - [Guitarix](https://guitarix.org): A great open amp and effects rack, but GPL licensed, so none of its code or presets are used here (they would change this project’s license).
 
+## Accounts, camera and playing together (loaded at runtime, not bundled)
+
+| What | Used for | Licence | Source |
+|---|---|---|---|
+| supabase-js | Sign-in, saving personas, the shared library, songs, jam messages | MIT | https://github.com/supabase/supabase-js |
+| Supabase (hosted service) | Database, sign-in, file storage, realtime messages | Service; the platform is open source (Apache 2.0) | https://supabase.com |
+| MediaPipe Tasks Vision | Camera hand tracking, run in the browser | Apache 2.0 | https://github.com/google-ai-edge/mediapipe |
+| Hand Landmarker model (float16) | The trained hand model | Apache 2.0 | https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker |
+| Google public STUN server | Helps live players find a route to each other | Free public service | stun:stun.l.google.com:19302 |
+| NINJAM (idea only) | Loop-synced jams follow its "hear each other one interval later" idea. No code used (NINJAM is GPL) | n/a | https://www.cockos.com/ninjam/ |
+| Opus | Audio codec for loop-synced jams, through the browser's built-in WebCodecs encoder | BSD, royalty-free (RFC 6716) | https://opus-codec.org |
+
+The neck mapping (a homography from four tapped points, and fret positions from the 12-tone equal-temperament rule that fret n sits at 1 − 2^(−n/12) of the string length) is standard mathematics, written fresh for this project.
+
+Shared training data from players who opt in is released under CC0 1.0.
+
 ## Rules for contributors
 
 - Only add code you wrote yourself, or code under a license that allows public-domain redistribution without conditions you cannot meet (public domain, CC0, MIT, BSD, Unlicense). Credit it here.

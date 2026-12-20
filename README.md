@@ -38,7 +38,7 @@ No interface handy? Click **Try a demo**, or drop in a WAV recorded in Audacity.
 
 ## Status
 
-v0.21: new look (pink noise: grain, torn cards, heatmap contours). v0.20: pedalboard and patch library. v0.15: players and instruments, smart fingering, glitch-free looper, precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
+v0.27: optional accounts (persona sync and the shared training library), camera finger tracking that stays on your computer, and playing together on the looper (loop-synced by default, save and send, or live). To switch accounts on, see [docs/supabase-setup.md](docs/supabase-setup.md). v0.21: new look (pink noise: grain, torn cards, heatmap contours). v0.20: pedalboard and patch library. v0.15: players and instruments, smart fingering, glitch-free looper, precise note engine, train & edit, looper, single notes, live tab, key guessing on the circle of fifths. Chords, sheet music and exports are next. See [docs/build-steps.md](docs/build-steps.md).
 
 ## Note detection
 

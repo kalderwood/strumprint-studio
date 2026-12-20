@@ -125,6 +125,31 @@ h2:nth-of-type(6n+2){color:#E0668A}h2:nth-of-type(6n+3){color:#9A7F88}h2:nth-of-
 <dt>Where the pedals come from</dt><dd>Every pedal is written for Strumprint Studio from openly published designs, papers and circuit analyses, and the bottom of the page credits each source and its license.</dd>
 </dl></div>
 
+<h2>Camera finger tracking</h2>
+<div class="card"><dl>
+<dt>Your camera stays on this computer</dt><dd>The video is never recorded, saved, uploaded or shared, even when you're signed in. The studio only uses where your fingertips are at that moment.</dd>
+<dt>Turn it on</dt><dd>In the studio, find <b>Camera finger tracking</b> and click <b>Turn on camera</b>. Point the camera so it sees the whole neck. The first time, it downloads the hand tracker (about 10 MB).</dd>
+<dt>Mark the neck</dt><dd>Click <b>Mark the neck</b>, then tap four points on the picture: the nut on the lowest string, the nut on the highest string, the 12th fret on the highest string and the 12th fret on the lowest string. Do it again if you move the camera.</dd>
+<dt>Blur everything but the guitar</dt><dd>On by default. Everything outside the neck and body is blurred (and before you mark the neck, the whole picture is). Untick it to see the full picture.</dd>
+<dt>What it does</dt><dd>Your fingers show as white outlines on the fretboard. The tab uses the string and fret under your fingers, octave mix-ups get fixed, and the <b>Chord</b> readout names the shape you hold. <b>Save chord</b> adds it to your chords.</dd>
+<dt>Without the camera</dt><dd>Everything still works, but it's a lot less accurate: the same note can be played in up to five places, so the studio has to guess the string and fret from sound alone.</dd>
+</dl></div>
+
+<h2>Account (optional)</h2>
+<div class="card"><dl>
+<dt>Sign in</dt><dd>Click <b>Sign in</b> at the top right and enter your email. You'll get a link that signs you in, with no password. Without an account everything still works and stays in your browser.</dd>
+<dt>Your persona follows you</dt><dd>Your preferences, taught notes, corrections, chords, patches and loop settings save to your account by themselves and come back on any computer.</dd>
+<dt>The shared library</dt><dd>The first time you sign in, you're asked whether to add your playing to the library. Your corrections, positions and chord shapes are what Strumprint learns from, shared as public domain for everyone to build on. You can never share audio, video, your email or your name. You can change your answer, delete what you've shared or delete your account in the same panel.</dd>
+<dt>"The accounts server is asleep"</dt><dd>Free Supabase projects nap after about a week without use. Nothing is lost, and you can keep playing: your work saves in your browser. Accounts come back when the site's owner clicks <b>Restore project</b> in the Supabase dashboard.</dd>
+</dl></div>
+
+<h2>Play together</h2>
+<div class="card"><dl>
+<dt>Loop-synced (default)</dt><dd>On the looper, sign in, choose a loop length and click <b>Start a room</b>, then send the invite link. Everyone plays to the starter's tempo. What you play reaches the others one loop later, so the internet's delay always lands on the beat. It works anywhere in the world.</dd>
+<dt>Save and send</dt><dd>Record your loops, name the song and click <b>Save my loops and get a link</b>. The next player opens the link, hears your loops, records in the empty slots and clicks <b>Send my loops back</b>.</dd>
+<dt>Live</dt><dd>Hear each other straight away. It only feels tight for players close by, on wired internet, with headphones on so you don't feed back through the microphone.</dd>
+</dl></div>
+
 <h2>Settings</h2>
 <div class="card"><dl>
 <dt>Tuning</dt><dd>Standard, Drop D, half step down, Open G or DADGAD. The tab's string names follow it.</dd>
@@ -144,4 +169,6 @@ h2:nth-of-type(6n+2){color:#E0668A}h2:nth-of-type(6n+3){color:#9A7F88}h2:nth-of-
 
 <a class="go" href="index.html">Open the studio</a>
 <p class="foot">Strumprint Studio · free and open source · public domain (Unlicense)</p></main><script src="sketch.js"></script>
+<script src="config.js"></script>
+<script src="account.js"></script>
 </body></html>

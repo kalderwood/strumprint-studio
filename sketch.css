@@ -389,3 +389,45 @@ body.doc .lead{max-width:34em!important}
   .floor path{fill:none;stroke:#0a0909;stroke-width:3.2;stroke-linecap:round}
   .floor path:nth-child(even){stroke:#2a2627}
 }
+
+/* ---------- accounts (account.js) ---------- */
+nav a.acct-link{margin-left:auto;border:1px solid var(--pink)!important;color:var(--pink2)!important}
+nav a.acct-link.in{background:var(--pink)!important;color:var(--blk)!important}
+dialog.acct{max-width:min(560px,92vw);width:100%;background:var(--blk)!important;color:var(--bone);border:2px solid var(--pink);border-radius:0;padding:26px 26px 18px;font:16px/1.5 var(--body)}
+dialog.acct::backdrop{background:rgba(15,14,15,.78)}
+dialog.acct h2{font:400 clamp(24px,5vw,34px)/1 var(--disp);color:var(--pink);margin:0 34px 12px 0;text-transform:uppercase}
+dialog.acct .acct-x{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0}
+.acct-big{font-size:18px;line-height:1.45}
+.acct-box{border:1px solid rgba(241,232,234,.3);padding:12px 14px;margin:12px 0;font-size:14.5px;line-height:1.5}
+.acct-box.warn{border-color:var(--pink);background:rgba(220,92,126,.08)}
+.acct-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+#acctDlg button.hot{background:var(--pink)!important;color:var(--blk)!important;border-color:var(--pink)!important;padding:13px 18px;font-size:13.5px!important}
+.acct-quiet{opacity:.75}
+.acct-form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.acct-form label{flex:1 1 240px;display:flex;flex-direction:column;gap:4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.acct-form input{font:16px var(--body);padding:10px;background:var(--blk2);color:var(--bone);border:1px solid rgba(241,232,234,.5)}
+.acct-toggle{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.acct-toggle input{margin-top:5px;accent-color:var(--pink)}
+.acct-note{color:var(--pink2);font-size:14px}.acct-fine{color:var(--dim);font-size:12.5px;margin-top:14px}
+dialog.acct a{color:var(--pink2)}
+
+/* ---------- camera (camera.js) ---------- */
+.camcard{margin-top:18px}.camtag{font:12px var(--body);letter-spacing:.08em;border:1px solid var(--pink);color:var(--pink2);padding:2px 6px;vertical-align:middle}
+.cam-privacy{border:2px solid var(--pink);background:rgba(220,92,126,.1);padding:12px 14px;margin:10px 0;font-size:15.5px;line-height:1.45}
+.cam-privacy b{color:var(--pink2)}
+.cam-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.cam-stage{position:relative;margin:10px 0;background:#000;line-height:0}
+.cam-stage canvas{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:crosshair}
+.cam-fine,.jam-fine{color:var(--dim);font-size:12.5px}.cam-fine a,.jam-fine a{color:var(--pink2)}
+.fb button.fr.cam{outline:3px solid var(--bone);outline-offset:-3px;color:var(--bone)}
+
+/* ---------- play together (jam.js) ---------- */
+.jamcard{margin-top:18px}
+.jam-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.jam-mode{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(241,232,234,.3);padding:12px;cursor:pointer;font-size:14px;line-height:1.45}
+.jam-mode:has(input:checked){border-color:var(--pink);background:rgba(220,92,126,.08)}
+.jam-mode input{accent-color:var(--pink);margin-top:4px}.jam-mode i{color:var(--pink2);font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.jam-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.jam-row input:not([type]),.jam-row input[id]{font:16px var(--body);padding:8px;background:var(--blk2);color:var(--bone);border:1px solid rgba(241,232,234,.5);width:12ch}
+#jamTitle{width:22ch}.jam-code b{color:var(--pink2);letter-spacing:.12em}.jam-or{color:var(--dim)}
+.jam-p{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(241,232,234,.12)}.jam-p i{color:var(--pink2);font-style:normal}
+.jam-st{color:var(--dim);font-size:13px}
