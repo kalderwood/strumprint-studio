@@ -50,6 +50,9 @@ $('#fxHear').addEventListener('change',e=>L.hearInput(e.target.checked));
 // boards can change on the Pedalboard page in another tab
 addEventListener('storage',e=>{if(e.key&&e.key.startsWith(PFX+'pedals-')){const v=$('#fxPick').value;options();if($('#fxPick').value===v&&v!=='off'&&!v.startsWith('patch:'))apply(false)}});
 addEventListener('focus',()=>{const v=$('#fxPick').value;options();$('#fxPick').value=v});
+// for the looper's lanes: each loop can record through its own board
+window.SPFx={optionsHTML:()=>[...$('#fxPick').options].filter(o=>!o.disabled&&o.value!=='off').map(o=>`<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join('')+'<option value="off">No pedals (dry)</option>',
+  async choose(v){options();if(![...$('#fxPick').options].some(o=>o.value===v&&!o.disabled))return;$('#fxPick').value=v;await apply(false)}};
 options();drawChain(null);
 // a saved choice starts with the first click or key (browsers need one before audio can run)
 if($('#fxPick').value!=='off'){$('#fxMsg').textContent='Your pedals switch on with your first click on the page.';

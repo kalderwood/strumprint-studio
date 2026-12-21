@@ -92,8 +92,8 @@ const PitchEngine=(()=>{
         st.lastDb.push(db);st.lastDb.shift();st.lastHf.push(hf);st.lastHf.shift();
         const click=hf>(o.clickRatio||3)*hfFloor&&hf>1e-14;
         st.since++;st.evAgo++;
-        if((db-floor>(o.attackDb||3.5)||click)&&r.rms>gate&&st.since>8){st.dup=st.evAgo<=7;st.onset=6;st.since=0;st.hist=[];st.cand=-1;st.stable=0;st.skip=o.skip||3;st.peakDb=db} // a sudden jump in loudness = a new pluck (once per pluck)
-        if(r.rms<gate||!r.f||r.conf<(o.minConf||.62)){if(++st.quiet>5){st.cur=-1;st.cand=-1;st.hist=[]}if(st.onset)st.onset--;return null}
+        if((db-floor>(o.attackDb||3.5)||click)&&r.rms>gate&&st.since>8){st.dup=st.evAgo<=7;st.other=false;st.onset=6;st.since=0;st.hist=[];st.cand=-1;st.stable=0;st.skip=o.skip||3;st.peakDb=db} // a sudden jump in loudness = a new pluck (once per pluck)
+        if(r.rms<gate||!r.f||r.conf<(o.minConf||.62)){if(st.onset&&st.cur>=0&&st.skip<=0&&r.rms>gate)st.other=true;if(r.rms<gate?++st.quiet>5:++st.quiet>30){st.cur=-1;st.cand=-1;st.hist=[]}if(st.onset)st.onset--;return null}
         st.quiet=0;
         if(st.skip>0){st.skip--;if(st.onset)st.onset--;return st.cur>=0?{note:st.cur,midi:st.cur,event:false,held:true}:null} // the window still holds the old note
         const m=69+12*Math.log2(r.f/a4);
@@ -101,16 +101,17 @@ const PitchEngine=(()=>{
         const med=[...st.hist].sort((a,b)=>a-b)[st.hist.length>>1],n=Math.round(med);
         // stay on the current note unless the pitch clearly leaves it (hysteresis)
         if(st.cur>=0&&Math.abs(med-st.cur)<.62&&!st.onset){if(st.onset)st.onset--;return{note:st.cur,midi:med,event:false}}
+        if(st.onset&&st.cur>=0&&n!==st.cur&&st.skip<=0)st.other=true;   // after an attack, a different note showed up first: not a re-pick of the same note
         if(n===st.cand)st.stable++;else{st.cand=n;st.stable=1}
         let ev=false;
         st.peakDb=Math.max(st.peakDb,db);
         // a plucked note (attack just heard) is confirmed fast; a note change with no attack (lifting a finger,
         // string noise) must ring clearly for ~100 ms and stay near the level of the last real pluck
         const legato=!st.onset&&st.cur>=0;
-        const need=legato?(o.legatoFrames||6):(r.agree?2:3);
+        const need=legato?(o.legatoFrames||6):(r.agree?(o.needAgree||2):(o.need||3));
         if(legato&&(db<st.peakDb-(o.legatoDb||14)||r.conf<.8)){st.stable=0;return{note:st.cur,midi:med,event:false}}
         // an attack right after a note fired is the same pluck: it may change the note, but never repeat it
-        if(st.stable>=need&&(n!==st.cur||(st.onset&&!st.dup))){st.cur=n;st.onset=0;ev=true;st.evAgo=0}
+        if(st.stable>=need&&(n!==st.cur||(st.onset&&!st.dup&&!st.other))){st.cur=n;st.onset=0;ev=true;st.evAgo=0}
         if(st.onset)st.onset--;
         return{note:n,midi:med,event:ev};
       }

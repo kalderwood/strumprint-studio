@@ -398,7 +398,7 @@ async function startLive(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){banner('This browser can’t reach your audio interface here. Open the downloaded Strumprint Studio file in Chrome, or drop a WAV below.');return}
   const dev=$('#dev').value;
   try{
-    stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:dev?{exact:dev}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}}});
+    stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:dev?{exact:dev}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},latency:0}});
   }catch(e){
     const n=e&&e.name;
     banner(n==='NotFoundError'||n==='OverconstrainedError'?'No audio input found. Check your interface is plugged in, then pick it from the Input list.':
@@ -638,7 +638,11 @@ $('#whoImp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f
   catch(err){$('#whoMsg').textContent='That file isn’t a Strumprint player file.'}});
 
 // ---------- note engine, learning, calibration, practice ----------
-const tracker=PitchEngine.Tracker();
+// fast settings: a shorter listening window (43 ms) for guitar and ukulele, the longer one for bass's low notes;
+// a plucked note is confirmed as soon as both detectors agree
+const TOPT={skip:2,needAgree:1};
+const tracker=PitchEngine.Tracker(TOPT);
+const winFor=()=>fminNow()<50?4096:2048;
 const ordn=k=>k+(k===1?'st':k===2?'nd':k===3?'rd':'th');
 const strName=s=>{const open=TUN[$('#tun').value],capo=+$('#capo').value||0;return`${ordn(open.length-s)} string (${NAMES[(open[s]+capo)%12]})`};
 try{const v=+localStorage.getItem(PK('strumprint-a4'));if(v>=415&&v<=466)A4=v}catch(e){}
@@ -665,20 +669,62 @@ function onDetected(n,mf){
   if(prac.target)practiceCheck(m);
   emit(m,{lrn:fix!==null,det:n});
 }
-// a plucked-string sound (Karplus-Strong) so entered notes can be heard; detection pauses while it plays
+// a guitar-like plucked string, so entered notes and tab playback can be heard; detection pauses while it plays
+// Extended Karplus-Strong plucked string (Jaffe & Smith 1983; Karplus & Strong 1983):
+// fractional-delay allpass for exact tuning, pick-position comb, decay time per pitch, two polarizations.
+function pluckSamples(f,sr,opt={}){
+  const dur=opt.dur||Math.max(1.6,Math.min(4.5,4.8-(Math.log2(f/82.4))*1.1)),n=Math.floor(sr*dur),out=new Float32Array(n);
+  const pol=[[1,.62,1],[1.00045,.38,.78]];   // [detune, level, decay scale]: two string polarizations beat gently
+  let seed=Math.floor(f*1000)%2147483646+1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647*2-1;
+  for(const [det,lvl,dsc] of pol){
+    const P=sr/(f*det),S=f<180?.42:f<400?.5:.56;              // loss filter: one-zero low-pass, darker for higher notes
+    const D=P-S,N=Math.max(2,Math.floor(D-.1)),fr=D-N,c=(1-fr)/(1+fr);
+    const T60=dur*.55*dsc,g=Math.pow(10,-3/(T60*f));
+    // excitation: soft-picked noise, then the pick position (13% from the bridge) notches out some harmonics
+    const e=new Float32Array(N);let lp=0;const bright=opt.bright??(f<200?.55:.7);
+    for(let i=0;i<N;i++){lp=lp*(1-bright)+rnd()*bright;e[i]=lp}
+    const pk=Math.max(1,Math.round(N*(opt.pick??.13)));const ex=new Float32Array(N);
+    for(let i=0;i<N;i++)ex[i]=e[i]-.85*e[(i-pk+N)%N];
+    let mean=0;for(const v of ex)mean+=v;mean/=N;let mx=0;for(let i=0;i<N;i++){ex[i]-=mean;mx=Math.max(mx,Math.abs(ex[i]))}
+    const dl=ex.map(v=>v/(mx||1));
+    let idx=0,xp=0,ax=0,ay=0;
+    for(let i=0;i<n;i++){
+      const x=dl[idx],l=(1-S)*x+S*xp;xp=x;const a=c*l+ax-c*ay;ax=l;ay=a;dl[idx]=g*a;idx=(idx+1)%N;out[i]+=x*lvl}
+  }
+  // pick attack: a few ms of filtered noise
+  let hp=0;for(let i=0;i<Math.floor(sr*.004);i++){const w=rnd();const h=w-hp;hp=w;out[i]+=h*.06*(1-i/(sr*.004))}
+  // fade the tail and normalise
+  const fade=Math.floor(sr*.08);for(let i=0;i<fade;i++)out[n-1-i]*=i/fade;
+  let mx=0;for(const v of out)mx=Math.max(mx,Math.abs(v));for(let i=0;i<n;i++)out[i]*=.42/(mx||1);
+  return out}
+// a guitar body: the string sound rings through a few wooden resonances (air cavity, top plate and back),
+// modelled as decaying sine modes and applied with a convolver. Mode values are typical of an acoustic
+// guitar body in the acoustics literature (e.g. Fletcher & Rossing, The Physics of Musical Instruments).
+let bodyIn=null;
+function guitarOut(){
+  if(bodyIn)return bodyIn;
+  const sr=ctx.sampleRate,n=Math.floor(sr*.3),ir=ctx.createBuffer(2,n,sr);
+  const modes=[[100,1,.1],[118,.45,.07],[205,.9,.06],[245,.45,.05],[385,.55,.04],[505,.35,.035],[690,.25,.03],[1020,.16,.02],[1650,.1,.012],[2600,.06,.008],[3600,.04,.005]];
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let seed=ch+5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647*2-1;
+    for(const [f0,a,tau] of modes){const f=f0*(ch?1.012:1),ph=rnd()*Math.PI;for(let i=0;i<n;i++){const t=i/sr;d[i]+=a*Math.exp(-t/tau)*Math.sin(2*Math.PI*f*t+ph)}}
+    for(let i=0;i<Math.floor(sr*.012);i++)d[i]+=rnd()*.5*Math.exp(-i/(sr*.003));
+    let e=0;for(let i=0;i<n;i++)e+=d[i]*d[i];const k=1/Math.sqrt(e/40);for(let i=0;i<n;i++)d[i]*=k}
+  const conv=ctx.createConvolver();conv.normalize=false;conv.buffer=ir;
+  const dry=ctx.createGain(),wet=ctx.createGain(),out=ctx.createGain();dry.gain.value=.55;wet.gain.value=.5;out.gain.value=.9;
+  const tone=ctx.createBiquadFilter();tone.type='lowpass';tone.frequency.value=7000;tone.Q.value=.5;
+  bodyIn=ctx.createGain();bodyIn.connect(dry);bodyIn.connect(conv);conv.connect(wet);dry.connect(tone);wet.connect(tone);tone.connect(out);out.connect(ctx.destination);
+  return bodyIn}
 const tone=new Map();
-function playNote(m,when){
+// s = the string it's played on: a new note on the same string stops the one before it, like a real string
+const ringing=new Map();
+function playNote(m,when,s){
   ensureCtx();quietUntil=performance.now()+700+(when?Math.max(0,(when-ctx.currentTime)*1000):0);
   let b=tone.get(m);
-  if(!b){const sr=ctx.sampleRate,f=A4*2**((m-69)/12),L=Math.max(2,Math.round(sr/f-1)),n=Math.floor(sr*1.6),q=new Float32Array(L),out=new Float32Array(n);
-    // a soft, thumb-plucked excitation (smoothed noise) and extra damping of the highs give a warm, round tone
-    let r=0;for(let i=0;i<L;i++){r=r*.82+(Math.random()*2-1)*.18;q[i]=r}let mx=0;for(let i=0;i<L;i++)mx=Math.max(mx,Math.abs(q[i]));for(let i=0;i<L;i++)q[i]/=mx||1;
-    let prev=0,p2=0;const loss=Math.pow(.5,1/(f*1.1));
-    for(let i=0;i<n;i++){const k=i%L,v=q[k];q[k]=loss*(.25*v+.5*prev+.25*p2);p2=prev;prev=v;out[i]=v*.35*Math.min(1,i/(sr*.004))}
-    b=ctx.createBuffer(1,n,sr);b.copyToChannel(out,0);tone.set(m,b)}
-  const src=ctx.createBufferSource(),lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=Math.min(2200,A4*2**((m-69)/12)*5);lpf.Q.value=.5;
-  src.buffer=b;src.connect(lpf);lpf.connect(ctx.destination);src.start(when||0);
-}
+  if(!b){const sr=ctx.sampleRate,x=pluckSamples(A4*2**((m-69)/12),sr);b=ctx.createBuffer(1,x.length,sr);b.copyToChannel(x,0);tone.set(m,b)}
+  const at=Math.max(ctx.currentTime,when||0),src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;src.connect(g);g.connect(guitarOut());src.start(at);
+  if(s!=null){const prev=ringing.get(s);if(prev)prev.gain.setTargetAtTime(0,at,.012);ringing.set(s,g)}
+  return g}
+function hushAll(){if(!ctx)return;ringing.forEach(g=>{try{g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,.03)}catch(e){}});ringing.clear()}
 // fretboard
 function showOnFb(c){if(!c)return;document.querySelectorAll('#fb .live').forEach(e=>e.classList.remove('live'));
   const b=$(`#fb button[data-s="${c.s}"][data-f="${c.f}"]`);if(b){b.classList.add('live');setTimeout(()=>b.classList.remove('live'),700)}
@@ -714,14 +760,14 @@ $('#undo').addEventListener('click',()=>{if(sel>=0){sel=-1;$('#del').disabled=tr
 // gaps between notes as you played them (kept between 0.15 and 1.2 s so long pauses don't stall playback)
 function timesOf(){const out=[0];for(let i=1;i<cols.length;i++){const g=cols[i].t&&cols[i-1].t?(cols[i].t-cols[i-1].t)/1000:.35;out.push(out[i-1]+Math.max(.15,Math.min(1.2,g)))}return out}
 let playTimers=[];
-function stopPlay(){playTimers.forEach(clearTimeout);playTimers=[];document.querySelectorAll('#tab .tcol.now').forEach(e=>e.classList.remove('now'));$('#play').textContent='▶ Play'}
+function stopPlay(){playTimers.forEach(clearTimeout);if(playTimers.length)hushAll();playTimers=[];document.querySelectorAll('#tab .tcol.now').forEach(e=>e.classList.remove('now'));$('#play').textContent='▶ Play'}
 $('#play').addEventListener('click',()=>{
   if(playTimers.length){stopPlay();return}
   if(!cols.length)return;ensureCtx();const T=timesOf(),t0=ctx.currentTime+.15,w=$('#tabwrap');$('#play').textContent='■ Stop';
-  cols.forEach((c,i)=>{playNote(c.m,t0+T[i]);playTimers.push(setTimeout(()=>{
+  cols.forEach((c,i)=>{playNote(c.m,t0+T[i],c.s);playTimers.push(setTimeout(()=>{
     document.querySelectorAll('#tab .tcol.now').forEach(e=>e.classList.remove('now'));const el=$(`#tab .tcol[data-j="${i}"]`);
     if(el){el.classList.add('now');const x=el.offsetLeft;if(x<w.scrollLeft+50||x>w.scrollLeft+w.clientWidth*.75)w.scrollLeft=Math.max(0,x-w.clientWidth*.25)}},(T[i]+.15)*1000))});
-  playTimers.push(setTimeout(stopPlay,(T[T.length-1]+1.2)*1000));
+  playTimers.push(setTimeout(()=>{playTimers=[];stopPlay()},(T[T.length-1]+1.2)*1000));   // the last note rings out naturally
 });
 const tabMsg=t=>{const m=$('#tabMsg');m.hidden=!t;m.textContent=t||''};
 function saveFile(name,data,type){
@@ -864,7 +910,7 @@ function calDone(){
   if(got.length){try{localStorage.setItem(PK('strumprint-calibrated'),'1')}catch(e){}$('#calState').textContent='· done ✓ (open to redo)'}
 }
 try{if(localStorage.getItem(PK('strumprint-calibrated'))){$('#calib').open=false;$('#calState').textContent='· done ✓ (open to redo)'}}catch(e){}
-function setA4(v){A4=Math.max(415,Math.min(466,+v||440));$('#a4').value=A4;tracker.reset();try{localStorage.setItem(PK('strumprint-a4'),A4)}catch(e){}}
+function setA4(v){A4=Math.max(415,Math.min(466,+v||440));tone.clear();$('#a4').value=A4;tracker.reset();try{localStorage.setItem(PK('strumprint-a4'),A4)}catch(e){}}
 $('#a4').addEventListener('change',e=>setA4(e.target.value));
 // practice
 const prac={target:null,score:0,streak:0};
@@ -881,7 +927,8 @@ function frame(t){
   requestAnimationFrame(frame);fno++;
   if(an&&active){
     an.getFloatTimeDomainData(buf);
-    const r=PitchEngine.detect(buf,ctx.sampleRate,{fmin:fminNow(),fmax:1400}),rms=r.rms;
+    const W=winFor();TOPT.skip=W>2048?3:2;TOPT.needAgree=W>2048?2:1;
+    const r=PitchEngine.detect(W<buf.length?buf.subarray(buf.length-W):buf,ctx.sampleRate,{fmin:fminNow(),fmax:1400}),rms=r.rms;
     const db=20*Math.log10(rms+1e-9);level=Math.max(0,Math.min(1,(db+80)/80));
     $('#lvl').style.width=(level*100).toFixed(0)+'%';
     // input boost: quiet interfaces (a guitar straight into a Focusrite) are lifted so the loudest playing peaks near -6 dB

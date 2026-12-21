@@ -64,6 +64,20 @@ class Gate extends AudioWorkletProcessor{
       for(let c=0;c<o.length;c++)o[c][j]=(inp[c]||inp[0]||[])[j]*this.g||0}
     return true}}
 registerProcessor('sp-gate',Gate);
+// compressor with no look-ahead (the browser's built-in one always delays the sound by about 6 ms):
+// feed-forward, peak detector with attack/release, soft knee, make-up gain applied after
+class Comp extends AudioWorkletProcessor{
+  static get parameterDescriptors(){return[{name:'thresh',defaultValue:-24},{name:'ratio',defaultValue:4},{name:'attack',defaultValue:.01},{name:'release',defaultValue:.25}]}
+  constructor(){super();this.env=0}
+  process(I,O,P){const o=O[0],inp=I[0];if(!o||!o.length)return true;const n=o[0].length,th=P.thresh[0],R=Math.max(1,P.ratio[0]),
+    at=Math.exp(-1/(Math.max(.0005,P.attack[0])*sampleRate)),rl=Math.exp(-1/(Math.max(.01,P.release[0])*sampleRate)),K=6;
+    for(let j=0;j<n;j++){let a=0;for(const c of inp)a=Math.max(a,Math.abs(c[j]));
+      this.env=a>this.env?a+(this.env-a)*at:a+(this.env-a)*rl;
+      const x=20*Math.log10(this.env+1e-9),over=x-th;let red=0;
+      if(over>K/2)red=over*(1-1/R);else if(over>-K/2)red=(1-1/R)*(over+K/2)*(over+K/2)/(2*K);
+      const g=Math.pow(10,-red/20);for(let c=0;c<o.length;c++)o[c][j]=((inp[c]||inp[0]||[])[j]||0)*g}
+    return true}}
+registerProcessor('sp-comp',Comp);
 
 class Crush extends AudioWorkletProcessor{
   static get parameterDescriptors(){return[{name:'bits',defaultValue:8},{name:'rate',defaultValue:4}]}
@@ -177,8 +191,8 @@ const DEFS=[
  build(ctx){const g=wk(ctx,'sp-gate');return{inp:g,out:g,set(k,v){if(k==='thresh')ramp(P(g,'thresh'),lin(v,-80,-20),ctx);if(k==='release')ramp(P(g,'release'),expo(v,.02,1),ctx)}}}},
 {id:'comp',name:'Squeeze',kind:'Compressor',cat:'Dynamics',col:'#E8789A',src:['zolzer','daisysp'],blurb:'Evens out your picking and adds sustain.',
  knobs:[{k:'sustain',label:'Sustain',def:.5},{k:'attack',label:'Attack',def:.4},{k:'level',label:'Level',def:.5}],
- build(ctx){const c=ctx.createDynamicsCompressor(),o=gain(ctx);c.knee.value=12;c.release.value=.25;c.connect(o);
-  return{inp:c,out:o,set(k,v){if(k==='sustain'){c.threshold.value=lin(v,-12,-48);c.ratio.value=lin(v,2,12)}if(k==='attack')c.attack.value=expo(v,.001,.06);if(k==='level')ramp(o.gain,db(lin(v,-18,6)),ctx)}}}},
+ build(ctx){const c=wk(ctx,'sp-comp'),mk=gain(ctx),o=gain(ctx);c.connect(mk);mk.connect(o);
+  return{inp:c,out:o,set(k,v){if(k==='sustain'){const th=lin(v,-12,-48),R=lin(v,2,12);ramp(P(c,'thresh'),th,ctx);ramp(P(c,'ratio'),R,ctx);ramp(mk.gain,db(-th*(1-1/R)*.55),ctx)}if(k==='attack')ramp(P(c,'attack'),expo(v,.001,.06),ctx);if(k==='level')ramp(o.gain,db(lin(v,-18,6)),ctx)}}}},
 {id:'swell',name:'Tide',kind:'Slow attack (volume swell)',cat:'Dynamics',col:'#EFA3BB',src:['zolzer'],blurb:'Every note fades in like a bowed violin.',
  knobs:[{k:'attack',label:'Swell time',def:.45},{k:'thresh',label:'Sensitivity',def:.5}],
  build(ctx){const s=wk(ctx,'sp-swell');return{inp:s,out:s,set(k,v){if(k==='attack')ramp(P(s,'attack'),expo(v,.05,2.5),ctx);if(k==='thresh')ramp(P(s,'thresh'),lin(v,-20,-60),ctx)}}}},
@@ -334,8 +348,12 @@ function makePedal(ctx,id,vals={},on=true){
 function Board(ctx){
   this.ctx=ctx;this.input=gain(ctx);this.output=gain(ctx);this.pedals=[];
   // a safety limiter after the last pedal keeps runaway feedback or stacked gain from hurting ears or speakers
-  const L=ctx.createDynamicsCompressor();L.threshold.value=-4;L.knee.value=2;L.ratio.value=20;L.attack.value=.002;L.release.value=.12;
-  this.output.connect(L);this.master=gain(ctx);L.connect(this.master);
+  // it's a soft clipper, which adds no delay (the browser's compressor would add about 6 ms): clean up to -4 dB, then rounds off to a ceiling
+  const L=ctx.createWaveShaper(),N=4096,cv=new Float32Array(N),k=Math.pow(10,-4/20);
+  // the shaper's curve covers inputs of -1..1, so the signal is halved going in and doubled coming out: it handles peaks up to +6 dB
+  for(let i=0;i<N;i++){const x=(i/(N-1)*2-1)*2,a=Math.abs(x);cv[i]=Math.sign(x)*(a<=k?a:k+(1-k)*Math.tanh((a-k)/(1-k)))/2}
+  L.curve=cv;L.oversample='none';const pre=gain(ctx,.5);
+  this.output.connect(pre);pre.connect(L);this.master=gain(ctx,2);L.connect(this.master);
 }
 Board.prototype.wire=function(){
   const all=[this.input,...this.pedals.flatMap(p=>[p.inp,p.out]),this.output];

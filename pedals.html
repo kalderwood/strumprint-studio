@@ -132,6 +132,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,.filebtn:focus-wit
   <label>Input boost<select id="boost"><option value="0">0 dB</option><option value="6">+6 dB</option><option value="12">+12 dB</option><option value="18">+18 dB</option><option value="24">+24 dB</option></select></label>
   <label>Output<input id="vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Output volume"></label>
   <label class="chk" title="Use headphones when you play through a microphone, or the speakers will feed back"><input id="mon" type="checkbox" checked> Hear it</label>
+  <label class="chk" title="Smallest possible delay between playing and hearing. If you hear crackles, switch it off."><input id="lowlat" type="checkbox"> Lowest delay</label>
+  <span class="hint" id="latOut"></span>
   <div class="meter" aria-label="Input level"><i id="lvIn"></i><span id="stIn">In</span></div>
   <div class="meter" aria-label="Output level"><i id="lvOut"></i><span id="stOut">Out</span></div>
 </div>
@@ -196,7 +198,9 @@ const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v?JSON.pars
 
 /* ---------- audio ---------- */
 const AC=window.AudioContext||window.webkitAudioContext;
-const ctx=new AC({latencyHint:'interactive'});
+// "Lowest delay" asks the browser for its smallest audio buffer (it needs a fresh audio engine, so the page reloads)
+let LOWLAT=false;try{LOWLAT=!!(JSON.parse(localStorage.getItem(PFX+'pedals-io')||'{}').low)}catch(e){}
+const ctx=new AC({latencyHint:LOWLAT?0:'interactive'});
 let board=null,boost,outG,mon,anIn,anOut,stream=null,live=null,split=null,demoSrc=null,demoBuf=null;
 const banner=t=>{const b=$('#banner');b.style.display=t?'block':'none';b.textContent=t||''};
 const ready=SP.load(ctx).then(()=>{
@@ -212,7 +216,8 @@ function setMon(){if(mon)mon.gain.setTargetAtTime($('#mon').checked?1:0,ctx.curr
 $('#vol').addEventListener('input',()=>{setVol();store.set('pedals-io',io())});
 $('#boost').addEventListener('change',()=>{setBoost();store.set('pedals-io',io())});
 $('#mon').addEventListener('change',()=>{setMon();store.set('pedals-io',io())});
-const io=()=>({vol:$('#vol').value,boost:$('#boost').value,chan:$('#chan').value,mon:$('#mon').checked});
+const io=()=>({vol:$('#vol').value,boost:$('#boost').value,chan:$('#chan').value,mon:$('#mon').checked,low:$('#lowlat').checked});
+$('#lowlat').checked=LOWLAT;$('#lowlat').addEventListener('change',()=>{store.set('pedals-io',io());location.reload()});
 {const s=store.get('pedals-io',null);if(s){$('#vol').value=s.vol;$('#boost').value=s.boost;$('#chan').value=s.chan;$('#mon').checked=s.mon!==false}}
 
 function route(){if(!live)return;try{live.disconnect()}catch(e){}try{split.disconnect()}catch(e){}const ch=$('#chan').value;if(ch==='mix')live.connect(boost);else{live.connect(split);split.connect(boost,+ch)}}
@@ -226,10 +231,14 @@ async function plugIn(){
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:dev?{exact:dev}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2},latency:0}})}
   catch(e){banner(e&&e.name==='NotFoundError'?'No audio input found. Check your interface is plugged in.':'Audio input was blocked. Allow the microphone in the address bar; on a Mac also switch on your browser in System Settings \u2192 Privacy & Security \u2192 Microphone. The hosted preview on claude.ai can never use inputs: open pedals.html from your project folder. The demo riff still works.');return}
   live=ctx.createMediaStreamSource(stream);split=ctx.createChannelSplitter(2);route();listDevices();
-  const lat=Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0))*1000);
-  banner(lat>25?`Plugged in. Round-trip delay is about ${lat} ms; if that feels late, close other audio apps or pick your interface as the output in your computer\u2019s sound settings. Use headphones if you play through a microphone.`:'');
+  showLat();setTimeout(showLat,1500);
   $('#go').textContent='\u25a0 Unplug';$('#go').classList.remove('hot');
 }
+// the delay between playing and hearing: input + processing + output, as the browser reports them
+function showLat(){if(!stream)return;let inp=0;try{inp=stream.getAudioTracks()[0].getSettings().latency||0}catch(e){}
+  const ms=Math.round((inp+(ctx.baseLatency||0)+(ctx.outputLatency||0))*1000);
+  $('#latOut').textContent=ms?`Delay about ${ms} ms`:'';
+  banner(ms>30?`You hear yourself about ${ms} ms late. To cut it: use wired headphones or your interface’s output (Bluetooth adds 100+ ms), tick Lowest delay, close other audio apps, and set your computer’s sound output to the interface.`:'')}
 function unplug(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;try{live&&live.disconnect()}catch(e){}live=null;$('#go').textContent='\u25b6 Plug in';$('#go').classList.add('hot')}
 $('#go').addEventListener('click',()=>stream?unplug():plugIn());
 $('#dev').addEventListener('change',()=>{if(stream){unplug();plugIn()}});

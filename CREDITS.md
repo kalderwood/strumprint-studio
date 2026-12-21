@@ -101,6 +101,15 @@ The neck mapping (a homography from four tapped points, and fret positions from 
 
 Shared training data from players who opt in is released under CC0 1.0.
 
+## Sound of the studio and looper (written for this project)
+
+| What | Based on | Source |
+|---|---|---|
+| Tab playback guitar sound | Karplus–Strong plucked string (Karplus & Strong, 1983) with the Jaffe–Smith extensions: fractional-delay tuning, pick position, decay per pitch (Jaffe & Smith, 1983) | Computer Music Journal 7(2); Julius O. Smith, *Physical Audio Signal Processing*, https://ccrma.stanford.edu/~jos/pasp/ |
+| Guitar body resonance | Decaying body modes of an acoustic guitar | N. H. Fletcher & T. D. Rossing, *The Physics of Musical Instruments* (Springer) |
+| Looper drums | Simple synthesised kick, snare and hi-hat (pitched sine, filtered noise); no samples | General synthesis technique |
+| Looper ideas | Colour-coded tracks with their own volume and effects preset, recording that starts and stops on loop points, a latency offset, drum grooves to play over: common looper features, also seen in reviews of LAVA Music's LAVA STUDIO (Sound On Sound, Oct 2026). No code, artwork or text copied | https://www.soundonsound.com/reviews/lava-music-lava-studio |
+
 ## Rules for contributors
 
 - Only add code you wrote yourself, or code under a license that is compatible with Apache 2.0 and adds no conditions you cannot meet (public domain, CC0, MIT, BSD, ISC, Unlicense or Apache 2.0). Credit it here.
