@@ -161,6 +161,35 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .ruler{display:none}
   .ld-top #over{margin-left:0}
 }
+
+/* ---------- circles view ---------- */
+.viewsw{display:flex;align-self:center}.viewsw button{height:40px;padding:0 12px!important;font-size:12px!important}
+.viewsw button[aria-pressed=true]{background:#F1E8EA!important;color:#0F0E0F!important;border-color:#F1E8EA!important}
+.lane .cym{display:none}
+#loops.circles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"a b c d" "e e f f" "g g g g";gap:22px 14px;padding:8px 0 6px}
+#loops.circles .lane{display:flex;flex-direction:column;align-items:center;gap:8px;border-left:0;background:none;min-height:0}
+#loops.circles .lane:nth-child(1){grid-area:a}#loops.circles .lane:nth-child(2){grid-area:b}#loops.circles .lane:nth-child(3){grid-area:c}#loops.circles .lane:nth-child(4){grid-area:d}
+#loops.circles .lane:nth-child(5){grid-area:e}#loops.circles .lane:nth-child(6){grid-area:f}#loops.circles .lane:nth-child(7){grid-area:g}
+#loops.circles .lane .pad{--d:min(170px,20vw);width:var(--d);height:var(--d);margin:0;background:#0b0a0b!important;border:1px solid rgba(241,232,234,.12)!important;overflow:hidden}
+#loops.circles .lane:nth-child(n+5) .pad{--d:min(230px,30vw)}#loops.circles .lane:nth-child(7) .pad{--d:min(300px,44vw)}
+#loops.circles .lane .cym{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+#loops.circles .lane .pad svg{inset:-1px}
+#loops.circles .pad .ring{stroke-width:1.6}#loops.circles .pad .ring-bg{stroke-width:1.6}
+#loops.circles .pad-ico{font-size:15px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(11,10,11,.82);opacity:.0;transition:opacity .15s}
+#loops.circles .pad:hover .pad-ico,#loops.circles .pad:focus-visible .pad-ico,#loops.circles .lane:not(.has) .pad-ico,#loops.circles .lane.s-armed .pad-ico{opacity:1}
+#loops.circles .lane.s-rec .pad,#loops.circles .lane.s-dub .pad{background:#0b0a0b!important;border-color:#DC5C7E!important;box-shadow:0 0 0 2px #DC5C7E,0 0 30px rgba(220,92,126,.45)}
+#loops.circles .lane.s-rec .pad-ico,#loops.circles .lane.s-dub .pad-ico{color:#DC5C7E;opacity:1}
+#loops.circles .lane.s-rec .ring,#loops.circles .lane.s-dub .ring{stroke:#DC5C7E}
+#loops.circles .lane-name{align-items:center;text-align:center;padding:0}
+#loops.circles .lane-name b{font-size:18px}
+#loops.circles .wave{display:none}
+#loops.circles .lane-ctl{padding:0;width:min(100%,230px)}
+#loops.circles .lane.muted{opacity:.6}
+@media(max-width:900px){
+  #loops.circles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a b" "c d" "e f" "g g"}
+  #loops.circles .lane .pad{--d:min(150px,40vw)}#loops.circles .lane:nth-child(n+5) .pad{--d:min(170px,42vw)}#loops.circles .lane:nth-child(7) .pad{--d:min(280px,80vw)}
+  #loops.circles .lane{display:flex}
+}
 </style><link rel="stylesheet" href="sketch.css">
 </head><body><main>
 <nav aria-label="Pages"><a href="index.html">Studio</a><a href="looper.html" aria-current="page">Looper</a><a href="pedals.html">Pedals</a><a href="instructions.html">Instructions</a><a href="about.html">About</a></nav>
@@ -177,10 +206,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     <label class="tight">Drums<select id="drums"><option value="click">Click</option><option value="rock">Rock</option><option value="pop">Pop</option><option value="shuffle">Shuffle</option><option value="half">Half-time</option><option value="off">Off</option></select></label>
     <label class="chk"><input id="countin" type="checkbox" checked> Count-in</label>
     <button id="over" title="Throw away the take in progress and start it again (Backspace)">↺ Retry</button>
+    <div class="viewsw" role="group" aria-label="Looper view"><button type="button" data-view="circles" aria-pressed="true">Circles</button><button type="button" data-view="lanes" aria-pressed="false">Lanes</button></div>
   </div>
   <div class="ld-mid">
     <div class="ruler" id="ruler" aria-hidden="true"></div>
-    <div class="lanes" id="loops"></div>
+    <div class="lanes circles" id="loops"></div>
     <div id="cd" aria-live="assertive"></div>
   </div>
   <details class="setup">
@@ -468,7 +498,7 @@ try{const v=JSON.parse(localStorage.getItem(LFK)||'[]');LOOPS.forEach((lp,i)=>lp
 const laneName=lp=>lp.bars===16?'16':lp.bars+lp.tag;
 $('#loops').innerHTML=LOOPS.map((lp,i)=>`
   <div class="lane" id="lp${i}" style="--c:${lp.c}">
-    <button class="pad" data-a="main" data-i="${i}" id="pad${i}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${PADR}" class="ring-bg"/><circle cx="32" cy="32" r="${PADR}" class="ring" id="ring${i}" stroke-dasharray="${PADC.toFixed(1)}" stroke-dashoffset="${PADC.toFixed(1)}"/></svg><span class="pad-ico" id="ico${i}">●</span></button>
+    <button class="pad" data-a="main" data-i="${i}" id="pad${i}"><canvas class="cym" id="cy${i}" aria-hidden="true"></canvas><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${PADR}" class="ring-bg"/><circle cx="32" cy="32" r="${PADR}" class="ring" id="ring${i}" stroke-dasharray="${PADC.toFixed(1)}" stroke-dashoffset="${PADC.toFixed(1)}"/></svg><span class="pad-ico" id="ico${i}">●</span></button>
     <div class="lane-name"><b>${laneName(lp)}</b><kbd>${lp.key}</kbd><span class="slot" id="slot${i}"></span><span class="st" id="st${i}">Empty</span></div>
     <canvas class="wave" id="wv${i}" aria-hidden="true"></canvas>
     <div class="lane-ctl">
@@ -527,6 +557,12 @@ function updateStatus(){
     else t=lp.muted?'Muted':!running?'Ready':lineMode()&&!slotActive(lp,now)?'Waiting':'Playing';
     const el=$('#st'+i);if(el.textContent!==t)el.textContent=t});
 }
+// Circles or Lanes: remembered per player
+let VK='looper-view';try{const P=JSON.parse(localStorage.getItem('strumprint-profiles')||'null');if(P&&P.list&&P.list[P.current])VK='sp:'+P.current+':looper-view'}catch(e){}
+function setView(v){const c=v!=='lanes';$('#loops').classList.toggle('circles',c);$('#ruler').style.display=c?'none':'';
+  document.querySelectorAll('.viewsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===(c?'circles':'lanes'))));try{localStorage.setItem(VK,c?'circles':'lanes')}catch(e){}}
+document.querySelector('.viewsw').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
+try{setView(localStorage.getItem(VK)||'circles')}catch(e){setView('circles')}
 render();slotText();
 
 // ---------- drawing ----------
@@ -577,10 +613,52 @@ function drumBeat(t,beatInBar,g){const sw=g.swing?BEAT/12:0;
     if(g.k.includes(st))kick(tt);if(g.s.includes(st))snare(tt);if(g.o&&g.o.includes(st))hat(tt,.9,true);else if(g.h.includes(st))hat(tt,st%4===0?1:.6)}}
 function clickAt(t,acc){const o=ctx.createOscillator(),e=ctx.createGain();o.type='triangle';o.frequency.value=[392,494,587,784][acc];
   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime([.2,.45,.7,.95][acc],t+.002);e.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(e);e.connect(clickBus);o.start(t);o.stop(t+.08)}
+// ---------- circles view: each loop as a vibrating plate ----------
+// Inside each circle is a Chladni-style figure (the patterns sand makes on a vibrating plate): two square-symmetric
+// plate modes, blended and banded into ridges. While the loop plays, its loudness at the playhead opens the bands up
+// and the figure slowly turns from one mode into the other. Around the edge, the loop's sound runs as a ring of ticks.
+// each loop has its own pair of figures; the plate is tiled three by three like a cymatic print:
+// swirls in the corners, "eyes" on the edges and a radial flower in the middle, each cell framed by a rounded border
+const CYM_SET=[[2,3,5],[1,3,4],[2,2,6],[3,3,5],[2,4,4],[3,2,6],[1,2,5]];
+function plate(u,v,[n,m,k]){
+  const cx=Math.min(2,Math.floor((u+1)/2*3)),cy=Math.min(2,Math.floor((v+1)/2*3)),p=((u+1)/2*3-cx)*2-1,q=((v+1)/2*3-cy)*2-1;
+  const edge=Math.pow(Math.max(Math.abs(p),Math.abs(q)),10)*1.6;           // the rounded frame round each cell
+  const r=Math.hypot(p,q),th=Math.atan2(q,p);
+  if(cx===1&&cy===1)return Math.cos(k*r*Math.PI/2)*.8+.6*Math.cos(8*th)*r+edge;   // centre: a radial flower
+  if(cx!==1&&cy!==1){const sw=(cx+cy)%4===2?1:-1;                                  // corners: swirls
+    return Math.cos(n*1.5*Math.PI*r)*.7+.55*Math.cos(4*(th+sw*2.4*r))*Math.min(1,r*1.5)+edge}
+  const P=cx===1?p:q,Q=cx===1?q:p;                                                  // edges: eyes facing the centre
+  return Math.cos(m*Math.PI*P/2)*Math.cos(n*Math.PI*Q/4)*.9+.5*Math.cos(Math.PI*Q*1.5)+edge}
+const CR=200,cym=LOOPS.map((lp,i)=>{const A=new Float32Array(CR*CR),B=new Float32Array(CR*CR),M=new Uint8Array(CR*CR),pa=CYM_SET[i],pb=CYM_SET[(i+3)%7];
+  for(let y=0;y<CR;y++)for(let x=0;x<CR;x++){const u=(x+.5)/CR*2-1,v=(y+.5)/CR*2-1,k=y*CR+x;M[k]=Math.hypot(u,v)<.87?1:0;
+    const U=u*1.05,V=v*1.05;   // the tiles run just off the circle's edge, like a print
+    if(Math.abs(U)<=1&&Math.abs(V)<=1){A[k]=plate(U,V,pa);B[k]=plate(U,V,pb)}else{A[k]=B[k]=0}}
+  const off=document.createElement('canvas');off.width=off.height=CR;return{A,B,M,off,g:off.getContext('2d'),img:off.getContext('2d').createImageData(CR,CR),amp:0,mix:0}});
+const circles=()=>$('#loops').classList.contains('circles');
+function drawCym(i,now,el,tm){
+  const lp=LOOPS[i],c=$('#cy'+i),[W,H,d]=size(c);if(W<8)return;const C=cym[i],x=c.getContext('2d'),D=C.img.data,[r0,g0,b0]=hx(lp.muted?'#6a5a60':lp.c);
+  const playing=running&&lp.has&&!lp.muted&&now>=t0,f=ringFrac(lp,now,el),live=playing&&(!lineMode()||slotActive(lp,now));
+  const target=live?Math.sqrt(lp.peaks[Math.min(BINS-1,f*BINS|0)]):lp.state==='rec'||lp.state==='dub'?level*3:0;
+  C.amp+=(Math.min(1,target*1.6)-C.amp)*.25;
+  if(live||lp.state==='rec')C.mix=.5+.5*Math.sin(tm/2600+i);
+  const amp=C.amp,K=1.2+amp*.45,w=.42+amp*.14,ph=reduce?0:tm/5200*(live?1:.12),alpha=lp.has?170+amp*85:lp.state==='rec'?210:55,mx=C.mix,fw=.09;
+  const rec=lp.state==='rec'||lp.state==='dub',[rr,gg,bb]=rec?[220,92,126]:[r0,g0,b0];
+  for(let k=0;k<CR*CR;k++){const o=k*4;if(!C.M[k]){D[o+3]=0;continue}
+    const v=C.A[k]*(1-mx)+C.B[k]*mx,s=Math.abs(Math.sin(Math.PI*(v*K+ph)));
+    D[o]=rr;D[o+1]=gg;D[o+2]=bb;D[o+3]=alpha*Math.max(0,Math.min(1,(w-s)/fw))}
+  C.g.putImageData(C.img,0,0);
+  x.clearRect(0,0,W,H);x.imageSmoothingEnabled=true;x.drawImage(C.off,0,0,W,H);
+  // the loop's sound around the edge: one tick per slice of the loop, longer where it's louder
+  const cx=W/2,cy=H/2,R0=W*.445,n=96;x.strokeStyle=rgba(rec?'#DC5C7E':lp.muted?'#6a5a60':lp.c,lp.has?.85:.25);x.lineWidth=Math.max(1,1.4*d);x.beginPath();
+  for(let q=0;q<n;q++){const a=q/n*Math.PI*2-Math.PI/2,p=lp.has?Math.min(1,Math.sqrt(lp.peaks[Math.floor(q/n*BINS)])*1.4):0,len=(1.5+p*9)*d;
+    x.moveTo(cx+Math.cos(a)*R0,cy+Math.sin(a)*R0);x.lineTo(cx+Math.cos(a)*(R0+len),cy+Math.sin(a)*(R0+len))}
+  x.stroke()}
+let cymT=0;
 function draw(){
   requestAnimationFrame(draw);
   const now=ctx?ctx.currentTime:0,el=running?Math.max(0,now-t0):0;
-  LOOPS.forEach((lp,i)=>{drawLane(i,now,el);const f=ringFrac(lp,now,el);$('#ring'+i).style.strokeDashoffset=(PADC*(1-f)).toFixed(1)});
+  const tm=performance.now(),circ=circles(),doCym=circ&&tm-cymT>32;if(doCym)cymT=tm;
+  LOOPS.forEach((lp,i)=>{if(circ){if(doCym)drawCym(i,now,el,tm)}else drawLane(i,now,el);const f=ringFrac(lp,now,el);$('#ring'+i).style.strokeDashoffset=(PADC*(1-f)).toFixed(1)});
   const beatsIn=running?(now-t0)/BEAT:0,bar16=Math.floor(el/BAR)%16+1,beat=Math.floor(beatsIn)%BPB+1;
   $('#clocktxt').textContent=!running?'Stopped':now<ciEnd?`Count-in ${Math.ceil((ciEnd-now)/BEAT)}`:`Bar ${bar16} · ${beat}`;
   const bk=running&&now>=t0?beat:running?0:-1;
